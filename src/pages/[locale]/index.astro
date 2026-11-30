@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { listedProjects as projects } from '../../data/github';
+import { ui } from '../../data/ui';
+import ProjectMark from '../../components/ProjectMark.astro';
+
+export function getStaticPaths() {
+  return ['ru', 'en'].map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as 'ru' | 'en';
+const t = ui[locale];
+const featured = [...projects].filter((project) => project.featured).sort((a, b) => a.order - b.order);
+const rest = [...projects].filter((project) => !project.featured).sort((a, b) => a.order - b.order);
+const pairProject = projects.find((project) => project.slug === 'pair-mailbox');
+const voiceProject = projects.find((project) => project.slug === 'nyx-vox');
+const kitProject = projects.find((project) => project.slug === 'agent-starter-kit');
+const copy = locale === 'ru'
+  ? { availability: 'ДЛЯ РАЗРАБОТЧИКОВ И КОМАНД', independent: 'СОЗДАНО В AVP-DEV', number: String(projects.length).padStart(2, '0'), numberLabel: 'публичных проектов в каталоге' }
+  : { availability: 'FOR DEVELOPERS AND TEAMS', independent: 'BUILT AT AVP-DEV', number: String(projects.length).padStart(2, '0'), numberLabel: 'public projects in the directory' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: locale === 'ru' ? 'Проекты AVP-Dev' : 'AVP-Dev projects',
+  url: `https://apps.avpdev.com/${locale}/`,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem', position: index + 1,
+      url: `https://apps.avpdev.com/${locale}/${project.slug}/`,
+      name: project.copy[locale].title,
+    })),
+  },
+};
+---
+
+<SiteLayout locale={locale} title={`${locale === 'ru' ? 'AVP-Dev Apps — проекты и инструменты' : 'AVP-Dev Apps — projects and tools'} `} description={t.intro} canonicalPath={`/${locale}/`} projectSchema={schema}>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span class="status-pulse"></span>{copy.availability}</p>
+      <h1 id="hero-title">{t.title}</h1>
+      <p class="hero-description">{t.intro}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#projects">{locale === 'ru' ? 'Исследовать проекты' : 'Explore projects'} <span aria-hidden="true">↓</span></a>
+        <a class="button button-quiet" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer">{t.viewGitHub} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-footnote"><span class="hero-footnote-label">{copy.independent}</span><span class="hero-footnote-rule"></span><span>RU <i>·</i> EN</span></div>
+    </div>
+    <div class="hero-scene" role="img" aria-label={locale === 'ru' ? 'Схема связанных проектов и инструментов' : 'Diagram of connected projects and tools'}>
+      <div class="scene-grid" aria-hidden="true"></div>
+      <div class="scene-orbit orbit-outer" aria-hidden="true"></div>
+      <div class="scene-orbit orbit-inner" aria-hidden="true"></div>
+      <div class="scene-axis axis-x" aria-hidden="true"></div><div class="scene-axis axis-y" aria-hidden="true"></div>
+      <div class="scene-center"><img src="/assets/avp-apps-mark.svg" width="64" height="64" alt="" /><span>AVP / APPS</span></div>
+      {pairProject && <div class="scene-project scene-pair"><ProjectMark project={pairProject} size={34} /><span>pair-mailbox</span><small>MCP</small></div>}
+      {voiceProject && <div class="scene-project scene-vox"><ProjectMark project={voiceProject} size={34} /><span>NYX Vox</span><small>DESKTOP</small></div>}
+      {kitProject && <div class="scene-project scene-kit"><ProjectMark project={kitProject} size={34} /><span>Agent Kit</span><small>STANDARD</small></div>}
+      <div class="scene-index"><strong>{copy.number}</strong><span>{copy.numberLabel}</span></div>
+      <span class="scene-coordinate coordinate-a" aria-hidden="true">55°45′N</span>
+      <span class="scene-coordinate coordinate-b" aria-hidden="true">AVP / 01—04</span>
+    </div>
+  </section>
+
+  <section class="project-section wrap" id="projects" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <div><p class="eyebrow section-eyebrow">01 / {t.all}</p><h2 id="projects-title">{t.selected}</h2><p class="section-intro">{t.selectedIntro}</p></div>
+      <div class="section-side-note"><span class="side-note-dot"></span><span>{t.update}</span></div>
+    </div>
+    <div class="project-grid featured-grid">
+      {featured.map((project) => <ProjectCard project={project} locale={locale} featured={project.slug === 'pair-mailbox'} />)}
+    </div>
+    {rest.length > 0 && <div class="more-projects">
+      <div class="more-headi

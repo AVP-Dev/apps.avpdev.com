@@ -1,0 +1,21 @@
+:8080 {
+	admin off
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	@health path /health
+	respond @health "ok" 200
+	@root path /
+	redir @root /ru/ 308
+	handle_errors {
+		@notFound expression {http.error.status_code} == 404
+		rewrite @notFound /404.html
+		file_server
+	}
+	file_server
+}

@@ -1,0 +1,84 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectMark from '../../components/ProjectMark.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { copyFor } from '../../data/projects';
+import { ui } from '../../data/ui';
+import { formatDate, githubFacts, listedProjects as projects } from '../../data/github';
+
+export function getStaticPaths() {
+  return ['ru', 'en'].flatMap((locale) => projects.map((project) => ({
+    params: { locale, slug: project.slug },
+    props: { project },
+  })));
+}
+
+const { project } = Astro.props;
+const locale = Astro.params.locale as 'ru' | 'en';
+const copy = copyFor(project, locale);
+const t = ui[locale];
+const facts = githubFacts(project);
+const repoUrl = `https://github.com/${project.repo}`;
+const primaryUrl = project.website ?? repoUrl;
+const otherProjects = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: copy.title,
+  description: copy.summary,
+  codeRepository: repoUrl,
+  url: `https://apps.avpdev.com/${locale}/${project.slug}/`,
+  programmingLanguage: facts?.language ?? undefined,
+  license: facts?.license ? `https://spdx.org/licenses/${facts.license}.html` : undefined,
+  inLanguage: locale,
+  author: { '@type': 'Organization', name: 'AVP-Dev', url: 'https://avpdev.com/' },
+};
+const releaseDate = formatDate(facts?.latestRelease?.publishedAt, locale);
+const pushedDate = formatDate(facts?.pushedAt, locale);
+---
+
+<SiteLayout locale={locale} title={`${copy.title} — AVP-Dev Apps`} description={copy.summary} canonicalPath={`/${locale}/${project.slug}/`} projectSchema={schema} ogImage={`/assets/og-${project.symbol}.png`}>
+  <section class={`project-hero wrap accent-${project.accent}`}>
+    <div class="breadcrumb"><a href={`/${locale}/`}>{t.allProjects}</a><span aria-hidden="true">/</span><span>{copy.title}</span></div>
+    <div class="detail-heading">
+      <div class="detail-title-block">
+        <p class="eyebrow detail-eyebrow"><span class="detail-dot"></span>{copy.eyebrow}</p>
+        <h1>{copy.title}</h1>
+        <p class="detail-lead">{copy.summary}</p>
+        <div class="detail-actions">
+          <a class="button button-primary" href={primaryUrl} target="_blank" rel="noopener noreferrer">{project.website ? t.openSite : copy.primaryAction}<span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href={repoUrl} target="_blank" rel="noopener noreferrer">{project.website ? copy.secondaryAction : copy.secondaryAction}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="detail-symbol-panel"><div class="detail-symbol-orbit"></div><ProjectMark project={project} size={116} /><span class="detail-symbol-index">{String(project.order).padStart(2, '0')} / AVP</span><span class="detail-symbol-grid" aria-hidden="true"></span></div>
+    </div>
+    <div class="detail-meta-row">
+      <span>{locale === 'ru' ? project.categoryRu : project.category}</span><span>{copy.type}</span><span>{copy.platform}</span>
+      <a href={repoUrl} target="_blank" rel="noopener noreferrer">{project.repo} ↗</a>
+    </div>
+  </section>
+
+  <section class="detail-body wrap">
+    <article class="detail-main">
+      <p class="eyebrow">01 / {t.details}</p>
+      <h2>{copy.cardTitle}</h2>
+      <p class="detail-description">{copy.description}</p>
+      <div class="detail-features">
+        <p class="eyebrow">02 / {t.features}</p>
+        <ul>{copy.features.map((feature, index) => <li><span class="feature-number">0{index + 1}</span><span>{feature}</span></li>)}</ul>
+      </div>
+      <div class="workflow-section">
+        <p class="eyebrow">03 / {t.workflow}</p>
+        <div class="workflow-list">{copy.useCases.map((step, index) => <div class="workflow-step"><span class="workflow-index">{String(index + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><span class="workflow-arrow" aria-hidden="true">↗</span></div>)}</div>
+      </div>
+    </article>
+    <aside class="detail-aside">
+      <div class="facts-panel">
+        <div class="facts-panel-heading"><span class="facts-dot"></span><span>{t.projectFacts}</span></div>
+        <a class="facts-repo" href={repoUrl} target="_blank" rel="noopener noreferrer">{project.repo}<span aria-hidden="true">↗</span></a>
+        <dl>
+          {facts?.language && <div><dt>{locale === 'ru' ? 'Язык' : 'Language'}</dt><dd>{facts.language}</dd></div>}
+          {facts?.license && <div><dt>{locale === 'ru' ? 'Лицензия' : 'License'}</dt><dd>{facts.license}</dd></div>}
+          {facts?.stars !== undefined && <div><dt>{t.stars}</dt><dd>{facts.stars.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')}</dd></div>}
+          {facts?.latestRelease && <div><dt>{t.latestRelease}</dt><dd><a href={facts.latestRelease.url} target="_blank" rel="noopener noreferrer">{facts.latestRelease.tagName} ↗</a></dd></div>}
+          {releaseDate && <di

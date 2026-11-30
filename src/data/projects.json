@@ -1,0 +1,8 @@
+{
+  "projects": [
+    { "repo": "AVP-Dev/pair-mailbox" },
+    { "repo": "AVP-Dev/nyx-vox" },
+    { "repo": "AVP-Dev/agent-starter-kit" },
+    { "repo": "AVP-Dev/ClipText" }
+  ]
+}

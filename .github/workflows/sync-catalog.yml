@@ -1,0 +1,53 @@
+name: Sync public GitHub catalog
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-sync-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: |
+          if [ -f bun.lock ]; then
+            bun install --frozen-lockfile
+          else
+            bun install
+          fi
+
+      - name: Refresh public repository facts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun run sync:github
+
+      - name: Commit snapshot when facts changed
+        run: |
+          if ! git diff --quiet -- src/data/github-snapshot.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/github-snapshot.json
+            git commit -m "chore(catalog): refresh GitHub project facts"
+            git push
+          else
+            echo "GitHub facts are unchanged."
+          fi

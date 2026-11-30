@@ -1,0 +1,25 @@
+{
+  "name": "avpdev-apps-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "bun": ">=1.4.5" },
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "bun run sync:github && astro build",
+    "build:static": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check",
+    "sync:github": "bun run scripts/sync-github.ts",
+    "format": "bun x prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/dm-sans": "^5.2.6",
+    "@fontsource-variable/space-grotesk": "^5.2.6",
+    "astro": "7.4.13",
+    "typescript": "^6.0.0",
+    "zod": "^4.4.3"
+  }
+}

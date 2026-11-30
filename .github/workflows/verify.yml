@@ -1,0 +1,61 @@
+name: Verify and build
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: |
+          if [ -f bun.lock ]; then
+            bun install --frozen-lockfile
+          else
+            bun install
+          fi
+
+      - name: Commit first generated lockfile
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('bun.lock') != ''
+        run: |
+          if ! git ls-files --error-unmatch bun.lock >/dev/null 2>&1 || ! git diff --quiet -- bun.lock; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add bun.lock
+            git commit -m "build: add reproducible Bun lockfile"
+            git push
+          fi
+
+      - name: Type and content checks
+        run: bun run check
+
+      - name: Build static site
+        run: bun run build:static
+
+      - name: Validate Compose configuration
+        run: docker compose config -q
+
+      - name: Build production image
+        run: docker compose build web
+

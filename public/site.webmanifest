@@ -1,0 +1,13 @@
+{
+  "name": "AVP-Dev Apps",
+  "short_name": "AVP Apps",
+  "description": "Independent tools and open projects by AVP-Dev.",
+  "start_url": "/ru/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#f2f1ec",
+  "theme_color": "#f2f1ec",
+  "icons": [
+    { "src": "/assets/avp-apps-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

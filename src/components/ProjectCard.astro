@@ -1,0 +1,30 @@
+---
+import ProjectMark from './ProjectMark.astro';
+import type { Locale, Project } from '../data/projects';
+import { copyFor } from '../data/projects';
+const { project, locale, featured = false } = Astro.props as { project: Project; locale: Locale; featured?: boolean };
+const copy = copyFor(project, locale);
+const isRu = locale === 'ru';
+---
+
+<article class:list={['project-card', `accent-${project.accent}`, { 'project-card-featured': featured }]}>
+  <div class="card-topline">
+    <span class="card-index">{String(project.order).padStart(2, '0')}</span>
+    <span class="card-category">{isRu ? project.categoryRu : project.category}</span>
+    <ProjectMark project={project} size={featured ? 68 : 54} />
+  </div>
+  <div class="card-copy">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h3><a href={`/${locale}/${project.slug}/`}>{copy.cardTitle}</a></h3>
+    <p class="card-summary">{copy.summary}</p>
+  </div>
+  <div class="card-bottom">
+    <div class="tag-list" aria-label={isRu ? 'Платформы' : 'Platforms'}>
+      {project.platforms.slice(0, 3).map((platform) => <span class="tag">{platform}</span>)}
+    </div>
+    <a class="card-link" href={`/${locale}/${project.slug}/`} aria-label={`${isRu ? 'О проекте' : 'About'} ${copy.title}`}>
+      <span>{isRu ? 'О проекте' : 'Explore project'}</span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  {featured && <div class="card-art" aria-hidden="true"><span class="art-orbit orbit-a"></span><span class="art-orbit orbit-b"></span><span class="art-node node-a"></span><span class="art-node node-b"></span><span class="art-node node-c"></span><span class="art-core">AVP</span></div>}
+</article>
