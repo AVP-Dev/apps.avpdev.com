@@ -72,4 +72,18 @@ const schema = {
       {featured.map((project) => <ProjectCard project={project} locale={locale} featured={project.slug === 'pair-mailbox'} />)}
     </div>
     {rest.length > 0 && <div class="more-projects">
-      <div class="more-headi
+      <div class="more-heading"><p class="eyebrow">02 / {t.allProjects}</p><span>{String(rest.length).padStart(2, '0')} {locale === 'ru' ? 'проект' : 'project'}</span></div>
+      <div class="project-grid compact-grid">{rest.map((project) => <ProjectCard project={project} locale={locale} />)}</div>
+    </div>}
+  </section>
+
+  <section class="open-section wrap" aria-labelledby="open-title">
+    <div class="open-panel">
+      <div class="open-symbol"><span>↗</span><span class="open-symbol-ring"></span></div>
+      <div class="open-copy"><p class="eyebrow">03 / GITHUB</p><h2 id="open-title">{t.source}</h2><p>{t.sourceText}</p></div>
+      <div class="open-meta"><span class="open-meta-line"></span><span>{locale === 'ru' ? 'Код принадлежит проектам' : 'Code belongs to each project'}</span></div>
+      <a class="button button-light" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer">{t.viewGitHub}<span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="repo-footnote"><span>{t.repositories}</span><span class="repo-footnote-line"></span><span>github.com/AVP-Dev</span></div>
+  </section>
+</SiteLayout>

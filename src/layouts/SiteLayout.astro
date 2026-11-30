@@ -91,4 +91,21 @@ const websiteSchema = {
             <span class="nav-github-label">GitHub</span>
           </a>
           <div class="language-switch" aria-label={locale === 'ru' ? 'Язык' : 'Language'}>
-            <a href={canonicalPath.replace(/^\/(ru|en)\//, '/ru/')} aria-current={locale === 'ru' ? 'page' : undef
+            <a href={canonicalPath.replace(/^\/(ru|en)\//, '/ru/')} aria-current={locale === 'ru' ? 'page' : undefined}>RU</a>
+            <span aria-hidden="true">/</span>
+            <a href={canonicalPath.replace(/^\/(ru|en)\//, '/en/')} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="footer-inner wrap">
+        <a class="brand footer-brand" href={`/${locale}/`}><img src="/assets/avp-apps-mark.svg" width="32" height="32" alt="" /><span class="brand-name">AVP<span>/</span>APPS</span></a>
+        <p>{locale === 'ru' ? 'Независимые инструменты. Открытая разработка.' : 'Independent tools. Open development.'}</p>
+        <a href="https://avpdev.com/" target="_blank" rel="noopener noreferrer">AVP-Dev ↗</a>
+        <span class="footer-copy">© {new Date().getFullYear()} AVP-Dev</span>
+      </div>
+    </footer>
+  </body>
+</html>

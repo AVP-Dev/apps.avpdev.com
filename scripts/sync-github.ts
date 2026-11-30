@@ -1,8 +1,9 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
-const root = resolve(import.meta.dir, '..');
+const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const manifestPath = resolve(root, 'src/data/projects.json');
 const outputPath = resolve(root, 'src/data/github-snapshot.json');
 const token = process.env.GITHUB_TOKEN;
@@ -89,12 +90,9 @@ const projects = await Promise.all(input.projects.map(async ({ repo }) => {
 }));
 
 const nextProjects = Object.fromEntries(projects.filter((entry) => entry[1] !== null));
-let previous: { generatedAt?: string; projects?: unknown } | null = null;
-try {
-  previous = JSON.parse(await readFile(outputPath, 'utf8')) as typeof previous;
-} catch {
-  // First sync, or a missing/corrupt snapshot: write a fresh complete snapshot below.
-}
+const previous = await readFile(outputPath, 'utf8')
+  .then((contents) => JSON.parse(contents) as { generatedAt?: string; projects?: unknown })
+  .catch(() => null);
 if (JSON.stringify(previous?.projects) === JSON.stringify(nextProjects)) {
   console.log(`GitHub facts are unchanged for ${projects.length} public repositories.`);
   process.exit(0);

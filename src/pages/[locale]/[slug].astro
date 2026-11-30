@@ -81,4 +81,18 @@ const pushedDate = formatDate(facts?.pushedAt, locale);
           {facts?.license && <div><dt>{locale === 'ru' ? 'Лицензия' : 'License'}</dt><dd>{facts.license}</dd></div>}
           {facts?.stars !== undefined && <div><dt>{t.stars}</dt><dd>{facts.stars.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')}</dd></div>}
           {facts?.latestRelease && <div><dt>{t.latestRelease}</dt><dd><a href={facts.latestRelease.url} target="_blank" rel="noopener noreferrer">{facts.latestRelease.tagName} ↗</a></dd></div>}
-          {releaseDate && <di
+          {releaseDate && <div><dt>{locale === 'ru' ? 'Опубликован' : 'Released'}</dt><dd>{releaseDate}</dd></div>}
+          {pushedDate && <div><dt>{t.updated}</dt><dd>{pushedDate}</dd></div>}
+        </dl>
+        {facts?.latestRelease?.assets.length ? <div class="release-assets"><p>{locale === 'ru' ? 'Файлы релиза' : 'Release assets'}</p>{facts.latestRelease.assets.slice(0, 4).map((asset) => <a href={asset.url} target="_blank" rel="noopener noreferrer">{asset.name}<span aria-hidden="true">↓</span></a>)}</div> : null}
+        <p class="facts-footnote">{t.metadataNote}</p>
+      </div>
+      <div class="stack-panel"><p class="eyebrow">{t.stack}</p><div class="tag-list">{project.platforms.map((platform) => <span class="tag">{platform}</span>)}</div></div>
+    </aside>
+  </section>
+
+  <section class="related-section wrap">
+    <div class="related-heading"><div><p class="eyebrow">04 / {t.projects}</p><h2>{locale === 'ru' ? 'Другие инструменты' : 'More tools'}</h2></div><a href={`/${locale}/#projects`}>{t.back} <span aria-hidden="true">↗</span></a></div>
+    <div class="project-grid compact-grid">{otherProjects.map((item) => <ProjectCard project={item} locale={locale} />)}</div>
+  </section>
+</SiteLayout>
