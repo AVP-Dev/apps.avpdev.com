@@ -32,7 +32,7 @@ bun run build:static
 docker compose up --build -d
 ```
 
-The static site is served on `http://localhost:8080` by default. Set `PORT` to change the host port.
+The static site is served on `http://localhost:18473` by default. Set `PORT` to change the host port; the container listens on port `8080`.
 
 ## GitHub data flow
 

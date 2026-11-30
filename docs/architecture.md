@@ -26,6 +26,7 @@ flowchart LR
 - `scripts/sync-github.ts` refreshes the allowlist and writes a complete snapshot atomically. Private or unavailable repositories are omitted; other API errors leave the last snapshot untouched.
 - Astro renders complete RU and EN HTML during the build. The live site makes no GitHub requests and has no API, database, or user state.
 - Docker's builder stage uses the pinned Bun release. The runtime stage contains only Caddy and `dist/`; the Compose file describes the service as YAML.
+- Caddy listens on internal port `8080`; Compose publishes it on host port `18473` by default to avoid collisions with common server ports. Coolify's domain route should target the container's internal port `8080`.
 
 ## Failure behavior
 
