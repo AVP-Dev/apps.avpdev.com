@@ -26,6 +26,67 @@ export const agentStarterKit: Project = {
       stack: 'Shell · Markdown',
       previewTitle: 'Verification Gates',
       previewSubtitle: 'Стандарты качества, встроенные прямо в репозиторий.',
+      previewShots: [
+        {
+          src: '/images/shots/agent-starter-kit/01-verify.svg',
+          title: 'Контроль гейтов',
+          caption: 'Скрипт verify-project.sh проверяет инварианты и типы.',
+        },
+        {
+          src: '/images/shots/agent-starter-kit/02-structure.svg',
+          title: 'Структура репозитория',
+          caption: 'Стандартизированные каталоги docs/ и AGENTS.md.',
+        },
+        {
+          src: '/images/shots/agent-starter-kit/03-changelog.svg',
+          title: 'История версий',
+          caption: 'Прослеживаемость изменений и верификация релизов.',
+        },
+      ],
+      support: {
+        eyebrow: 'AGENT STARTER KIT / ПОМОЩЬ',
+        title: 'Стандарты без трения.',
+        description: 'Шаблоны правил, проверки verify-project.sh, контракты и обновление стандартов.',
+        sections: [
+          {
+            title: 'Интеграция стандартов в репозиторий',
+            text: 'Используйте init-project.sh для автоматического развёртывания AGENTS.md, архитектурных шаблонов docs/ и скриптов проверки.',
+          },
+          {
+            title: 'Настройка Verification Gates',
+            text: 'Скрипт verify-project.sh выполняет строгие проверки перед коммитом: соответствие AGENTS.md, статическую типизацию, линтинг и тесты.',
+          },
+          {
+            title: 'Диагностика сбоев',
+            items: [
+              'Если проверка падает на шаге инвариантов, проверьте актуальность docs/decisions.md.',
+              'Проверьте права на исполнение скриптов: chmod +x scripts/*.sh.',
+              'Убедитесь, что симлинк CLAUDE.md указывает на AGENTS.md.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues публичны. Не публикуйте токены и конфиденциальные данные.',
+      },
+      privacy: {
+        eyebrow: 'AGENT STARTER KIT / ДАННЫЕ И ПРИВАТНОСТЬ',
+        title: 'Локальные шаблоны. Открытый код.',
+        description: 'Как шаблоны Agent Starter Kit гарантируют безопасность вашего кода.',
+        sections: [
+          {
+            title: 'Полностью офлайн',
+            text: 'Шаблоны, спецификации и проверочные скрипты хранятся непосредственно в вашем Git-репозитории и не зависят от внешних облаков.',
+          },
+          {
+            title: 'Защита от утечки секретов',
+            text: 'Встроенные verification gates запрещают коммит токенов, ключей доступа и приватных конфигураций.',
+          },
+          {
+            title: 'Удаление',
+            text: 'Удаление шаблонов и скриптов из репозитория выполняется обычными командами Git.',
+          },
+        ],
+        notice: 'Составлено на основе официальной документации проекта Agent Starter Kit.',
+      },
       capabilities: [
         {
           number: '01',
@@ -85,6 +146,67 @@ export const agentStarterKit: Project = {
       stack: 'Shell · Markdown',
       previewTitle: 'Verification Gates',
       previewSubtitle: 'Quality standards embedded right into the repository.',
+      previewShots: [
+        {
+          src: '/images/shots/agent-starter-kit/01-verify.svg',
+          title: 'Gate Control',
+          caption: 'verify-project.sh runner validates invariants and types.',
+        },
+        {
+          src: '/images/shots/agent-starter-kit/02-structure.svg',
+          title: 'Repository Structure',
+          caption: 'Standardized docs/ directories and AGENTS.md.',
+        },
+        {
+          src: '/images/shots/agent-starter-kit/03-changelog.svg',
+          title: 'Version History',
+          caption: 'Traceability of changes and release verification.',
+        },
+      ],
+      support: {
+        eyebrow: 'AGENT STARTER KIT / HELP',
+        title: 'Frictionless standards.',
+        description: 'Rule templates, verify-project.sh gates, contracts, and guideline upgrades.',
+        sections: [
+          {
+            title: 'Repository integration',
+            text: 'Use init-project.sh to bootstrap AGENTS.md, docs/ architecture templates, and verification scripts into your codebase.',
+          },
+          {
+            title: 'Configuring Verification Gates',
+            text: 'verify-project.sh runs strict pre-commit checks: invariant compliance, strict typing, linting, and regression tests.',
+          },
+          {
+            title: 'Diagnostics',
+            items: [
+              'If gate fails on invariants, verify docs/decisions.md.',
+              'Ensure scripts have executable permissions: chmod +x scripts/*.sh.',
+              'Confirm CLAUDE.md symlink points to AGENTS.md.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues are public. Never submit private tokens or keys.',
+      },
+      privacy: {
+        eyebrow: 'AGENT STARTER KIT / DATA & PRIVACY',
+        title: 'Local templates. Open code.',
+        description: 'How Agent Starter Kit standards safeguard repository source code.',
+        sections: [
+          {
+            title: 'Fully offline',
+            text: 'Templates, specifications, and gate scripts live directly in your Git repository with no cloud dependencies.',
+          },
+          {
+            title: 'Secret leak protection',
+            text: 'Built-in verification gates block accidental commits of credentials, private keys, and environment files.',
+          },
+          {
+            title: 'Removal',
+            text: 'Delete templates and gate scripts using normal Git file operations.',
+          },
+        ],
+        notice: 'Based on official open-source Agent Starter Kit documentation.',
+      },
       capabilities: [
         {
           number: '01',

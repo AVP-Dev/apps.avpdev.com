@@ -25,6 +25,34 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface PreviewShot {
+  src: string;
+  title: string;
+  caption: string;
+}
+
+export interface SupportSection {
+  title: string;
+  text?: string;
+  items?: string[];
+}
+
+export interface ProjectSupport {
+  eyebrow: string;
+  title: string;
+  description: string;
+  sections: SupportSection[];
+  issuesNotice?: string;
+}
+
+export interface ProjectPrivacy {
+  eyebrow: string;
+  title: string;
+  description: string;
+  sections: SupportSection[];
+  notice?: string;
+}
+
 export interface ProjectCopy {
   eyebrow: string;
   title: string;
@@ -37,6 +65,9 @@ export interface ProjectCopy {
   stack: string;
   previewTitle?: string;
   previewSubtitle?: string;
+  previewShots?: PreviewShot[];
+  support?: ProjectSupport;
+  privacy?: ProjectPrivacy;
   capabilities: Capability[];
   installTitle: string;
   installSubtitle: string;

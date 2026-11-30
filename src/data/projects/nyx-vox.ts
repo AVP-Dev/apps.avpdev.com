@@ -26,6 +26,86 @@ export const nyxVox: Project = {
       stack: 'Rust · Tauri 2 · Whisper',
       previewTitle: 'На рабочем столе',
       previewSubtitle: 'Мгновенная вставка в активное окно.',
+      previewShots: [
+        {
+          src: '/images/shots/nyx-vox/01-recording.png',
+          title: 'Активная запись',
+          caption: 'Индикатор речи и потоковая буферизация звука.',
+        },
+        {
+          src: '/images/shots/nyx-vox/02-settings.png',
+          title: 'Движки Whisper',
+          caption: 'Локальные модели Whisper и настройка VAD.',
+        },
+        {
+          src: '/images/shots/nyx-vox/03-result.png',
+          title: 'Авто-вставка',
+          caption: 'Мгновенная вставка распознанного текста в активное окно.',
+        },
+      ],
+      support: {
+        eyebrow: 'NYX VOX / ПОМОЩЬ',
+        title: 'Разберёмся.',
+        description: 'Установка, системные разрешения, настройка локального Whisper и прямой канал в проект. Без форм, которые уходят в никуда.',
+        sections: [
+          {
+            title: 'NYX Vox 1.6.3: авто-вставка и подписи обновлений',
+            text: 'В релизе v1.6.3 улучшена стабильность вставки текста в активное окно на macOS и обновлены файлы проверки подписи (.sig и latest.json). Если авто-вставка не срабатывает в конкретном редакторе или терминале, проверьте, что NYX Vox добавлен в Системные настройки → Конфиденциальность и безопасность → Универсальный доступ.',
+          },
+          {
+            title: 'Установка и обновление через Homebrew',
+            text: 'На macOS используйте один способ установки: либо Homebrew Cask (brew install --cask avp-dev/apps/nyx-vox), либо ручную установку из .dmg. При переходе на Homebrew удалите старую копию из /Applications, сохранив настройки и модели.',
+          },
+          {
+            title: 'Что-то не работает?',
+            items: [
+              'Убедитесь, что выданы разрешения на Микрофон и Универсальный доступ (Accessibility).',
+              'Проверьте, что скачана актуальная версия для вашей архитектуры (Apple Silicon или Windows x64).',
+              'При локальном распознавании убедитесь, что выбранная модель Whisper загружена и не блокируется защитными средствами.',
+            ],
+          },
+          {
+            title: 'Как сообщить об ошибке',
+            text: 'Укажите версию ОС, версию NYX Vox, шаги воспроизведения и ожидаемый результат. Не прикладывайте к публичному обращению фрагменты продиктованных личных текстов или ключи API.',
+          },
+          {
+            title: 'Удаление приложения и данных',
+            items: [
+              'Закройте NYX Vox и удалите приложение из /Applications (или выполните brew uninstall --cask avp-dev/apps/nyx-vox).',
+              'Чтобы удалить загруженные модели Whisper и конфигурацию, сотрите локальный каталог данных приложения.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues публичны и требуют учётную запись GitHub. Не публикуйте токены и личные данные.',
+      },
+      privacy: {
+        eyebrow: 'NYX VOX / ДАННЫЕ И ПРИВАТНОСТЬ',
+        title: 'Ваш голос. На вашем устройстве.',
+        description: 'Как текущая сборка NYX Vox обрабатывает аудио, историю диктовки и сетевые запросы.',
+        sections: [
+          {
+            title: 'Локальное хранение данных',
+            text: 'Приложение не требует учётной записи и не собирает телеметрию. Настройки, резервная история распознавания и загруженные модели Whisper хранятся локально в каталоге данных пользователя.',
+          },
+          {
+            title: 'Обработка аудио и режимы работы',
+            text: 'В локальном режиме аудиопоток обрабатывается на вашем процессоре с помощью Whisper и не покидает компьютер. При явном выборе внешнего провайдера аудио передаётся напрямую по вашему API-ключу в соответствии с политикой выбранного сервиса.',
+          },
+          {
+            title: 'Сетевые запросы',
+            text: 'Проверка обновлений использует манифест latest.json и релизы GitHub; установка через Homebrew обращается к формулам GitHub/Homebrew. Инфраструктура раздачи получает стандартные технические метаданные HTTP-запроса (включая IP-адрес).',
+          },
+          {
+            title: 'Удаление данных',
+            text: 'Закройте приложение, удалите бинарный файл и сотрите локальный каталог конфигурации. После этого на устройстве не остаётся сохранённых моделей и истории диктовки.',
+          },
+          {
+            title: 'Вопросы по приватности',
+            text: 'Используйте страницу поддержки. Обращения в GitHub Issues публичны — не включайте в них конфиденциальные данные.',
+          },
+        ],
+        notice: 'Составлено на основе открытой документации проекта NYX Vox.',
+      },
       capabilities: [
         {
           number: '01',
@@ -108,6 +188,86 @@ export const nyxVox: Project = {
       stack: 'Rust · Tauri 2 · Whisper',
       previewTitle: 'On Desktop',
       previewSubtitle: 'Instant insertion into the active window.',
+      previewShots: [
+        {
+          src: '/images/shots/nyx-vox/01-recording.png',
+          title: 'Active Recording',
+          caption: 'Speech level indicator and real-time audio buffering.',
+        },
+        {
+          src: '/images/shots/nyx-vox/02-settings.png',
+          title: 'Whisper Engines',
+          caption: 'On-device Whisper models and VAD thresholds.',
+        },
+        {
+          src: '/images/shots/nyx-vox/03-result.png',
+          title: 'Auto-paste',
+          caption: 'Instant transcription insertion into target window.',
+        },
+      ],
+      support: {
+        eyebrow: 'NYX VOX / HELP',
+        title: 'Let\'s sort it out.',
+        description: 'Installation, system permissions, on-device Whisper setup, and direct project channel.',
+        sections: [
+          {
+            title: 'NYX Vox 1.6.3: auto-paste & update signatures',
+            text: 'Release v1.6.3 improves window paste stability on macOS and updates cryptographic signature assets (.sig and latest.json). Grant Accessibility permissions if typing does not trigger.',
+          },
+          {
+            title: 'Homebrew installation & updates',
+            text: 'On macOS, pick one installation route: either Homebrew Cask (brew install --cask avp-dev/apps/nyx-vox) or manual .dmg installation.',
+          },
+          {
+            title: 'Troubleshooting checklist',
+            items: [
+              'Verify Microphone and Accessibility permissions are granted.',
+              'Ensure you downloaded the proper release for your architecture (Apple Silicon vs Windows x64).',
+              'Check that the on-device Whisper model is fully downloaded and unblocked.',
+            ],
+          },
+          {
+            title: 'Filing a bug report',
+            text: 'Include your OS version, NYX Vox version, exact reproduction steps, and expected outcome. Never attach private voice recordings or secret API keys.',
+          },
+          {
+            title: 'Data & application removal',
+            items: [
+              'Quit NYX Vox and delete the application from /Applications.',
+              'Remove the user configuration directory to clear models and local transcription cache.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues are public. Do not submit sensitive tokens or private information.',
+      },
+      privacy: {
+        eyebrow: 'NYX VOX / DATA & PRIVACY',
+        title: 'Your voice. On your device.',
+        description: 'How current builds of NYX Vox process audio, dictation history, and network calls.',
+        sections: [
+          {
+            title: 'Local data storage',
+            text: 'The app requires no user accounts and collects zero telemetry. Preferences and models remain on your device.',
+          },
+          {
+            title: 'Audio processing & operating modes',
+            text: 'In local mode, speech is transcribed on your hardware via Whisper and never leaves your computer. Cloud STT only sends audio when explicitly chosen using your personal API key.',
+          },
+          {
+            title: 'Network requests',
+            text: 'Update checks query GitHub Releases and latest.json. Package downloads connect to GitHub hosting infrastructure.',
+          },
+          {
+            title: 'Data removal',
+            text: 'Delete the app and erase the application support folder to leave zero local footprints.',
+          },
+          {
+            title: 'Privacy inquiries',
+            text: 'Use the support page and GitHub Issues for project questions.',
+          },
+        ],
+        notice: 'Based on official open-source NYX Vox project documentation.',
+      },
       capabilities: [
         {
           number: '01',

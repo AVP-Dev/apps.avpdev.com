@@ -1,0 +1,275 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { projects, type Locale } from '../../../data/projects';
+import { githubFacts } from '../../../data/github';
+import { ui } from '../../../data/ui';
+
+export function getStaticPaths() {
+  const locales: Locale[] = ['ru', 'en'];
+  return locales.flatMap((locale) =>
+    projects.map((project) => ({
+      params: { locale, slug: project.slug },
+    }))
+  );
+}
+
+const { locale, slug } = Astro.params as { locale: Locale; slug: string };
+const isRu = locale === 'ru';
+const t = ui[locale];
+
+const project = projects.find((p) => p.slug === slug);
+if (!project) {
+  throw new Error(`Project not found: ${slug}`);
+}
+
+const copy = project.copy[locale];
+const support = copy.support;
+const facts = githubFacts(project);
+const currentVersion = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.versionBadge ?? '';
+
+const pageTitle = `${copy.title} — ${t.navSupport} — AVP-Dev Apps`;
+const pageDesc = support?.description ?? copy.description;
+const canonicalPath = `/${locale}/${project.slug}/support/`;
+
+const repoUrl = `https://github.com/${project.repo}`;
+const issuesUrl = `${repoUrl}/issues`;
+---
+
+<SiteLayout
+  locale={locale}
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+>
+  <div class="wrap project-doc-container">
+    <!-- Contextual Sub-nav -->
+    <div class="project-doc-subnav">
+      <a href={`/${locale}/#apps`} class="doc-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>{t.allProjects}</span>
+      </a>
+      <div class="doc-nav-links">
+        <a href={`/${locale}/${project.slug}/`} class="doc-nav-item">{t.navOverview}</a>
+        <a href={`/${locale}/${project.slug}/support/`} class="doc-nav-item active">{t.navSupport}</a>
+        <a href={`/${locale}/${project.slug}/privacy/`} class="doc-nav-item">{t.navPrivacy}</a>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="project-doc-article">
+      <header class="doc-header">
+        <span class="doc-eyebrow font-mono text-mono-sm">
+          {support?.eyebrow ?? `${copy.title.toUpperCase()} / ${t.navSupport.toUpperCase()}`}
+        </span>
+        <h1 class="doc-title font-headline">
+          {support?.title ?? (isRu ? 'Поддержка и диагностика' : 'Support & Troubleshooting')}
+        </h1>
+        <p class="doc-lead font-body">
+          {support?.description ?? copy.summary}
+        </p>
+      </header>
+
+      {support?.sections.map((section) => (
+        <section class="doc-section">
+          <h2 class="doc-section-title font-headline">{section.title}</h2>
+          {section.text && <p class="doc-section-text font-body">{section.text}</p>}
+          {section.items && (
+            <ol class="doc-list font-body">
+              {section.items.map((item) => (
+                <li class="doc-list-item">{item}</li>
+              ))}
+            </ol>
+          )}
+        </section>
+      ))}
+
+      {support?.issuesNotice && (
+        <p class="doc-notice font-mono text-mono-sm">
+          {support.issuesNotice}
+        </p>
+      )}
+
+      <!-- Action buttons -->
+      <div class="doc-actions">
+        <a
+          href={issuesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          <span>{isRu ? 'Открыть GitHub Issues' : 'Open GitHub Issues'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={project.docs ?? `${repoUrl}#readme`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="doc-ext-link"
+        >
+          <span>{isRu ? 'Полная документация на GitHub' : 'Full GitHub Documentation'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</SiteLayout>
+
+<style>
+  .project-doc-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding-top: var(--gutter-lg);
+    padding-bottom: var(--section-spacing);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-xl);
+  }
+
+  .project-doc-subnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gutter-md);
+    padding-bottom: var(--gutter-md);
+    border-bottom: 1px solid var(--color-dark-outline-variant);
+  }
+
+  .doc-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-dark-secondary);
+    text-decoration: none;
+    transition: color var(--duration-state-change) ease-out;
+  }
+
+  .doc-back-link:hover {
+    color: var(--color-dark-on-surface);
+  }
+
+  .doc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--gutter-lg);
+  }
+
+  .doc-nav-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-dark-secondary);
+    text-decoration: none;
+    transition: color var(--duration-state-change) ease-out;
+  }
+
+  .doc-nav-item:hover {
+    color: var(--color-dark-on-surface);
+  }
+
+  .doc-nav-item.active {
+    color: var(--color-dark-tertiary);
+  }
+
+  .project-doc-article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-xl);
+  }
+
+  .doc-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-sm);
+  }
+
+  .doc-eyebrow {
+    color: var(--color-dark-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .doc-title {
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: var(--color-dark-on-surface);
+  }
+
+  .doc-lead {
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--color-dark-secondary);
+  }
+
+  .doc-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-sm);
+  }
+
+  .doc-section-title {
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    color: var(--color-dark-on-surface);
+  }
+
+  .doc-section-text {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--color-dark-secondary);
+  }
+
+  .doc-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-xs);
+  }
+
+  .doc-list-item {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--color-dark-secondary);
+  }
+
+  .doc-notice {
+    padding-top: var(--gutter-sm);
+    color: var(--color-dark-secondary);
+    border-top: 1px solid var(--color-dark-outline-variant);
+  }
+
+  .doc-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gutter-md);
+    padding-top: var(--gutter-sm);
+  }
+
+  .doc-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark-secondary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color var(--duration-state-change) ease-out;
+  }
+
+  .doc-ext-link:hover {
+    color: var(--color-dark-on-surface);
+  }
+
+  @media (max-width: 640px) {
+    .doc-title {
+      font-size: 30px;
+      line-height: 34px;
+    }
+  }
+</style>

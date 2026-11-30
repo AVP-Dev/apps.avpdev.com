@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PreviewCarousel from '../../components/PreviewCarousel.astro';
 import { listedProjects as projects, githubFacts, formatShortDate } from '../../data/github';
 import { ui } from '../../data/ui';
 
@@ -131,52 +132,11 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               </div>
             </div>
 
-            <!-- Right Interactive Preview -->
+            <!-- Right Interactive Preview / Carousel -->
             <div class="split-card-preview">
-              <div class="preview-top-bar">
-                <span class="card-tag">{isRu ? 'На рабочем столе' : 'On Desktop'}</span>
-                <span id="vox-counter" class="tabular-nums">01 / 03</span>
-              </div>
-
-              <div class="preview-frame">
-                <div class="preview-frame-header">
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="preview-live-dot" aria-hidden="true"></span>
-                    <span id="vox-slide-title" class="font-mono" style="color: var(--color-dark-on-surface);">
-                      {isRu ? 'NYX VOX · ПОТОКОВЫЙ ВВОД' : 'NYX VOX · STREAMING INPUT'}
-                    </span>
-                  </div>
-                  <span class="tabular-nums" style="color: var(--color-dark-secondary);">340 ms</span>
-                </div>
-                <div id="vox-slide-body" class="preview-frame-content">
-                  <div class="preview-bubble">
-                    <p>{isRu ? '«Добавь проверку контрольной суммы SHA-256 перед распаковкой архива релиза…»' : '"Add SHA-256 checksum verification before extracting release archives…"'}</p>
-                  </div>
-                  <div class="preview-meta-row">
-                    <span>{isRu ? 'Движок: Whisper Large v3 (local)' : 'Engine: Whisper Large v3 (local)'}</span>
-                    <span>→ Cursor</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="carousel-controls">
-                <p id="vox-caption" class="carousel-caption">
-                  {isRu ? 'Мгновенная вставка в активное окно.' : 'Instant insertion into the active window.'}
-                </p>
-                <div class="carousel-nav">
-                  <button type="button" id="vox-prev" aria-label={isRu ? 'Предыдущий слайд' : 'Previous slide'} class="carousel-arrow-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                  </button>
-                  <div class="carousel-dots" aria-hidden="true">
-                    <span class="vox-dot carousel-dot active"></span>
-                    <span class="vox-dot carousel-dot inactive"></span>
-                    <span class="vox-dot carousel-dot inactive"></span>
-                  </div>
-                  <button type="button" id="vox-next" aria-label={isRu ? 'Следующий слайд' : 'Next slide'} class="carousel-arrow-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </button>
-                </div>
-              </div>
+              {nyxProject.copy[locale].previewShots && (
+                <PreviewCarousel shots={nyxProject.copy[locale].previewShots} id="home-nyx-vox" />
+              )}
             </div>
           </div>
         </article>
@@ -230,18 +190,24 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               </div>
             </div>
 
-            <!-- Terminal Preview -->
+            <!-- Terminal Preview / Carousel -->
             <div class="col-card-preview">
-              <div class="preview-top-bar">
-                <span class="card-tag">{isRu ? 'В терминале' : 'In Terminal'}</span>
-                <span>Homebrew · Rust</span>
-              </div>
-              <div class="terminal-frame">
-                <div class="term-cmd">$ talos pair --plan docs/spec.md</div>
-                <div class="term-dim">[writer] claude-code · editing src/sync.ts</div>
-                <div class="term-dim">[review] codex · 0 blockers · SHA-256 verified</div>
-                <div class="term-accent">[done] ready for commit</div>
-              </div>
+              {talosProject.copy[locale].previewShots ? (
+                <PreviewCarousel shots={talosProject.copy[locale].previewShots} id="home-talos" />
+              ) : (
+                <div>
+                  <div class="preview-top-bar">
+                    <span class="card-tag">{isRu ? 'В терминале' : 'In Terminal'}</span>
+                    <span>Homebrew · Rust</span>
+                  </div>
+                  <div class="terminal-frame">
+                    <div class="term-cmd">$ talos pair --plan docs/spec.md</div>
+                    <div class="term-dim">[writer] claude-code · editing src/sync.ts</div>
+                    <div class="term-dim">[review] codex · 0 blockers · SHA-256 verified</div>
+                    <div class="term-accent">[done] ready for commit</div>
+                  </div>
+                </div>
+              )}
             </div>
           </article>
         )}
@@ -291,18 +257,24 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               </div>
             </div>
 
-            <!-- Mailbox Preview -->
+            <!-- Mailbox Preview / Carousel -->
             <div class="col-card-preview">
-              <div class="preview-top-bar">
-                <span class="card-tag">{isRu ? 'Обмен патчами' : 'Patch Exchange'}</span>
-                <span>MIT</span>
-              </div>
-              <div class="terminal-frame">
-                <div class="term-cmd">envelope #04 · sealed-patch.diff</div>
-                <div class="term-dim">lock: .pair-mailbox/writer.lock (atomic)</div>
-                <div class="term-dim">sha256: 9f84c2…e10b · status: approved</div>
-                <div class="term-accent">targets: Claude · Codex · OpenCode · OMP</div>
-              </div>
+              {pairProject.copy[locale].previewShots ? (
+                <PreviewCarousel shots={pairProject.copy[locale].previewShots} id="home-pair" />
+              ) : (
+                <div>
+                  <div class="preview-top-bar">
+                    <span class="card-tag">{isRu ? 'Обмен патчами' : 'Patch Exchange'}</span>
+                    <span>MIT</span>
+                  </div>
+                  <div class="terminal-frame">
+                    <div class="term-cmd">envelope #04 · sealed-patch.diff</div>
+                    <div class="term-dim">lock: .pair-mailbox/writer.lock (atomic)</div>
+                    <div class="term-dim">sha256: 9f84c2…e10b · status: approved</div>
+                    <div class="term-accent">targets: Claude · Codex · OpenCode · OMP</div>
+                  </div>
+                </div>
+              )}
             </div>
           </article>
         )}
@@ -359,19 +331,25 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
             </div>
 
             <div class="split-card-preview">
-              <div class="preview-top-bar">
-                <span class="card-tag">Verification Gates</span>
-                <span>CHANGELOG</span>
-              </div>
-              <div class="terminal-frame">
-                <div class="term-cmd" style="padding-bottom: 6px; border-bottom: 1px solid var(--color-dark-outline-variant);">$ ./scripts/verify-gates.sh</div>
-                <div class="term-dim">[ok] AGENTS.md contract & module boundaries</div>
-                <div class="term-dim">[ok] typecheck + unit tests + build</div>
-                <div class="term-accent">[pass] ready for review · v2026.5.1</div>
-              </div>
-              <p class="carousel-caption">
-                {isRu ? 'Стандарты качества, встроенные прямо в репозиторий.' : 'Quality standards embedded right into the repository.'}
-              </p>
+              {kitProject.copy[locale].previewShots ? (
+                <PreviewCarousel shots={kitProject.copy[locale].previewShots} id="home-kit" />
+              ) : (
+                <div>
+                  <div class="preview-top-bar">
+                    <span class="card-tag">Verification Gates</span>
+                    <span>CHANGELOG</span>
+                  </div>
+                  <div class="terminal-frame">
+                    <div class="term-cmd" style="padding-bottom: 6px; border-bottom: 1px solid var(--color-dark-outline-variant);">$ ./scripts/verify-gates.sh</div>
+                    <div class="term-dim">[ok] AGENTS.md contract & module boundaries</div>
+                    <div class="term-dim">[ok] typecheck + unit tests + build</div>
+                    <div class="term-accent">[pass] ready for review · v2026.5.1</div>
+                  </div>
+                  <p class="carousel-caption">
+                    {isRu ? 'Стандарты качества, встроенные прямо в репозиторий.' : 'Quality standards embedded right into the repository.'}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </article>
@@ -437,77 +415,11 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
           <h2 class="text-headline-lg callout-title">{t.calloutTitle}</h2>
           <p class="callout-desc">{t.calloutDesc}</p>
         </div>
-        <a href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer" class="callout-btn">
-          <span>{t.calloutCta}</span>
+        <a href={`/${locale}/support/`} class="callout-btn">
+          <span>{t.navSupport}</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
     </section>
   </div>
-
-  <!-- Interactive script for NYX Vox carousel -->
-  <script is:inline define:vars={{ isRu }}>
-    (function () {
-      const slides = isRu ? [
-        {
-          title: 'NYX VOX · ПОТОКОВЫЙ ВВОД',
-          caption: 'Мгновенная вставка в активное окно.',
-          body: '<div class="preview-bubble"><p>«Добавь проверку контрольной суммы SHA-256 перед распаковкой архива релиза…»</p></div><div class="preview-meta-row"><span>Движок: Whisper Large v3 (local)</span><span>→ Cursor</span></div>'
-        },
-        {
-          title: 'NYX VOX · УМНЫЙ VAD',
-          caption: 'Автоматическое определение пауз и речи.',
-          body: '<div class="preview-bubble"><p>Порог тишины: 420 ms · Буфер сохранён</p></div><div class="preview-meta-row"><span>Статус: Готов к записи</span><span>⌥ Space</span></div>'
-        },
-        {
-          title: 'NYX VOX · РЕЗЕРВНОЕ ВОССТАНОВЛЕНИЕ',
-          caption: 'Текст не теряется при сбое сети.',
-          body: '<div class="preview-bubble"><p>Облачный API недоступен → Переключено на локальный Whisper</p></div><div class="preview-meta-row"><span>История: 12 последних записей</span><span>Local</span></div>'
-        }
-      ] : [
-        {
-          title: 'NYX VOX · STREAMING INPUT',
-          caption: 'Instant insertion into the active window.',
-          body: '<div class="preview-bubble"><p>"Add SHA-256 checksum verification before extracting release archives…"</p></div><div class="preview-meta-row"><span>Engine: Whisper Large v3 (local)</span><span>→ Cursor</span></div>'
-        },
-        {
-          title: 'NYX VOX · SMART VAD',
-          caption: 'Automatic pause and speech detection.',
-          body: '<div class="preview-bubble"><p>Silence threshold: 420 ms · Audio buffer preserved</p></div><div class="preview-meta-row"><span>Status: Ready to record</span><span>⌥ Space</span></div>'
-        },
-        {
-          title: 'NYX VOX · RECOVERY FALLBACK',
-          caption: 'Text is never lost when network drops.',
-          body: '<div class="preview-bubble"><p>Cloud API unavailable → Switched to local Whisper</p></div><div class="preview-meta-row"><span>History: 12 recent sessions</span><span>Local</span></div>'
-        }
-      ];
-
-      let idx = 0;
-      const titleEl = document.getElementById('vox-slide-title');
-      const bodyEl = document.getElementById('vox-slide-body');
-      const capEl = document.getElementById('vox-caption');
-      const cntEl = document.getElementById('vox-counter');
-      const dots = document.querySelectorAll('.vox-dot');
-
-      function render() {
-        const s = slides[idx];
-        if (titleEl) titleEl.textContent = s.title;
-        if (bodyEl) bodyEl.innerHTML = s.body;
-        if (capEl) capEl.textContent = s.caption;
-        if (cntEl) cntEl.textContent = '0' + (idx + 1) + ' / 03';
-        dots.forEach((d, i) => {
-          if (i === idx) {
-            d.className = 'vox-dot carousel-dot active';
-          } else {
-            d.className = 'vox-dot carousel-dot inactive';
-          }
-        });
-      }
-
-      const prev = document.getElementById('vox-prev');
-      const next = document.getElementById('vox-next');
-      if (prev) prev.addEventListener('click', () => { idx = (idx + 2) % 3; render(); });
-      if (next) next.addEventListener('click', () => { idx = (idx + 1) % 3; render(); });
-    })();
-  </script>
 </SiteLayout>

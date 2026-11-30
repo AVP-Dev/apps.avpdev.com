@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" fill="none">
+  <rect width="600" height="360" rx="8" fill="#131617"/>
+  <rect x="0.5" y="0.5" width="599" height="359" rx="7.5" stroke="#2A3033"/>
+  <circle cx="24" cy="20" r="4" fill="#EF4444"/>
+  <circle cx="38" cy="20" r="4" fill="#F59E0B"/>
+  <circle cx="52" cy="20" r="4" fill="#10B981"/>
+  <text x="74" y="24" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">terminal — ./scripts/verify-project.sh</text>
+  <line x1="0" y1="38" x2="600" y2="38" stroke="#2A3033"/>
+
+  <text x="24" y="70" font-family="'PT Mono', monospace" font-size="13" fill="#7DD3FC">$ ./scripts/verify-project.sh</text>
+  <text x="24" y="100" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">[01/05] Checking AGENTS.md contract &amp; architectural invariants...</text>
+  <text x="520" y="100" font-family="'PT Mono', monospace" font-size="12" fill="#34D399">PASSED</text>
+  
+  <text x="24" y="130" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">[02/05] Validating TypeScript strict compilation &amp; contracts...</text>
+  <text x="520" y="130" font-family="'PT Mono', monospace" font-size="12" fill="#34D399">PASSED</text>
+
+  <text x="24" y="160" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">[03/05] Running static analysis &amp; security gate scan...</text>
+  <text x="520" y="160" font-family="'PT Mono', monospace" font-size="12" fill="#34D399">PASSED</text>
+
+  <text x="24" y="190" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">[04/05] Verifying test suite &amp; regression guarantees...</text>
+  <text x="520" y="190" font-family="'PT Mono', monospace" font-size="12" fill="#34D399">PASSED</text>
+
+  <text x="24" y="220" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">[05/05] Checking git status &amp; clean working tree...</text>
+  <text x="520" y="220" font-family="'PT Mono', monospace" font-size="12" fill="#34D399">PASSED</text>
+
+  <line x1="24" y1="250" x2="576" y2="250" stroke="#2A3033"/>
+  <text x="24" y="280" font-family="'PT Mono', monospace" font-size="13" font-weight="bold" fill="#34D399">✓ ALL GATES PASSED (5/5) — Ready for commit and review</text>
+  <text x="24" y="310" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">Verified with Agent Starter Kit v2026.5.1</text>
+</svg>

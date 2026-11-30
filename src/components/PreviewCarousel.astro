@@ -1,0 +1,236 @@
+---
+import type { PreviewShot } from '../data/project-types';
+
+interface Props {
+  shots: PreviewShot[];
+  id?: string;
+}
+
+const { shots, id = 'carousel' } = Astro.props;
+---
+
+<div class="preview-carousel" data-carousel-id={id}>
+  <div class="preview-top-bar">
+    <span class="card-tag carousel-title">{shots[0]?.title ?? 'В работе'}</span>
+    <div class="carousel-controls">
+      <button type="button" class="carousel-nav-btn prev" aria-label="Предыдущий кадр">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span class="tabular-nums font-mono carousel-counter">01 / {String(shots.length).padStart(2, '0')}</span>
+      <button type="button" class="carousel-nav-btn next" aria-label="Следующий кадр">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="carousel-viewport">
+    {shots.map((shot, idx) => (
+      <div class={`carousel-slide ${idx === 0 ? 'active' : ''}`} data-index={idx} data-title={shot.title} data-caption={shot.caption}>
+        {shot.src.endsWith('.svg') || shot.src.endsWith('.png') || shot.src.endsWith('.jpg') ? (
+          <img src={shot.src} alt={shot.title} loading={idx === 0 ? 'eager' : 'lazy'} class="carousel-img" />
+        ) : null}
+      </div>
+    ))}
+  </div>
+
+  <div class="carousel-footer">
+    <p class="carousel-caption font-mono">{shots[0]?.caption}</p>
+    <div class="carousel-dots" role="tablist">
+      {shots.map((_, idx) => (
+        <button
+          type="button"
+          class={`carousel-dot ${idx === 0 ? 'active' : ''}`}
+          data-index={idx}
+          role="tab"
+          aria-label={`Кадр ${idx + 1}`}
+        />
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .preview-carousel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-dark-surface-dim);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-dark-outline-variant);
+  }
+
+  .preview-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--gutter-sm) var(--gutter-md);
+    border-bottom: 1px solid var(--color-dark-outline-variant);
+    background-color: var(--color-dark-surface-container);
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .carousel-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid var(--color-dark-outline-variant);
+    color: var(--color-dark-secondary);
+    cursor: pointer;
+    transition: all var(--duration-state-change) ease-out;
+  }
+
+  .carousel-nav-btn:hover {
+    color: var(--color-dark-on-surface);
+    border-color: var(--color-dark-outline);
+    background-color: var(--color-dark-surface-container-high);
+  }
+
+  .carousel-counter {
+    font-size: 11px;
+    color: var(--color-dark-secondary);
+  }
+
+  .carousel-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0E1011;
+    overflow: hidden;
+  }
+
+  .carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-surface-hover) ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .carousel-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .carousel-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .carousel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--gutter-sm) var(--gutter-md);
+    border-top: 1px solid var(--color-dark-outline-variant);
+    background-color: var(--color-dark-surface-container-low);
+    gap: 12px;
+  }
+
+  .carousel-caption {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--color-dark-secondary);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    shrink: 0;
+  }
+
+  .carousel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-dark-outline-variant);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all var(--duration-state-change) ease-out;
+  }
+
+  .carousel-dot.active {
+    background-color: var(--color-dark-primary);
+    width: 14px;
+  }
+</style>
+
+<script>
+  function initCarousels() {
+    const carousels = document.querySelectorAll<HTMLElement>('.preview-carousel');
+    carousels.forEach(carousel => {
+      const slides = carousel.querySelectorAll<HTMLElement>('.carousel-slide');
+      if (slides.length <= 1) return;
+
+      const titleEl = carousel.querySelector<HTMLElement>('.carousel-title');
+      const counterEl = carousel.querySelector<HTMLElement>('.carousel-counter');
+      const captionEl = carousel.querySelector<HTMLElement>('.carousel-caption');
+      const dots = carousel.querySelectorAll<HTMLElement>('.carousel-dot');
+      const prevBtn = carousel.querySelector<HTMLElement>('.carousel-nav-btn.prev');
+      const nextBtn = carousel.querySelector<HTMLElement>('.carousel-nav-btn.next');
+
+      let current = 0;
+
+      function goTo(idx: number) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+
+        const activeSlide = slides[current];
+        if (titleEl && activeSlide.dataset.title) {
+          titleEl.textContent = activeSlide.dataset.title;
+        }
+        if (captionEl && activeSlide.dataset.caption) {
+          captionEl.textContent = activeSlide.dataset.caption;
+        }
+        if (counterEl) {
+          counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        }
+      }
+
+      prevBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        goTo(current - 1);
+      });
+
+      nextBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        goTo(current + 1);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          goTo(i);
+        });
+      });
+    });
+  }
+
+  initCarousels();
+  document.addEventListener('astro:page-load', initCarousels);
+</script>

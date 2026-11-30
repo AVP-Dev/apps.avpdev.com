@@ -1,0 +1,291 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { projects, type Locale } from '../../data/projects';
+import { ui } from '../../data/ui';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'ru' } },
+    { params: { locale: 'en' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const isRu = locale === 'ru';
+const t = ui[locale];
+
+const pageTitle = isRu
+  ? 'Поддержка — AVP-Dev Apps'
+  : 'Support — AVP-Dev Apps';
+
+const pageDesc = isRu
+  ? 'Инструкции по установке, частые вопросы, диагностика и прямые ссылки на GitHub Issues для каждого инструмента AVP-Dev.'
+  : 'Installation instructions, FAQs, troubleshooting, and direct links to GitHub Issues for each AVP-Dev tool.';
+
+const canonicalPath = `/${locale}/support/`;
+
+const projectSubtitles: Record<string, { ru: string; en: string }> = {
+  'nyx-vox': {
+    ru: 'macOS · Windows · Установка, микрофон и локальный Whisper',
+    en: 'macOS · Windows · Setup, microphone, and on-device Whisper',
+  },
+  'talos': {
+    ru: 'macOS · Linux · CLI, контракты безопасности и ранбук оператора',
+    en: 'macOS · Linux · CLI, security contracts, and operator runbook',
+  },
+  'pair-mailbox': {
+    ru: 'Python · MCP · Подключение stdio, профили CLI и хранение задач',
+    en: 'Python · MCP · stdio connection, CLI profiles, and task storage',
+  },
+  'agent-starter-kit': {
+    ru: 'Shell · Markdown · Шаблоны, проверки verify.sh и обновления',
+    en: 'Shell · Markdown · Templates, verify.sh checks, and upgrades',
+  },
+};
+---
+
+<SiteLayout
+  locale={locale}
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+>
+  <div class="wrap support-page-container">
+    <!-- Hero -->
+    <header class="support-hero">
+      <span class="support-eyebrow font-mono text-mono-sm">{t.navSupport}</span>
+      <h1 class="support-title font-headline">
+        {isRu ? 'Ответы на месте.' : 'Answers in place.'}
+      </h1>
+      <p class="support-lead">
+        {isRu
+          ? 'Выберите инструмент, чтобы открыть инструкции по установке, частые вопросы, диагностику и прямую ссылку на GitHub Issues.'
+          : 'Select a tool to view installation steps, FAQs, troubleshooting, and a direct link to GitHub Issues.'}
+      </p>
+    </header>
+
+    <!-- App Support Directory -->
+    <section class="support-directory" aria-label={isRu ? 'Каталог поддержки' : 'Support Directory'}>
+      {projects.map((project) => {
+        const copy = project.copy[locale];
+        const sub = projectSubtitles[project.slug]?.[locale] ?? copy.platform;
+        return (
+          <a
+            href={`/${locale}/${project.slug}/support/`}
+            class="support-card group"
+            style={`border-left: 3px solid ${project.accentColor};`}
+          >
+            <div class="support-card-content">
+              <div class="support-icon-wrap">
+                {project.iconUrl ? (
+                  <img src={project.iconUrl} alt={copy.title} width="44" height="44" class="support-icon-img" />
+                ) : (
+                  <span class="support-icon-fallback font-mono" style={`color: ${project.accentColor};`}>
+                    {project.symbolText}
+                  </span>
+                )}
+              </div>
+              <div class="support-card-text">
+                <span class="support-card-title font-headline">{copy.title}</span>
+                <span class="support-card-sub font-body">{sub}</span>
+              </div>
+            </div>
+            <span class="support-arrow" aria-hidden="true">↗</span>
+          </a>
+        );
+      })}
+    </section>
+
+    <!-- About Site & Privacy -->
+    <section class="support-site-privacy">
+      <h2 class="font-headline text-headline-md">
+        {isRu ? 'О сайте и приватности' : 'About this site and privacy'}
+      </h2>
+      <p class="support-privacy-desc font-body">
+        {isRu
+          ? 'Каталог содержит только публичные проекты AVP-Dev. На сайте нет аналитики, форм сбора данных, сторонних трекеров и рекламных cookie. Шрифты и медиафайлы раздаются локально. Технические HTTP-запросы обрабатываются на стороне сервера и GitHub при скачивании релизов.'
+          : 'This directory only features public AVP-Dev projects. The site contains no analytics, tracking scripts, or advertising cookies. Fonts and media are served locally. Standard technical HTTP requests are processed by the origin server and GitHub when downloading releases.'}
+      </p>
+      <div>
+        <a
+          href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="support-gh-policy-link"
+        >
+          <span>{isRu ? 'Политика приватности GitHub' : 'GitHub Privacy Statement'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .support-page-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding-top: var(--section-spacing);
+    padding-bottom: var(--section-spacing);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-xl);
+  }
+
+  .support-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-sm);
+  }
+
+  .support-eyebrow {
+    color: var(--color-dark-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .support-title {
+    font-size: 44px;
+    line-height: 48px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: var(--color-dark-on-surface);
+  }
+
+  .support-lead {
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--color-dark-secondary);
+    max-width: 640px;
+  }
+
+  .support-directory {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-md);
+  }
+
+  .support-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--gutter-md) var(--gutter-lg);
+    background-color: var(--color-dark-surface-container);
+    border: 1px solid var(--color-dark-outline-variant);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--duration-state-change) ease-out;
+  }
+
+  .support-card:hover {
+    background-color: var(--color-dark-surface-container-high);
+    border-color: var(--color-dark-outline);
+    transform: translateY(-1px);
+  }
+
+  .support-card-content {
+    display: flex;
+    align-items: center;
+    gap: var(--gutter-md);
+  }
+
+  .support-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-dark-surface-container-highest);
+    border: 1px solid var(--color-dark-outline-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    shrink: 0;
+  }
+
+  .support-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .support-icon-fallback {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .support-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .support-card-title {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--color-dark-on-surface);
+    transition: color var(--duration-state-change) ease-out;
+  }
+
+  .support-card:hover .support-card-title {
+    color: var(--color-dark-tertiary);
+  }
+
+  .support-card-sub {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-dark-secondary);
+  }
+
+  .support-arrow {
+    font-size: 18px;
+    color: var(--color-dark-secondary);
+    transition: color var(--duration-state-change) ease-out;
+  }
+
+  .support-card:hover .support-arrow {
+    color: var(--color-dark-on-surface);
+  }
+
+  .support-site-privacy {
+    margin-top: var(--gutter-md);
+    padding-top: var(--gutter-xl);
+    border-top: 1px solid var(--color-dark-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-md);
+  }
+
+  .support-privacy-desc {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--color-dark-secondary);
+    max-width: 700px;
+  }
+
+  .support-gh-policy-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark-on-surface);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color var(--duration-state-change) ease-out;
+  }
+
+  .support-gh-policy-link:hover {
+    color: var(--color-dark-tertiary);
+  }
+
+  @media (max-width: 640px) {
+    .support-title {
+      font-size: 32px;
+      line-height: 36px;
+    }
+    .support-card {
+      padding: var(--gutter-md);
+    }
+  }
+</style>

@@ -26,6 +26,67 @@ export const pairMailbox: Project = {
       stack: 'Python 3.10+ · stdio',
       previewTitle: 'Обмен патчами',
       previewSubtitle: 'Разделение прав записи исключает конфликты между агентами.',
+      previewShots: [
+        {
+          src: '/images/shots/pair-mailbox/01-flow.svg',
+          title: 'Диаграмма протокола',
+          caption: 'Цикл передачи хода: Writer -> Reviewer -> Handoff.',
+        },
+        {
+          src: '/images/shots/pair-mailbox/02-banner.svg',
+          title: 'Архитектура Mailbox',
+          caption: 'Атомарные блокировки и запечатанные патчи.',
+        },
+        {
+          src: '/images/shots/pair-mailbox/03-mcp.svg',
+          title: 'MCP-интеграция',
+          caption: 'Стандартный протокол stdio без внешних пакетов.',
+        },
+      ],
+      support: {
+        eyebrow: 'PAIR MAILBOX / ПОМОЩЬ',
+        title: 'Синхронная работа агентов.',
+        description: 'Подключение stdio, профили CLI, атомарные блокировки и хранение задач.',
+        sections: [
+          {
+            title: 'Подключение через MCP (stdio)',
+            text: 'Pair Mailbox работает как MCP-сервер по протоколу JSON-RPC 2.0 через стандартный ввод/вывод (stdio). Не требует установки pip-зависимостей — используется чистый Python 3.10+.',
+          },
+          {
+            title: 'Интеграция с клиентами',
+            text: 'Поддерживаются Claude Code, Codex, Antigravity, OpenCode и любые среды с поддержкой MCP. Конфигурация добавляется в настройки mcp_servers.',
+          },
+          {
+            title: 'Диагностика очереди задач',
+            items: [
+              'Запустите скрипт pairdoctor для проверки локального почтового ящика.',
+              'Очередь сообщений хранится локально в .pair/ репозитория.',
+              'При зависании блокировки выполните pairrestart для сброса состояния.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues публичны. Не публикуйте токены и конфиденциальные данные.',
+      },
+      privacy: {
+        eyebrow: 'PAIR MAILBOX / ДАННЫЕ И ПРИВАТНОСТЬ',
+        title: 'Нулевая утечка. Локальный сокет.',
+        description: 'Как протокол Pair Mailbox обеспечивает полную приватность коммуникации агентов.',
+        sections: [
+          {
+            title: 'Изоляция коммуникации',
+            text: 'Обмен патчами и сообщениями между агентами происходит исключительно через локальные файлы и пайпы в рамках рабочего репозитория.',
+          },
+          {
+            title: 'Сетевой трафик',
+            text: 'Сервер Pair Mailbox не совершает исходящих сетевых вызовов и не обращается к удалённым эндпоинтам.',
+          },
+          {
+            title: 'Очистка данных',
+            text: 'Удаление каталога .pair/ в репозитории полностью стирает историю раундов, конверты сообщений и логи блокировок.',
+          },
+        ],
+        notice: 'Составлено на основе официальной документации проекта Pair Mailbox.',
+      },
       capabilities: [
         {
           number: '01',
@@ -89,6 +150,67 @@ export const pairMailbox: Project = {
       stack: 'Python 3.10+ · stdio',
       previewTitle: 'Patch Exchange',
       previewSubtitle: 'Single-writer isolation prevents conflicts between agents.',
+      previewShots: [
+        {
+          src: '/images/shots/pair-mailbox/01-flow.svg',
+          title: 'Protocol Diagram',
+          caption: 'Turn cycle: Writer -> Reviewer -> Handoff.',
+        },
+        {
+          src: '/images/shots/pair-mailbox/02-banner.svg',
+          title: 'Mailbox Architecture',
+          caption: 'Atomic locking and sealed patches.',
+        },
+        {
+          src: '/images/shots/pair-mailbox/03-mcp.svg',
+          title: 'MCP Integration',
+          caption: 'Standard stdio protocol with zero third-party packages.',
+        },
+      ],
+      support: {
+        eyebrow: 'PAIR MAILBOX / HELP',
+        title: 'Synchronous agent orchestration.',
+        description: 'Stdio connection, CLI profiles, atomic locking, and task queues.',
+        sections: [
+          {
+            title: 'Connecting via MCP (stdio)',
+            text: 'Pair Mailbox acts as an MCP server using JSON-RPC 2.0 over standard I/O. Requires zero pip dependencies — pure standard library Python 3.10+.',
+          },
+          {
+            title: 'Client integrations',
+            text: 'Supports Claude Code, Codex, Antigravity, OpenCode, and any MCP-compliant harness.',
+          },
+          {
+            title: 'Queue diagnostics',
+            items: [
+              'Run pairdoctor to verify mailbox status.',
+              'Task queues are stored locally under your repository\'s .pair/ folder.',
+              'Execute pairrestart to clear stale file locks.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues are public. Never submit private tokens or sensitive code.',
+      },
+      privacy: {
+        eyebrow: 'PAIR MAILBOX / DATA & PRIVACY',
+        title: 'Zero data leakage. Local socket.',
+        description: 'How Pair Mailbox ensures complete privacy during agent communication.',
+        sections: [
+          {
+            title: 'Local communication only',
+            text: 'Patch and message exchange happens solely through local files and pipes within your repository boundary.',
+          },
+          {
+            title: 'Network requests',
+            text: 'Pair Mailbox never initiates outbound network connections or calls external tracking endpoints.',
+          },
+          {
+            title: 'Data cleanup',
+            text: 'Deleting the repository .pair/ directory completely wipes all rounds, message envelopes, and locks.',
+          },
+        ],
+        notice: 'Based on official open-source Pair Mailbox project documentation.',
+      },
       capabilities: [
         {
           number: '01',

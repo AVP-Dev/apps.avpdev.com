@@ -18,4 +18,7 @@
 - Modular AVP-Dev Apps SVG mark in header, footer, mark assets, and favicon.
 - Rich home catalog page with lead NYX Vox interactive carousel, Talos and Pair Mailbox 2-column cards, Agent Starter Kit verification gates, bottom 4-column release/principles strip, and light contrast callout band.
 - Localized product detail pages (`/[locale]/[slug].astro`) with interactive frame previews, 4-column capability cards, quick-start command blocks with copy buttons, grouped direct downloads, and expandable FAQ accordions.
-- Fully verified with `bun run check` (0 errors) and `bun run build:static` (all 12 routes generated).
+- Fully verified with `bun run check` (0 errors) and `bun run build:static` (all 30 routes generated).
+- Multi-page support & privacy architecture: global support directory (`/[locale]/support/`), individual product support pages (`/[locale]/[slug]/support/`), and individual product privacy pages (`/[locale]/[slug]/privacy/`).
+- Unified interactive `PreviewCarousel` component with real screenshots across all 4 products (`nyx-vox`, `talos`, `pair-mailbox`, `agent-starter-kit`).
+- Header and footer updated with dedicated Support navigation and localized routes.

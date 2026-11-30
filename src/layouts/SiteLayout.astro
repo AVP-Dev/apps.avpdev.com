@@ -117,8 +117,8 @@ const websiteSchema = {
         </a>
 
         <nav class="header-nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Main navigation'}>
-          <a class="nav-link" href={`/${locale}/#apps`}>{t.navProjects}</a>
-          <a class="nav-link" href={`/${locale}/#releases`}>{t.navReleases}</a>
+          <a class={`nav-link ${canonicalPath.endsWith('/#apps') || canonicalPath === `/${locale}/` ? 'active' : ''}`} href={`/${locale}/#apps`}>{t.navProjects}</a>
+          <a class={`nav-link ${canonicalPath.includes('/support/') ? 'active' : ''}`} href={`/${locale}/support/`}>{t.navSupport}</a>
           <a class="nav-link-ext" href="https://avpdev.com/" target="_blank" rel="noopener noreferrer">
             <span>avpdev.com</span>
             <span aria-hidden="true">↗</span>
@@ -155,6 +155,7 @@ const websiteSchema = {
         <span class="footer-brand">{t.footerBrand}</span>
         <span class="footer-desc">{t.footerDesc}</span>
         <div class="footer-links">
+          <a class="footer-link" href={`/${locale}/support/`}>{t.navSupport}</a>
           <a class="footer-link" href="https://avpdev.com/" target="_blank" rel="noopener noreferrer">avpdev.com</a>
           <a class="footer-link-ext" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer">
             <span>{t.footerSource}</span>

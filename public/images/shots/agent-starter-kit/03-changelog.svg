@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" fill="none">
+  <rect width="600" height="360" rx="8" fill="#131617"/>
+  <rect x="0.5" y="0.5" width="599" height="359" rx="7.5" stroke="#2A3033"/>
+  <circle cx="24" cy="20" r="4" fill="#EF4444"/>
+  <circle cx="38" cy="20" r="4" fill="#F59E0B"/>
+  <circle cx="52" cy="20" r="4" fill="#10B981"/>
+  <text x="74" y="24" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">CHANGELOG.md — v2026.5.1</text>
+  <line x1="0" y1="38" x2="600" y2="38" stroke="#2A3033"/>
+
+  <text x="24" y="70" font-family="'PT Mono', monospace" font-size="15" font-weight="bold" fill="#F2F4F5">## [2026.5.1] - 2026-11-30</text>
+  <text x="24" y="100" font-family="'PT Mono', monospace" font-size="13" font-weight="bold" fill="#7DD3FC">### Added</text>
+  <text x="36" y="125" font-family="'PT Mono', monospace" font-size="12" fill="#E6E1E5">• Automated verify-project.sh runner with 5-gate pipeline</text>
+  <text x="36" y="150" font-family="'PT Mono', monospace" font-size="12" fill="#E6E1E5">• Strict TypeScript 6 &amp; Astro 7 project verification profiles</text>
+  <text x="36" y="175" font-family="'PT Mono', monospace" font-size="12" fill="#E6E1E5">• ADR template with context, options, consequences, and invariants</text>
+
+  <text x="24" y="210" font-family="'PT Mono', monospace" font-size="13" font-weight="bold" fill="#34D399">### Improved</text>
+  <text x="36" y="235" font-family="'PT Mono', monospace" font-size="12" fill="#E6E1E5">• Claude Code CLI &amp; Codex symlink compatibility (CLAUDE.md)</text>
+  <text x="36" y="260" font-family="'PT Mono', monospace" font-size="12" fill="#E6E1E5">• Zero-leakage verification guarantees for Git hooks</text>
+
+  <text x="24" y="300" font-family="'PT Mono', monospace" font-size="12" fill="#9AA4AA">tag: v2026.5.1 · commit: a6d819e · verified release</text>
+</svg>

@@ -26,6 +26,67 @@ export const talos: Project = {
       stack: 'Rust · Homebrew',
       previewTitle: 'В терминале',
       previewSubtitle: 'Детерминированный цикл Team и Pair прямо из локальной консоли.',
+      previewShots: [
+        {
+          src: '/images/shots/talos/01-cockpit.png',
+          title: 'Кокпит задач',
+          caption: 'Мониторинг очереди задач и статусов агентов.',
+        },
+        {
+          src: '/images/shots/talos/02-review.png',
+          title: 'Ревью шагов',
+          caption: 'Атомарный лог выполнения и проверка diff.',
+        },
+        {
+          src: '/images/shots/talos/03-settings.png',
+          title: 'Настройки и профили',
+          caption: 'Конфигурация CLI и политики выполнения.',
+        },
+      ],
+      support: {
+        eyebrow: 'TALOS / ПОМОЩЬ',
+        title: 'Оркестрация под контролем.',
+        description: 'Установка бинарников, настройка Homebrew, контракты безопасности и ранбук оператора.',
+        sections: [
+          {
+            title: 'Установка и проверка SHA-256',
+            text: 'Релизы v0.1.2 доступны через Homebrew (brew install avp-dev/apps/talos) или прямым скриптом. Каждый архив сопровождается файлом .sha256 для проверки контрольной суммы перед запуском.',
+          },
+          {
+            title: 'Интеграция с AI coding CLIs',
+            text: 'Talos координирует Claude Code, Codex и Antigravity. Убедитесь, что необходимые CLI установлены в PATH и авторизованы.',
+          },
+          {
+            title: 'Диагностика и логи',
+            items: [
+              'Проверьте статус раннера командой talos status.',
+              'Логи выполнения сохраняются локально в директории .talos/ репозитория.',
+              'При сбое сессии используйте talos doctor для проверки окружения.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues публичны. Не публикуйте токены и конфиденциальные данные.',
+      },
+      privacy: {
+        eyebrow: 'TALOS / ДАННЫЕ И ПРИВАТНОСТЬ',
+        title: 'Локальное исполнение. Без облаков.',
+        description: 'Как CLI-оркестратор Talos изолирует задачи и защищает ваши исходники.',
+        sections: [
+          {
+            title: 'Полная автономность',
+            text: 'Talos исполняется исключительно локально на вашей машине. Он не отправляет код, логи или телеметрию на внешние серверы AVP-Dev.',
+          },
+          {
+            title: 'Сетевые запросы',
+            text: 'Единственные сетевые обращения осуществляются менеджером пакетов при установке/обновлении формулы Homebrew или бинарника с GitHub Releases.',
+          },
+          {
+            title: 'Удаление данных',
+            text: 'Удалите исполняемый файл talos и каталог .talos/ в рабочем репозитории для полной очистки локальных состояний.',
+          },
+        ],
+        notice: 'Составлено на основе официальной документации проекта Talos.',
+      },
       capabilities: [
         {
           number: '01',
@@ -95,6 +156,67 @@ export const talos: Project = {
       stack: 'Rust · Homebrew',
       previewTitle: 'In Terminal',
       previewSubtitle: 'Deterministic Team and Pair cycle directly from your local console.',
+      previewShots: [
+        {
+          src: '/images/shots/talos/01-cockpit.png',
+          title: 'Task Cockpit',
+          caption: 'Task queue monitoring and live agent statuses.',
+        },
+        {
+          src: '/images/shots/talos/02-review.png',
+          title: 'Step Review',
+          caption: 'Atomic execution trace and diff validation.',
+        },
+        {
+          src: '/images/shots/talos/03-settings.png',
+          title: 'Config & Profiles',
+          caption: 'CLI profile configuration and execution security policies.',
+        },
+      ],
+      support: {
+        eyebrow: 'TALOS / HELP',
+        title: 'Orchestration under control.',
+        description: 'Binary setup, Homebrew configuration, security contracts, and operator runbook.',
+        sections: [
+          {
+            title: 'Installation & SHA-256 validation',
+            text: 'Release v0.1.2 is distributed via Homebrew (brew install avp-dev/apps/talos) and shell install scripts. Checksum files are verified before execution.',
+          },
+          {
+            title: 'AI coding CLI integration',
+            text: 'Talos coordinates Claude Code, Codex, and Antigravity. Ensure CLI binaries are available in PATH and authenticated.',
+          },
+          {
+            title: 'Diagnostics & logs',
+            items: [
+              'Check orchestrator status with talos status.',
+              'Logs are preserved locally in your repository\'s .talos/ folder.',
+              'Run talos doctor to diagnose runtime environments.',
+            ],
+          },
+        ],
+        issuesNotice: 'GitHub Issues are public. Do not post tokens or sensitive credentials.',
+      },
+      privacy: {
+        eyebrow: 'TALOS / DATA & PRIVACY',
+        title: 'Local execution. Zero clouds.',
+        description: 'How the Talos CLI orchestrator isolates tasks and keeps source code confidential.',
+        sections: [
+          {
+            title: 'Strictly on-device',
+            text: 'Talos runs completely on your machine. No source code, diffs, or logs are transmitted to external AVP-Dev servers.',
+          },
+          {
+            title: 'Network requests',
+            text: 'Network activity is limited to package managers updating formulas or pulling releases from GitHub.',
+          },
+          {
+            title: 'Data cleanup',
+            text: 'Erase the talos binary and the repository .talos/ directory to clear all execution state.',
+          },
+        ],
+        notice: 'Based on official open-source Talos project documentation.',
+      },
       capabilities: [
         {
           number: '01',

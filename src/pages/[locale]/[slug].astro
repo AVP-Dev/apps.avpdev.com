@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PreviewCarousel from '../../components/PreviewCarousel.astro';
 import { copyFor } from '../../data/projects';
 import { ui } from '../../data/ui';
 import { githubFacts, listedProjects as projects } from '../../data/github';
@@ -66,6 +67,8 @@ const faqNavLabel = project.slug === 'pair-mailbox'
       </a>
       <div class="detail-nav-links">
         <a href="#overview" class="detail-nav-item active">{t.navOverview}</a>
+        <a href={`/${locale}/${project.slug}/support/`} class="detail-nav-item">{t.navSupport}</a>
+        <a href={`/${locale}/${project.slug}/privacy/`} class="detail-nav-item">{t.navPrivacy}</a>
         <a href="#install" class="detail-nav-item">{installNavLabel}</a>
         <a href="#faq" class="detail-nav-item">{faqNavLabel}</a>
       </div>
@@ -123,70 +126,21 @@ const faqNavLabel = project.slug === 'pair-mailbox'
           </div>
         </div>
 
-        <!-- Right Realistic Preview Frame -->
+        <!-- Right Realistic Preview Frame / Carousel -->
         <div class="split-card-preview">
-          <div class="preview-top-bar">
-            <span class="card-tag">{copy.previewTitle ?? (isRu ? 'В работе' : 'In Action')}</span>
-            <span class="tabular-nums">01 / 03</span>
-          </div>
-
-          {project.slug === 'nyx-vox' && (
-            <div class="preview-frame" style="gap: 16px;">
-              <div class="preview-frame-header">
-                <span class="font-mono" style="color: var(--color-dark-on-surface);">NYX VOX · 1.6.3</span>
-                <span class="font-mono" style="color: var(--color-dark-tertiary);">● {isRu ? 'Запись активна' : 'Recording active'}</span>
+          {copy.previewShots && copy.previewShots.length > 0 ? (
+            <PreviewCarousel shots={copy.previewShots} id={`detail-${project.slug}`} />
+          ) : (
+            <div>
+              <div class="preview-top-bar">
+                <span class="card-tag">{copy.previewTitle ?? (isRu ? 'В работе' : 'In Action')}</span>
+                <span class="tabular-nums">01 / 01</span>
               </div>
-              <div class="preview-bubble" style="display: flex; flex-direction: column; gap: 8px;">
-                <p>{isRu ? '«Проверь, что все ссылки на релизы ведут на прямые бинарные файлы, а подписи .sig скрыты в отдельную группу.»' : '"Verify that all release links point to direct binaries and .sig signatures are organized separately."'}</p>
-                <span class="font-mono text-mono-sm" style="color: var(--color-dark-secondary);">{isRu ? 'Модель: Whisper v3 · Вставка в активное окно' : 'Model: Whisper v3 · Paste to active window'}</span>
-              </div>
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;" class="font-mono text-mono-sm">
-                <div style="border-radius: var(--radius-sm); background: var(--color-dark-surface-container); padding: 8px 10px; border: 1px solid var(--color-dark-outline-variant); color: var(--color-dark-secondary);">
-                  {isRu ? 'Задержка: 340ms' : 'Latency: 340ms'}
-                </div>
-                <div style="border-radius: var(--radius-sm); background: var(--color-dark-surface-container); padding: 8px 10px; border: 1px solid var(--color-dark-outline-variant); color: var(--color-dark-secondary);">
-                  {isRu ? 'VAD: Включён' : 'VAD: Active'}
-                </div>
-                <div style="border-radius: var(--radius-sm); background: var(--color-dark-surface-container); padding: 8px 10px; border: 1px solid var(--color-dark-outline-variant); color: var(--color-dark-secondary);">
-                  {isRu ? 'Режим: Local' : 'Mode: Local'}
-                </div>
-              </div>
+              <p class="carousel-caption" style="padding: 16px;">
+                {copy.previewSubtitle}
+              </p>
             </div>
           )}
-
-          {project.slug === 'talos' && (
-            <div class="terminal-frame" style="padding: 20px;">
-              <div class="term-cmd" style="padding-bottom: 8px; border-bottom: 1px solid var(--color-dark-outline-variant);">$ talos team --task "refactor auth"</div>
-              <div class="term-dim">[01] architect  → plan.md (done · 12s)</div>
-              <div class="term-dim">[02] builder    → src/auth.rs (writing)</div>
-              <div class="term-dim">[03] reviewer   → waiting for diff</div>
-              <div class="term-accent" style="padding-top: 8px; border-top: 1px solid var(--color-dark-outline-variant);">talos status: 2 active · 0 blockers</div>
-            </div>
-          )}
-
-          {project.slug === 'pair-mailbox' && (
-            <div class="terminal-frame" style="padding: 20px;">
-              <div class="term-cmd" style="padding-bottom: 8px; border-bottom: 1px solid var(--color-dark-outline-variant);">mailbox/outbox/envelope-04.json</div>
-              <div class="term-dim">role: writer → sealed patch (2 files)</div>
-              <div class="term-dim">sha256: 9f84c201…e10b4a (verified)</div>
-              <div class="term-dim">lock: .pair-mailbox/writer.lock (atomic)</div>
-              <div class="term-accent" style="padding-top: 8px; border-top: 1px solid var(--color-dark-outline-variant);">reviewer: approved · ready for finish.sh</div>
-            </div>
-          )}
-
-          {project.slug === 'agent-starter-kit' && (
-            <div class="terminal-frame" style="padding: 20px;">
-              <div class="term-cmd" style="padding-bottom: 8px; border-bottom: 1px solid var(--color-dark-outline-variant);">agent-starter-kit/</div>
-              <div class="term-dim">├── AGENTS.md        ({isRu ? 'правила и инварианты' : 'invariants and rules'})</div>
-              <div class="term-dim">├── docs/            ({isRu ? 'ADR и архитектура' : 'ADR and specs'})</div>
-              <div class="term-dim">├── scripts/         ({isRu ? 'проверки и gates' : 'verification gates'})</div>
-              <div class="term-accent" style="padding-top: 8px; border-top: 1px solid var(--color-dark-outline-variant);">└── tests/           ({isRu ? 'регрессионные тесты' : 'regression tests'})</div>
-            </div>
-          )}
-
-          <p class="carousel-caption">
-            {copy.previewSubtitle}
-          </p>
         </div>
       </div>
     </section>
