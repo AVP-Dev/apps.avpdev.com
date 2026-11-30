@@ -18,6 +18,7 @@ const locale = Astro.params.locale as 'ru' | 'en';
 const copy = copyFor(project, locale);
 const t = ui[locale];
 const facts = githubFacts(project);
+const summary = locale === 'en' ? facts?.description || copy.summary : copy.summary;
 const repoUrl = `https://github.com/${project.repo}`;
 const primaryUrl = project.website ?? repoUrl;
 const otherProjects = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
@@ -25,7 +26,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
   name: copy.title,
-  description: copy.summary,
+  description: summary,
   codeRepository: repoUrl,
   url: `https://apps.avpdev.com/${locale}/${project.slug}/`,
   programmingLanguage: facts?.language ?? undefined,
@@ -37,14 +38,14 @@ const releaseDate = formatDate(facts?.latestRelease?.publishedAt, locale);
 const pushedDate = formatDate(facts?.pushedAt, locale);
 ---
 
-<SiteLayout locale={locale} title={`${copy.title} — AVP-Dev Apps`} description={copy.summary} canonicalPath={`/${locale}/${project.slug}/`} projectSchema={schema} ogImage={`/assets/og-${project.symbol}.png`}>
+<SiteLayout locale={locale} title={`${copy.title} — AVP-Dev Apps`} description={summary} canonicalPath={`/${locale}/${project.slug}/`} projectSchema={schema} ogImage={`/assets/og-${project.symbol}.png`}>
   <section class={`project-hero wrap accent-${project.accent}`}>
     <div class="breadcrumb"><a href={`/${locale}/`}>{t.allProjects}</a><span aria-hidden="true">/</span><span>{copy.title}</span></div>
     <div class="detail-heading">
       <div class="detail-title-block">
         <p class="eyebrow detail-eyebrow"><span class="detail-dot"></span>{copy.eyebrow}</p>
         <h1>{copy.title}</h1>
-        <p class="detail-lead">{copy.summary}</p>
+        <p class="detail-lead">{summary}</p>
         <div class="detail-actions">
           <a class="button button-primary" href={primaryUrl} target="_blank" rel="noopener noreferrer">{project.website ? t.openSite : copy.primaryAction}<span aria-hidden="true">↗</span></a>
           <a class="button button-quiet" href={repoUrl} target="_blank" rel="noopener noreferrer">{project.website ? copy.secondaryAction : copy.secondaryAction}<span aria-hidden="true">↗</span></a>

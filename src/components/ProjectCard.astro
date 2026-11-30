@@ -2,9 +2,11 @@
 import ProjectMark from './ProjectMark.astro';
 import type { Locale, Project } from '../data/projects';
 import { copyFor } from '../data/projects';
+import { githubFacts } from '../data/github';
 const { project, locale, featured = false } = Astro.props as { project: Project; locale: Locale; featured?: boolean };
 const copy = copyFor(project, locale);
 const isRu = locale === 'ru';
+const summary = !isRu ? githubFacts(project)?.description || copy.summary : copy.summary;
 ---
 
 <article class:list={['project-card', `accent-${project.accent}`, { 'project-card-featured': featured }]}>
@@ -16,7 +18,7 @@ const isRu = locale === 'ru';
   <div class="card-copy">
     <p class="eyebrow">{copy.eyebrow}</p>
     <h3><a href={`/${locale}/${project.slug}/`}>{copy.cardTitle}</a></h3>
-    <p class="card-summary">{copy.summary}</p>
+    <p class="card-summary">{summary}</p>
   </div>
   <div class="card-bottom">
     <div class="tag-list" aria-label={isRu ? 'Платформы' : 'Platforms'}>

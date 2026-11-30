@@ -36,6 +36,6 @@ The static site is served on `http://localhost:8080` by default. Set `PORT` to c
 
 ## GitHub data flow
 
-The allowlist is `src/data/projects.json`. Hourly GitHub Actions refresh public repository facts and latest Releases into `src/data/github-snapshot.json`. Product descriptions, page order, categories, and translations are curated in `src/data/projects/`.
+The allowlist is `src/data/projects.json`. Hourly GitHub Actions refresh public repository facts, the English repository description, and latest Releases into `src/data/github-snapshot.json`. The English catalog summary and SEO description use that GitHub description; Russian copy, page order, categories, and product narratives are curated in `src/data/projects/`.
 
 See [architecture](docs/architecture.md), [project state](docs/state.md), and [verification](docs/verification.md).

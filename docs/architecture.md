@@ -22,6 +22,7 @@ flowchart LR
 - `src/data/projects.json` is the explicit repository allowlist. It deliberately does not discover every account repository.
 - `src/data/projects/*.ts` owns editorial copy, categories, ordering, local visual keys, and public links in both languages. `src/data/projects.ts` assembles the catalog.
 - `src/data/github-snapshot.json` is generated from the GitHub REST API. It contains public repository description, URL, counts, language, license, timestamps, latest release, and release asset links.
+- The English card summary and page SEO description use the GitHub repository description. Russian summaries and the longer product narratives remain curated translations.
 - `scripts/sync-github.ts` refreshes the allowlist and writes a complete snapshot atomically. Private or unavailable repositories are omitted; other API errors leave the last snapshot untouched.
 - Astro renders complete RU and EN HTML during the build. The live site makes no GitHub requests and has no API, database, or user state.
 - Docker's builder stage uses the pinned Bun release. The runtime stage contains only Caddy and `dist/`; the Compose file describes the service as YAML.
