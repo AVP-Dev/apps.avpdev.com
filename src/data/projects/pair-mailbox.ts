@@ -7,6 +7,7 @@ export const pairMailbox: Project = {
   categoryRu: 'Агенты и процессы',
   accentColor: '#9AA4AA',
   symbolText: 'PM',
+  iconUrl: '/assets/pair-mailbox-icon.svg',
   featured: false,
   order: 3,
   website: 'https://github.com/AVP-Dev/pair-mailbox',
@@ -22,7 +23,7 @@ export const pairMailbox: Project = {
       type: 'MCP-протокол',
       platform: 'Python · Zero dependencies',
       versionBadge: 'stdio · JSON-RPC 2.0',
-      stack: 'Python 3.10+ · stdio · MIT',
+      stack: 'Python 3.10+ · stdio',
       previewTitle: 'Обмен патчами',
       previewSubtitle: 'Разделение прав записи исключает конфликты между агентами.',
       capabilities: [
@@ -85,7 +86,7 @@ export const pairMailbox: Project = {
       type: 'MCP Protocol',
       platform: 'Python · Zero dependencies',
       versionBadge: 'stdio · JSON-RPC 2.0',
-      stack: 'Python 3.10+ · stdio · MIT',
+      stack: 'Python 3.10+ · stdio',
       previewTitle: 'Patch Exchange',
       previewSubtitle: 'Single-writer isolation prevents conflicts between agents.',
       capabilities: [

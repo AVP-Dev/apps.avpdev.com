@@ -197,7 +197,11 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               <div class="col-card-body">
                 <div class="product-meta-header">
                   <div class="product-symbol">
-                    <span style={`color: ${talosProject.accentColor};`}>{talosProject.symbolText}</span>
+                    {talosProject.iconUrl ? (
+                      <img class="product-symbol-img" src={talosProject.iconUrl} alt="Talos" width="40" height="40" />
+                    ) : (
+                      <span style={`color: ${talosProject.accentColor};`}>{talosProject.symbolText}</span>
+                    )}
                   </div>
                   <div class="product-title-group">
                     <h2>{talosProject.copy[locale].title}</h2>
@@ -254,7 +258,11 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               <div class="col-card-body">
                 <div class="product-meta-header">
                   <div class="product-symbol">
-                    <span style={`color: var(--color-dark-on-surface);`}>{pairProject.symbolText}</span>
+                    {pairProject.iconUrl ? (
+                      <img class="product-symbol-img" src={pairProject.iconUrl} alt="Pair Mailbox" width="40" height="40" />
+                    ) : (
+                      <span style={`color: var(--color-dark-on-surface);`}>{pairProject.symbolText}</span>
+                    )}
                   </div>
                   <div class="product-title-group">
                     <h2>{pairProject.copy[locale].title}</h2>
@@ -305,7 +313,7 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
         <article class="showcase-card" style={`border-top: 2px solid ${kitProject.accentColor};`}>
           <div class="showcase-card-header">
             <span class="card-tag">{kitProject.copy[locale].eyebrow}</span>
-            <span class="card-badge">{kitFacts?.latestRelease?.tagName ?? kitProject.copy[locale].versionBadge}</span>
+            <span class="card-badge">{kitFacts?.latestRelease?.tagName?.replace(/^v/, '') ?? kitProject.copy[locale].versionBadge}</span>
           </div>
 
           <div class="split-card-grid">
@@ -313,7 +321,11 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               <div>
                 <div class="product-meta-header">
                   <div class="product-symbol">
-                    <span style={`color: ${kitProject.accentColor};`}>{kitProject.symbolText}</span>
+                    {kitProject.iconUrl ? (
+                      <img class="product-symbol-img" src={kitProject.iconUrl} alt="Agent Starter Kit" width="40" height="40" />
+                    ) : (
+                      <span style={`color: ${kitProject.accentColor};`}>{kitProject.symbolText}</span>
+                    )}
                   </div>
                   <div class="product-title-group">
                     <h2>{kitProject.copy[locale].title}</h2>

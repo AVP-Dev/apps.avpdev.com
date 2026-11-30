@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <rect width="40" height="40" rx="8" fill="#1C1B1F" />
+  <rect x="0.5" y="0.5" width="39" height="39" rx="7.5" stroke="#F87171" stroke-opacity="0.25" />
+  <!-- Talos Terminal / Dual-mode chevron & orchestrator node -->
+  <path d="M11 15L17 20L11 25" stroke="#F87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 25H29" stroke="#E6E1E5" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="27" cy="15" r="2.5" fill="#F87171" />
+</svg>

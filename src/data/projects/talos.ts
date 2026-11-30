@@ -7,6 +7,7 @@ export const talos: Project = {
   categoryRu: 'Агенты и процессы',
   accentColor: '#F87171',
   symbolText: 'TL',
+  iconUrl: '/assets/talos-icon.svg',
   featured: false,
   order: 2,
   website: 'https://github.com/AVP-Dev/talos',
@@ -22,7 +23,7 @@ export const talos: Project = {
       type: 'CLI-оркестратор',
       platform: 'macOS & Linux (aarch64, x86_64)',
       versionBadge: '0.1.2',
-      stack: 'Rust · Homebrew · MIT',
+      stack: 'Rust · Homebrew',
       previewTitle: 'В терминале',
       previewSubtitle: 'Детерминированный цикл Team и Pair прямо из локальной консоли.',
       capabilities: [
@@ -91,7 +92,7 @@ export const talos: Project = {
       type: 'CLI orchestrator',
       platform: 'macOS & Linux (aarch64, x86_64)',
       versionBadge: '0.1.2',
-      stack: 'Rust · Homebrew · MIT',
+      stack: 'Rust · Homebrew',
       previewTitle: 'In Terminal',
       previewSubtitle: 'Deterministic Team and Pair cycle directly from your local console.',
       capabilities: [

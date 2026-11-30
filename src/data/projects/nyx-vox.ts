@@ -23,7 +23,7 @@ export const nyxVox: Project = {
       type: 'Настольное приложение',
       platform: 'macOS (Apple Silicon) · Windows x64',
       versionBadge: '1.6.3',
-      stack: 'Rust · Tauri 2 · Whisper · MIT',
+      stack: 'Rust · Tauri 2 · Whisper',
       previewTitle: 'На рабочем столе',
       previewSubtitle: 'Мгновенная вставка в активное окно.',
       capabilities: [
@@ -105,7 +105,7 @@ export const nyxVox: Project = {
       type: 'Desktop application',
       platform: 'macOS (Apple Silicon) · Windows x64',
       versionBadge: '1.6.3',
-      stack: 'Rust · Tauri 2 · Whisper · MIT',
+      stack: 'Rust · Tauri 2 · Whisper',
       previewTitle: 'On Desktop',
       previewSubtitle: 'Instant insertion into the active window.',
       capabilities: [
