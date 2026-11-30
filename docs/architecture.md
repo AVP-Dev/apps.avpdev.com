@@ -20,7 +20,7 @@ flowchart LR
 ## Boundaries
 
 - `src/data/projects.json` is the explicit repository allowlist. It deliberately does not discover every account repository.
-- `src/data/projects.ts` owns editorial copy, categories, ordering, local visual keys, and public links in both languages.
+- `src/data/projects/*.ts` owns editorial copy, categories, ordering, local visual keys, and public links in both languages. `src/data/projects.ts` assembles the catalog.
 - `src/data/github-snapshot.json` is generated from the GitHub REST API. It contains public repository description, URL, counts, language, license, timestamps, latest release, and release asset links.
 - `scripts/sync-github.ts` refreshes the allowlist and writes a complete snapshot atomically. Private or unavailable repositories are omitted; other API errors leave the last snapshot untouched.
 - Astro renders complete RU and EN HTML during the build. The live site makes no GitHub requests and has no API, database, or user state.

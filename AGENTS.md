@@ -15,7 +15,7 @@
 1. This site is an independent product directory. Do not import styles, fonts, images, logos, components, or runtime assets from `avpdev.com`; link to that site only where useful.
 2. Keep the site static. Do not add a database, API server, runtime GitHub requests, user accounts, analytics, cookies, or third-party scripts without an accepted design decision.
 3. Only the four explicitly curated public repositories in `src/data/projects.json` may be synchronized. Never enumerate all account repositories or expose private repository metadata.
-4. Product copy, categories, links, screenshots, and language-specific wording are curated in `src/data/projects.ts`. GitHub sync owns only verified public repository facts and release data in `src/data/github-snapshot.json`.
+4. Product copy, categories, links, and language-specific wording are curated in `src/data/projects/*.ts`. GitHub sync owns only verified public repository facts and release data in `src/data/github-snapshot.json`.
 5. A repository that is private or unavailable is omitted from the next complete snapshot and therefore disappears from generated pages. Other GitHub API errors fail the sync before the snapshot is replaced.
 6. Preserve stable localized URLs. Any slug change needs a redirect and updated canonical/hreflang mapping.
 7. All visual colors and repeated styles use the local semantic CSS tokens in `src/styles/global.css`. Use semantic HTML, visible keyboard focus, descriptive image text, and honor reduced-motion preferences.

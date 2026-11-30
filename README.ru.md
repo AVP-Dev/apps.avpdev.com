@@ -36,6 +36,6 @@ docker compose up --build -d
 
 ## Данные GitHub
 
-Список репозиториев для синхронизации хранится в `src/data/projects.json`. GitHub Actions раз в час обновляет публичные сведения о репозиториях и последних релизах в `src/data/github-snapshot.json`. Описания, порядок карточек, категории и переводы хранятся как редакционный контент в `src/data/projects.ts`.
+Список репозиториев для синхронизации хранится в `src/data/projects.json`. GitHub Actions раз в час обновляет публичные сведения о репозиториях и последних релизах в `src/data/github-snapshot.json`. Описания, порядок карточек, категории и переводы хранятся как редакционный контент в `src/data/projects/`.
 
 Подробнее: [архитектура](docs/architecture.md), [состояние проекта](docs/state.md), [проверки](docs/verification.md).
