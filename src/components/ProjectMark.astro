@@ -1,19 +1,22 @@
 ---
 import type { Project } from '../data/projects';
-const { project, size = 56 } = Astro.props as { project: Project; size?: number };
+
+interface Props {
+  project: Project;
+  size?: number;
+}
+
+const { project, size = 40 } = Astro.props;
 ---
 
-<span class={`project-mark mark-${project.symbol}`} style={`--mark-size:${size}px`} aria-hidden="true">
-  {project.symbol === 'pair' && (
-    <svg viewBox="0 0 64 64" fill="none"><path d="M14 20h17v24H14zM33 20h17v24H33z"/><path d="M22 28h2m18 0h2M26 32h12M26 38h12"/><circle cx="22" cy="37" r="1.7"/><circle cx="42" cy="37" r="1.7"/></svg>
-  )}
-  {project.symbol === 'voice' && (
-    <svg viewBox="0 0 64 64" fill="none"><path d="M32 13v24m0 0a10 10 0 0 1-10-10V22a10 10 0 0 1 20 0v5a10 10 0 0 1-10 10Zm-17-9v3a17 17 0 0 0 34 0v-3M32 44v8m-9 0h18"/><path d="M9 22v8m46-8v8"/></svg>
-  )}
-  {project.symbol === 'standard' && (
-    <svg viewBox="0 0 64 64" fill="none"><path d="m32 10 19 7v14c0 12-7 19-19 24-12-5-19-12-19-24V17l19-7Z"/><path d="m23 32 6 6 13-14"/></svg>
-  )}
-  {project.symbol === 'clip' && (
-    <svg viewBox="0 0 64 64" fill="none"><path d="M39 18 24 33a7 7 0 0 0 10 10l17-17a11 11 0 0 0-16-16L16 29a15 15 0 0 0 21 21l14-14"/><path d="M40 23 27 36"/></svg>
+<span
+  class="project-mark"
+  style={`width:${size}px; height:${size}px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; background-color:var(--color-dark-surface-container-highest); border:1px solid var(--color-dark-outline-variant); font-family:var(--font-mono); font-size:${Math.round(size * 0.35)}px; font-weight:700; color:${project.accentColor}; overflow:hidden;`}
+  aria-hidden="true"
+>
+  {project.iconUrl ? (
+    <img src={project.iconUrl} alt={project.slug} width={size} height={size} style="width:100%; height:100%; object-fit:cover;" />
+  ) : (
+    <span>{project.symbolText}</span>
   )}
 </span>

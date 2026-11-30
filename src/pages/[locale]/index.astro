@@ -1,89 +1,501 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { listedProjects as projects } from '../../data/github';
+import { listedProjects as projects, githubFacts, formatShortDate } from '../../data/github';
 import { ui } from '../../data/ui';
-import ProjectMark from '../../components/ProjectMark.astro';
 
 export function getStaticPaths() {
   return ['ru', 'en'].map((locale) => ({ params: { locale } }));
 }
 
 const locale = Astro.params.locale as 'ru' | 'en';
+const isRu = locale === 'ru';
 const t = ui[locale];
-const featured = [...projects].filter((project) => project.featured).sort((a, b) => a.order - b.order);
-const rest = [...projects].filter((project) => !project.featured).sort((a, b) => a.order - b.order);
-const pairProject = projects.find((project) => project.slug === 'pair-mailbox');
-const voiceProject = projects.find((project) => project.slug === 'nyx-vox');
-const kitProject = projects.find((project) => project.slug === 'agent-starter-kit');
-const copy = locale === 'ru'
-  ? { availability: 'ДЛЯ РАЗРАБОТЧИКОВ И КОМАНД', independent: 'СОЗДАНО В AVP-DEV', number: String(projects.length).padStart(2, '0'), numberLabel: 'публичных проектов в каталоге' }
-  : { availability: 'FOR DEVELOPERS AND TEAMS', independent: 'BUILT AT AVP-DEV', number: String(projects.length).padStart(2, '0'), numberLabel: 'public projects in the directory' };
+
+const nyxProject = projects.find((p) => p.slug === 'nyx-vox');
+const talosProject = projects.find((p) => p.slug === 'talos');
+const pairProject = projects.find((p) => p.slug === 'pair-mailbox');
+const kitProject = projects.find((p) => p.slug === 'agent-starter-kit');
+
+const nyxFacts = nyxProject ? githubFacts(nyxProject) : undefined;
+const talosFacts = talosProject ? githubFacts(talosProject) : undefined;
+const kitFacts = kitProject ? githubFacts(kitProject) : undefined;
+
+const metaTitle = isRu
+  ? 'AVP-Dev Apps — Программные продукты и инструменты'
+  : 'AVP-Dev Apps — Software Products & Tools';
+
+const metaDesc = isRu
+  ? 'Приложения, CLI-оркестраторы и инженерные стандарты AVP-Dev. Документация и релизы синхронизируются напрямую из GitHub.'
+  : 'Applications, CLI orchestrators, and engineering standards by AVP-Dev. Documentation and releases synchronized directly from GitHub.';
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: locale === 'ru' ? 'Проекты AVP-Dev' : 'AVP-Dev projects',
+  name: metaTitle,
   url: `https://apps.avpdev.com/${locale}/`,
   inLanguage: locale,
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: projects.map((project, index) => ({
-      '@type': 'ListItem', position: index + 1,
+      '@type': 'ListItem',
+      position: index + 1,
       url: `https://apps.avpdev.com/${locale}/${project.slug}/`,
       name: project.copy[locale].title,
     })),
   },
 };
+
+// Release dates
+const nyxDate = nyxFacts?.latestRelease?.publishedAt ? formatShortDate(nyxFacts.latestRelease.publishedAt, locale) : (isRu ? '27 ноя' : 'Nov 27');
+const talosDate = talosFacts?.latestRelease?.publishedAt ? formatShortDate(talosFacts.latestRelease.publishedAt, locale) : (isRu ? '28 ноя' : 'Nov 28');
+const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.latestRelease.publishedAt, locale) : (isRu ? '30 ноя' : 'Nov 30');
 ---
 
-<SiteLayout locale={locale} title={`${locale === 'ru' ? 'AVP-Dev Apps — проекты и инструменты' : 'AVP-Dev Apps — projects and tools'} `} description={t.intro} canonicalPath={`/${locale}/`} projectSchema={schema}>
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow hero-eyebrow"><span class="status-pulse"></span>{copy.availability}</p>
-      <h1 id="hero-title">{t.title}</h1>
-      <p class="hero-description">{t.intro}</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#projects">{locale === 'ru' ? 'Исследовать проекты' : 'Explore projects'} <span aria-hidden="true">↓</span></a>
-        <a class="button button-quiet" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer">{t.viewGitHub} <span aria-hidden="true">↗</span></a>
+<SiteLayout
+  locale={locale}
+  title={metaTitle}
+  description={metaDesc}
+  canonicalPath={`/${locale}/`}
+  projectSchema={schema}
+>
+  <div class="wrap">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <p class="hero-eyebrow">{t.heroEyebrow}</p>
+      <h1 class="text-display-lg hero-title">
+        {t.heroTitle} <span>{t.heroTitleAccent}</span>
+      </h1>
+      <div class="hero-bottom-row">
+        <div class="hero-desc-group">
+          <p class="hero-desc">{t.heroDesc}</p>
+          <p class="hero-platforms">{t.heroPlatforms}</p>
+        </div>
+        <a href="#apps" class="hero-cta-link">
+          <span>{t.heroCta}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
       </div>
-      <div class="hero-footnote"><span class="hero-footnote-label">{copy.independent}</span><span class="hero-footnote-rule"></span><span>RU <i>·</i> EN</span></div>
-    </div>
-    <div class="hero-scene" role="img" aria-label={locale === 'ru' ? 'Схема связанных проектов и инструментов' : 'Diagram of connected projects and tools'}>
-      <div class="scene-grid" aria-hidden="true"></div>
-      <div class="scene-orbit orbit-outer" aria-hidden="true"></div>
-      <div class="scene-orbit orbit-inner" aria-hidden="true"></div>
-      <div class="scene-axis axis-x" aria-hidden="true"></div><div class="scene-axis axis-y" aria-hidden="true"></div>
-      <div class="scene-center"><img src="/assets/avp-apps-mark.svg" width="64" height="64" alt="" /><span>AVP / APPS</span></div>
-      {pairProject && <div class="scene-project scene-pair"><ProjectMark project={pairProject} size={34} /><span>pair-mailbox</span><small>MCP</small></div>}
-      {voiceProject && <div class="scene-project scene-vox"><ProjectMark project={voiceProject} size={34} /><span>NYX Vox</span><small>DESKTOP</small></div>}
-      {kitProject && <div class="scene-project scene-kit"><ProjectMark project={kitProject} size={34} /><span>Agent Kit</span><small>STANDARD</small></div>}
-      <div class="scene-index"><strong>{copy.number}</strong><span>{copy.numberLabel}</span></div>
-      <span class="scene-coordinate coordinate-a" aria-hidden="true">55°45′N</span>
-      <span class="scene-coordinate coordinate-b" aria-hidden="true">AVP / 01—04</span>
-    </div>
-  </section>
+    </section>
 
-  <section class="project-section wrap" id="projects" aria-labelledby="projects-title">
-    <div class="section-heading">
-      <div><p class="eyebrow section-eyebrow">01 / {t.all}</p><h2 id="projects-title">{t.selected}</h2><p class="section-intro">{t.selectedIntro}</p></div>
-      <div class="section-side-note"><span class="side-note-dot"></span><span>{t.update}</span></div>
-    </div>
-    <div class="project-grid featured-grid">
-      {featured.map((project) => <ProjectCard project={project} locale={locale} featured={project.slug === 'pair-mailbox'} />)}
-    </div>
-    {rest.length > 0 && <div class="more-projects">
-      <div class="more-heading"><p class="eyebrow">02 / {t.allProjects}</p><span>{String(rest.length).padStart(2, '0')} {locale === 'ru' ? 'проект' : 'project'}</span></div>
-      <div class="project-grid compact-grid">{rest.map((project) => <ProjectCard project={project} locale={locale} />)}</div>
-    </div>}
-  </section>
+    <!-- Apps Showcase Grid -->
+    <section id="apps" class="showcase-grid" aria-label={t.navProjects}>
 
-  <section class="open-section wrap" aria-labelledby="open-title">
-    <div class="open-panel">
-      <div class="open-symbol"><span>↗</span><span class="open-symbol-ring"></span></div>
-      <div class="open-copy"><p class="eyebrow">03 / GITHUB</p><h2 id="open-title">{t.source}</h2><p>{t.sourceText}</p></div>
-      <div class="open-meta"><span class="open-meta-line"></span><span>{locale === 'ru' ? 'Код принадлежит проектам' : 'Code belongs to each project'}</span></div>
-      <a class="button button-light" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer">{t.viewGitHub}<span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="repo-footnote"><span>{t.repositories}</span><span class="repo-footnote-line"></span><span>github.com/AVP-Dev</span></div>
-  </section>
+      <!-- 1. Lead Full-Width Card: NYX Vox -->
+      {nyxProject && (
+        <article class="showcase-card" style={`border-top: 2px solid ${nyxProject.accentColor};`}>
+          <div class="showcase-card-header">
+            <span class="card-tag">{nyxProject.copy[locale].eyebrow}</span>
+            <span class="card-badge">{nyxFacts?.latestRelease?.tagName?.replace(/^v/, '') ?? nyxProject.copy[locale].versionBadge}</span>
+          </div>
+
+          <div class="split-card-grid">
+            <div class="split-card-copy">
+              <div>
+                <div class="product-meta-header">
+                  <div class="product-symbol">
+                    {nyxProject.iconUrl ? (
+                      <img class="product-symbol-img" src={nyxProject.iconUrl} alt="NYX Vox" width="40" height="40" />
+                    ) : (
+                      <span style={`color: ${nyxProject.accentColor};`}>{nyxProject.symbolText}</span>
+                    )}
+                  </div>
+                  <div class="product-title-group">
+                    <h2>{nyxProject.copy[locale].title}</h2>
+                    <p>{nyxProject.copy[locale].platform}</p>
+                  </div>
+                </div>
+
+                <h3 class="text-headline-lg product-heading-text">
+                  {nyxProject.copy[locale].cardTitle}
+                </h3>
+
+                <p class="product-desc-text">
+                  {nyxProject.copy[locale].summary}
+                </p>
+
+                <div class="product-actions-group">
+                  <a href={`/${locale}/nyx-vox/`} class="btn-primary">
+                    <span>{t.learnMore}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href={`/${locale}/nyx-vox/#install`} class="btn-secondary">
+                    <span>{t.install}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="product-footer-stack">
+                <span>{t.stackLabel}</span>
+                <span class="stack-items">{nyxProject.copy[locale].stack}</span>
+              </div>
+            </div>
+
+            <!-- Right Interactive Preview -->
+            <div class="split-card-preview">
+              <div class="preview-top-bar">
+                <span class="card-tag">{isRu ? 'На рабочем столе' : 'On Desktop'}</span>
+                <span id="vox-counter" class="tabular-nums">01 / 03</span>
+              </div>
+
+              <div class="preview-frame">
+                <div class="preview-frame-header">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="preview-live-dot" aria-hidden="true"></span>
+                    <span id="vox-slide-title" class="font-mono" style="color: var(--color-dark-on-surface);">
+                      {isRu ? 'NYX VOX · ПОТОКОВЫЙ ВВОД' : 'NYX VOX · STREAMING INPUT'}
+                    </span>
+                  </div>
+                  <span class="tabular-nums" style="color: var(--color-dark-secondary);">340 ms</span>
+                </div>
+                <div id="vox-slide-body" class="preview-frame-content">
+                  <div class="preview-bubble">
+                    <p>{isRu ? '«Добавь проверку контрольной суммы SHA-256 перед распаковкой архива релиза…»' : '"Add SHA-256 checksum verification before extracting release archives…"'}</p>
+                  </div>
+                  <div class="preview-meta-row">
+                    <span>{isRu ? 'Движок: Whisper Large v3 (local)' : 'Engine: Whisper Large v3 (local)'}</span>
+                    <span>→ Cursor</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="carousel-controls">
+                <p id="vox-caption" class="carousel-caption">
+                  {isRu ? 'Мгновенная вставка в активное окно.' : 'Instant insertion into the active window.'}
+                </p>
+                <div class="carousel-nav">
+                  <button type="button" id="vox-prev" aria-label={isRu ? 'Предыдущий слайд' : 'Previous slide'} class="carousel-arrow-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                  </button>
+                  <div class="carousel-dots" aria-hidden="true">
+                    <span class="vox-dot carousel-dot active"></span>
+                    <span class="vox-dot carousel-dot inactive"></span>
+                    <span class="vox-dot carousel-dot inactive"></span>
+                  </div>
+                  <button type="button" id="vox-next" aria-label={isRu ? 'Следующий слайд' : 'Next slide'} class="carousel-arrow-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+
+      <!-- Row 2: Talos + Pair Mailbox (Two Columns) -->
+      <div class="showcase-two-col">
+
+        <!-- 2. Talos -->
+        {talosProject && (
+          <article class="showcase-col-card" style={`border-top: 2px solid ${talosProject.accentColor};`}>
+            <div class="col-card-top">
+              <div class="showcase-card-header">
+                <span class="card-tag">{talosProject.copy[locale].eyebrow}</span>
+                <span class="card-badge">{talosFacts?.latestRelease?.tagName?.replace(/^v/, '') ?? talosProject.copy[locale].versionBadge}</span>
+              </div>
+
+              <div class="col-card-body">
+                <div class="product-meta-header">
+                  <div class="product-symbol">
+                    <span style={`color: ${talosProject.accentColor};`}>{talosProject.symbolText}</span>
+                  </div>
+                  <div class="product-title-group">
+                    <h2>{talosProject.copy[locale].title}</h2>
+                    <p>{talosProject.copy[locale].platform}</p>
+                  </div>
+                </div>
+
+                <h3 class="text-headline-md product-heading-text">
+                  {talosProject.copy[locale].cardTitle}
+                </h3>
+
+                <p class="product-desc-text">
+                  {talosProject.copy[locale].summary}
+                </p>
+
+                <div class="product-actions-group">
+                  <a href={`/${locale}/talos/`} class="btn-primary">
+                    <span>{t.learnMore}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href={`/${locale}/talos/#install`} class="btn-secondary">
+                    <span>{t.install}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal Preview -->
+            <div class="col-card-preview">
+              <div class="preview-top-bar">
+                <span class="card-tag">{isRu ? 'В терминале' : 'In Terminal'}</span>
+                <span>Homebrew · Rust</span>
+              </div>
+              <div class="terminal-frame">
+                <div class="term-cmd">$ talos pair --plan docs/spec.md</div>
+                <div class="term-dim">[writer] claude-code · editing src/sync.ts</div>
+                <div class="term-dim">[review] codex · 0 blockers · SHA-256 verified</div>
+                <div class="term-accent">[done] ready for commit</div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        <!-- 3. Pair Mailbox -->
+        {pairProject && (
+          <article class="showcase-col-card" style={`border-top: 2px solid ${pairProject.accentColor};`}>
+            <div class="col-card-top">
+              <div class="showcase-card-header">
+                <span class="card-tag">{pairProject.copy[locale].eyebrow}</span>
+                <span class="card-badge">{pairProject.copy[locale].versionBadge}</span>
+              </div>
+
+              <div class="col-card-body">
+                <div class="product-meta-header">
+                  <div class="product-symbol">
+                    <span style={`color: var(--color-dark-on-surface);`}>{pairProject.symbolText}</span>
+                  </div>
+                  <div class="product-title-group">
+                    <h2>{pairProject.copy[locale].title}</h2>
+                    <p>{pairProject.copy[locale].platform}</p>
+                  </div>
+                </div>
+
+                <h3 class="text-headline-md product-heading-text">
+                  {pairProject.copy[locale].cardTitle}
+                </h3>
+
+                <p class="product-desc-text">
+                  {pairProject.copy[locale].summary}
+                </p>
+
+                <div class="product-actions-group">
+                  <a href={`/${locale}/pair-mailbox/`} class="btn-primary">
+                    <span>{t.learnMore}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href={pairProject.website} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                    <span>{t.sourceCode}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mailbox Preview -->
+            <div class="col-card-preview">
+              <div class="preview-top-bar">
+                <span class="card-tag">{isRu ? 'Обмен патчами' : 'Patch Exchange'}</span>
+                <span>MIT</span>
+              </div>
+              <div class="terminal-frame">
+                <div class="term-cmd">envelope #04 · sealed-patch.diff</div>
+                <div class="term-dim">lock: .pair-mailbox/writer.lock (atomic)</div>
+                <div class="term-dim">sha256: 9f84c2…e10b · status: approved</div>
+                <div class="term-accent">targets: Claude · Codex · OpenCode · OMP</div>
+              </div>
+            </div>
+          </article>
+        )}
+      </div>
+
+      <!-- 4. Agent Starter Kit (Full-Width Card) -->
+      {kitProject && (
+        <article class="showcase-card" style={`border-top: 2px solid ${kitProject.accentColor};`}>
+          <div class="showcase-card-header">
+            <span class="card-tag">{kitProject.copy[locale].eyebrow}</span>
+            <span class="card-badge">{kitFacts?.latestRelease?.tagName ?? kitProject.copy[locale].versionBadge}</span>
+          </div>
+
+          <div class="split-card-grid">
+            <div class="split-card-copy">
+              <div>
+                <div class="product-meta-header">
+                  <div class="product-symbol">
+                    <span style={`color: ${kitProject.accentColor};`}>{kitProject.symbolText}</span>
+                  </div>
+                  <div class="product-title-group">
+                    <h2>{kitProject.copy[locale].title}</h2>
+                    <p>{kitProject.copy[locale].platform}</p>
+                  </div>
+                </div>
+
+                <h3 class="text-headline-md product-heading-text">
+                  {kitProject.copy[locale].cardTitle}
+                </h3>
+
+                <p class="product-desc-text">
+                  {kitProject.copy[locale].summary}
+                </p>
+
+                <div class="product-actions-group">
+                  <a href={`/${locale}/agent-starter-kit/`} class="btn-primary">
+                    <span>{t.learnMore}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href={kitProject.website} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                    <span>{t.sourceCode}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="product-footer-stack">
+                <span>{kitProject.copy[locale].stack}</span>
+              </div>
+            </div>
+
+            <div class="split-card-preview">
+              <div class="preview-top-bar">
+                <span class="card-tag">Verification Gates</span>
+                <span>CHANGELOG</span>
+              </div>
+              <div class="terminal-frame">
+                <div class="term-cmd" style="padding-bottom: 6px; border-bottom: 1px solid var(--color-dark-outline-variant);">$ ./scripts/verify-gates.sh</div>
+                <div class="term-dim">[ok] AGENTS.md contract & module boundaries</div>
+                <div class="term-dim">[ok] typecheck + unit tests + build</div>
+                <div class="term-accent">[pass] ready for review · v2026.5.1</div>
+              </div>
+              <p class="carousel-caption">
+                {isRu ? 'Стандарты качества, встроенные прямо в репозиторий.' : 'Quality standards embedded right into the repository.'}
+              </p>
+            </div>
+          </div>
+        </article>
+      )}
+
+    </section>
+
+    <!-- Bottom 4-column Strip: Latest Releases + 3 Principles -->
+    <section id="releases" class="releases-strip-section">
+      <div class="releases-strip-grid">
+
+        <!-- Column 1: Releases -->
+        <div class="strip-card highlight">
+          <span class="strip-tag">{t.latestReleases}</span>
+          <ul class="releases-list">
+            <li class="releases-item">
+              <a href="https://github.com/AVP-Dev/nyx-vox/releases/tag/v1.6.3" target="_blank" rel="noopener noreferrer" class="release-item-link">NYX Vox 1.6.3</a>
+              <span class="release-item-date">{nyxDate}</span>
+            </li>
+            <li class="releases-item">
+              <a href="https://github.com/AVP-Dev/talos/releases/tag/v0.1.2" target="_blank" rel="noopener noreferrer" class="release-item-link">Talos 0.1.2</a>
+              <span class="release-item-date">{talosDate}</span>
+            </li>
+            <li class="releases-item">
+              <a href="https://github.com/AVP-Dev/agent-starter-kit/releases/tag/v2026.5.1" target="_blank" rel="noopener noreferrer" class="release-item-link">Starter Kit 2026.5.1</a>
+              <span class="release-item-date">{kitDate}</span>
+            </li>
+            <li class="releases-item">
+              <a href="https://github.com/AVP-Dev/homebrew-apps" target="_blank" rel="noopener noreferrer" class="release-item-link">homebrew-apps</a>
+              <span class="release-item-date">Tap</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Principle 1 -->
+        <div class="strip-card">
+          <span class="strip-tag">{t.principle1Tag}</span>
+          <h3 class="strip-title">{t.principle1Title}</h3>
+          <p class="strip-desc">{t.principle1Desc}</p>
+        </div>
+
+        <!-- Column 3: Principle 2 -->
+        <div class="strip-card">
+          <span class="strip-tag">{t.principle2Tag}</span>
+          <h3 class="strip-title">{t.principle2Title}</h3>
+          <p class="strip-desc">{t.principle2Desc}</p>
+        </div>
+
+        <!-- Column 4: Principle 3 -->
+        <div class="strip-card">
+          <span class="strip-tag">{t.principle3Tag}</span>
+          <h3 class="strip-title">{t.principle3Title}</h3>
+          <p class="strip-desc">{t.principle3Desc}</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Light Contrast Callout Band -->
+    <section class="callout-section">
+      <div class="callout-card">
+        <div class="callout-copy">
+          <h2 class="text-headline-lg callout-title">{t.calloutTitle}</h2>
+          <p class="callout-desc">{t.calloutDesc}</p>
+        </div>
+        <a href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer" class="callout-btn">
+          <span>{t.calloutCta}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Interactive script for NYX Vox carousel -->
+  <script is:inline define:vars={{ isRu }}>
+    (function () {
+      const slides = isRu ? [
+        {
+          title: 'NYX VOX · ПОТОКОВЫЙ ВВОД',
+          caption: 'Мгновенная вставка в активное окно.',
+          body: '<div class="preview-bubble"><p>«Добавь проверку контрольной суммы SHA-256 перед распаковкой архива релиза…»</p></div><div class="preview-meta-row"><span>Движок: Whisper Large v3 (local)</span><span>→ Cursor</span></div>'
+        },
+        {
+          title: 'NYX VOX · УМНЫЙ VAD',
+          caption: 'Автоматическое определение пауз и речи.',
+          body: '<div class="preview-bubble"><p>Порог тишины: 420 ms · Буфер сохранён</p></div><div class="preview-meta-row"><span>Статус: Готов к записи</span><span>⌥ Space</span></div>'
+        },
+        {
+          title: 'NYX VOX · РЕЗЕРВНОЕ ВОССТАНОВЛЕНИЕ',
+          caption: 'Текст не теряется при сбое сети.',
+          body: '<div class="preview-bubble"><p>Облачный API недоступен → Переключено на локальный Whisper</p></div><div class="preview-meta-row"><span>История: 12 последних записей</span><span>Local</span></div>'
+        }
+      ] : [
+        {
+          title: 'NYX VOX · STREAMING INPUT',
+          caption: 'Instant insertion into the active window.',
+          body: '<div class="preview-bubble"><p>"Add SHA-256 checksum verification before extracting release archives…"</p></div><div class="preview-meta-row"><span>Engine: Whisper Large v3 (local)</span><span>→ Cursor</span></div>'
+        },
+        {
+          title: 'NYX VOX · SMART VAD',
+          caption: 'Automatic pause and speech detection.',
+          body: '<div class="preview-bubble"><p>Silence threshold: 420 ms · Audio buffer preserved</p></div><div class="preview-meta-row"><span>Status: Ready to record</span><span>⌥ Space</span></div>'
+        },
+        {
+          title: 'NYX VOX · RECOVERY FALLBACK',
+          caption: 'Text is never lost when network drops.',
+          body: '<div class="preview-bubble"><p>Cloud API unavailable → Switched to local Whisper</p></div><div class="preview-meta-row"><span>History: 12 recent sessions</span><span>Local</span></div>'
+        }
+      ];
+
+      let idx = 0;
+      const titleEl = document.getElementById('vox-slide-title');
+      const bodyEl = document.getElementById('vox-slide-body');
+      const capEl = document.getElementById('vox-caption');
+      const cntEl = document.getElementById('vox-counter');
+      const dots = document.querySelectorAll('.vox-dot');
+
+      function render() {
+        const s = slides[idx];
+        if (titleEl) titleEl.textContent = s.title;
+        if (bodyEl) bodyEl.innerHTML = s.body;
+        if (capEl) capEl.textContent = s.caption;
+        if (cntEl) cntEl.textContent = '0' + (idx + 1) + ' / 03';
+        dots.forEach((d, i) => {
+          if (i === idx) {
+            d.className = 'vox-dot carousel-dot active';
+          } else {
+            d.className = 'vox-dot carousel-dot inactive';
+          }
+        });
+      }
+
+      const prev = document.getElementById('vox-prev');
+      const next = document.getElementById('vox-next');
+      if (prev) prev.addEventListener('click', () => { idx = (idx + 2) % 3; render(); });
+      if (next) next.addEventListener('click', () => { idx = (idx + 1) % 3; render(); });
+    })();
+  </script>
 </SiteLayout>

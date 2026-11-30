@@ -2,6 +2,12 @@ import rawSnapshot from './github-snapshot.json';
 import { projects } from './projects';
 import type { Project } from './projects';
 
+export interface GitHubReleaseAsset {
+  name: string;
+  url: string;
+  size: number;
+}
+
 export interface GitHubProjectSnapshot {
   description: string | null;
   htmlUrl: string;
@@ -16,7 +22,8 @@ export interface GitHubProjectSnapshot {
     name: string;
     publishedAt: string;
     url: string;
-    assets: { name: string; url: string; size: number }[];
+    body?: string;
+    assets: GitHubReleaseAsset[];
   };
 }
 
@@ -40,6 +47,26 @@ export function formatDate(value: string | undefined, locale: 'ru' | 'en'): stri
   const date = new Date(value);
   if (Number.isNaN(date.valueOf())) return undefined;
   return new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-US', {
-    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
   }).format(date);
+}
+
+export function formatShortDate(value: string | undefined, locale: 'ru' | 'en'): string {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.valueOf())) return '';
+  return new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }

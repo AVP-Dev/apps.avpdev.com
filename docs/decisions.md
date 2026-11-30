@@ -35,3 +35,15 @@
 **Invariants:** Each localized page has its own canonical; `hreflang` pairs only equivalent pages; `x-default` points to Russian.
 
 **Consequences:** Predictable shared links, explicit indexing, and no browser-language redirect ambiguity.
+
+## ADR-004 — Disciplined Dark Engineering design system and catalog composition
+
+**Status:** Accepted
+
+**Context:** The visual identity and catalog were designed in Google Stitch (`stitch_avp_dev_apps_hub`) with a disciplined dark developer-tool aesthetic, strict typography, direct command/download interactions, and an approved 4-product catalog.
+
+**Decision:**
+- Adopt the **Disciplined Dark Engineering** system: deep slate surfaces (`#131617`), elevated cards (`#1A1E20`), 1px borders (`#2A3033`), modular AVP-Dev brand mark, and self-hosted fonts (`Wix Madefor Display`, `PT Sans`, `PT Mono`) via `@fontsource`.
+- Curate exactly 4 products: `AVP-Dev/nyx-vox`, `AVP-Dev/talos`, `AVP-Dev/pair-mailbox`, and `AVP-Dev/agent-starter-kit`. Temporarily exclude `ClipText` until its license and first release are published.
+- Implement rich interactive showcase on the home page (live NYX Vox carousel, terminal previews, verification gates, and bottom release strip).
+- Implement structured product detail pages with quick-start commands, direct downloads grouped by OS, and expandable FAQ accordions.

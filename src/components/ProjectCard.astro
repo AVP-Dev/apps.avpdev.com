@@ -3,30 +3,53 @@ import ProjectMark from './ProjectMark.astro';
 import type { Locale, Project } from '../data/projects';
 import { copyFor } from '../data/projects';
 import { githubFacts } from '../data/github';
-const { project, locale, featured = false } = Astro.props as { project: Project; locale: Locale; featured?: boolean };
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
 const copy = copyFor(project, locale);
+const facts = githubFacts(project);
 const isRu = locale === 'ru';
-const summary = !isRu ? githubFacts(project)?.description || copy.summary : copy.summary;
+const currentVersion = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.versionBadge;
 ---
 
-<article class:list={['project-card', `accent-${project.accent}`, { 'project-card-featured': featured }]}>
-  <div class="card-topline">
-    <span class="card-index">{String(project.order).padStart(2, '0')}</span>
-    <span class="card-category">{isRu ? project.categoryRu : project.category}</span>
-    <ProjectMark project={project} size={featured ? 68 : 54} />
-  </div>
-  <div class="card-copy">
-    <p class="eyebrow">{copy.eyebrow}</p>
-    <h3><a href={`/${locale}/${project.slug}/`}>{copy.cardTitle}</a></h3>
-    <p class="card-summary">{summary}</p>
-  </div>
-  <div class="card-bottom">
-    <div class="tag-list" aria-label={isRu ? 'Платформы' : 'Platforms'}>
-      {project.platforms.slice(0, 3).map((platform) => <span class="tag">{platform}</span>)}
+<article class="showcase-col-card" style={`border-top: 2px solid ${project.accentColor};`}>
+  <div class="col-card-top">
+    <div class="showcase-card-header">
+      <span class="card-tag">{copy.eyebrow}</span>
+      {currentVersion && <span class="card-badge">{currentVersion}</span>}
     </div>
-    <a class="card-link" href={`/${locale}/${project.slug}/`} aria-label={`${isRu ? 'О проекте' : 'About'} ${copy.title}`}>
-      <span>{isRu ? 'О проекте' : 'Explore project'}</span><span class="arrow" aria-hidden="true">↗</span>
-    </a>
+
+    <div class="col-card-body">
+      <div class="product-meta-header">
+        <ProjectMark project={project} size={40} />
+        <div class="product-title-group">
+          <h2>{copy.title}</h2>
+          <p>{copy.platform}</p>
+        </div>
+      </div>
+
+      <h3 class="text-headline-md product-heading-text">
+        {copy.cardTitle}
+      </h3>
+
+      <p class="product-desc-text">
+        {copy.summary}
+      </p>
+
+      <div class="product-actions-group">
+        <a href={`/${locale}/${project.slug}/`} class="btn-primary">
+          <span>{isRu ? 'Подробнее' : 'Learn more'}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a href={`/${locale}/${project.slug}/#install`} class="btn-secondary">
+          <span>{isRu ? 'Установить' : 'Install'}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
-  {featured && <div class="card-art" aria-hidden="true"><span class="art-orbit orbit-a"></span><span class="art-orbit orbit-b"></span><span class="art-node node-a"></span><span class="art-node node-b"></span><span class="art-node node-c"></span><span class="art-core">AVP</span></div>}
 </article>

@@ -1,10 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import ProjectMark from '../../components/ProjectMark.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import { copyFor } from '../../data/projects';
 import { ui } from '../../data/ui';
-import { formatDate, githubFacts, listedProjects as projects } from '../../data/github';
+import { githubFacts, listedProjects as projects } from '../../data/github';
 
 export function getStaticPaths() {
   return ['ru', 'en'].flatMap((locale) => projects.map((project) => ({
@@ -18,82 +16,284 @@ const locale = Astro.params.locale as 'ru' | 'en';
 const copy = copyFor(project, locale);
 const t = ui[locale];
 const facts = githubFacts(project);
-const summary = locale === 'en' ? facts?.description || copy.summary : copy.summary;
+const isRu = locale === 'ru';
 const repoUrl = `https://github.com/${project.repo}`;
-const primaryUrl = project.website ?? repoUrl;
-const otherProjects = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
+
+const currentVersion = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.versionBadge ?? '';
+
+const metaTitle = `${copy.title} — ${isRu ? 'AVP-Dev Apps' : 'AVP-Dev Apps'}`;
+const metaDesc = copy.summary;
+
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareSourceCode',
+  '@type': 'SoftwareApplication',
   name: copy.title,
-  description: summary,
-  codeRepository: repoUrl,
+  description: copy.summary,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: project.platforms.join(', '),
   url: `https://apps.avpdev.com/${locale}/${project.slug}/`,
-  programmingLanguage: facts?.language ?? undefined,
-  license: facts?.license ? `https://spdx.org/licenses/${facts.license}.html` : undefined,
+  downloadUrl: facts?.latestRelease?.url ?? repoUrl,
   inLanguage: locale,
   author: { '@type': 'Organization', name: 'AVP-Dev', url: 'https://avpdev.com/' },
 };
-const releaseDate = formatDate(facts?.latestRelease?.publishedAt, locale);
-const pushedDate = formatDate(facts?.pushedAt, locale);
+
+// Sub-nav labels
+const installNavLabel = project.slug === 'pair-mailbox'
+  ? (isRu ? 'Подключение' : 'Connection')
+  : project.slug === 'agent-starter-kit'
+  ? (isRu ? 'Применение' : 'Usage')
+  : (isRu ? 'Установка' : 'Install');
+
+const faqNavLabel = project.slug === 'pair-mailbox'
+  ? (isRu ? 'Документация' : 'Documentation')
+  : (isRu ? 'Релизы и FAQ' : 'Releases & FAQ');
 ---
 
-<SiteLayout locale={locale} title={`${copy.title} — AVP-Dev Apps`} description={summary} canonicalPath={`/${locale}/${project.slug}/`} projectSchema={schema} ogImage={`/assets/og-${project.symbol}.png`}>
-  <section class={`project-hero wrap accent-${project.accent}`}>
-    <div class="breadcrumb"><a href={`/${locale}/`}>{t.allProjects}</a><span aria-hidden="true">/</span><span>{copy.title}</span></div>
-    <div class="detail-heading">
-      <div class="detail-title-block">
-        <p class="eyebrow detail-eyebrow"><span class="detail-dot"></span>{copy.eyebrow}</p>
-        <h1>{copy.title}</h1>
-        <p class="detail-lead">{summary}</p>
-        <div class="detail-actions">
-          <a class="button button-primary" href={primaryUrl} target="_blank" rel="noopener noreferrer">{project.website ? t.openSite : copy.primaryAction}<span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href={repoUrl} target="_blank" rel="noopener noreferrer">{project.website ? copy.secondaryAction : copy.secondaryAction}<span aria-hidden="true">↗</span></a>
+<SiteLayout
+  locale={locale}
+  title={metaTitle}
+  description={metaDesc}
+  canonicalPath={`/${locale}/${project.slug}/`}
+  projectSchema={schema}
+>
+  <div class="wrap detail-main">
+
+    <!-- Sub-nav / Breadcrumb -->
+    <div class="detail-subnav-bar">
+      <a href={`/${locale}/#apps`} class="detail-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>{t.allProjects}</span>
+      </a>
+      <div class="detail-nav-links">
+        <a href="#overview" class="detail-nav-item active">{t.navOverview}</a>
+        <a href="#install" class="detail-nav-item">{installNavLabel}</a>
+        <a href="#faq" class="detail-nav-item">{faqNavLabel}</a>
+      </div>
+    </div>
+
+    <!-- Hero Product Card -->
+    <section id="overview" class="showcase-card" style={`border-top: 2px solid ${project.accentColor};`}>
+      <div class="showcase-card-header">
+        <span class="card-tag">{copy.eyebrow}</span>
+        <span class="card-badge">{currentVersion}</span>
+      </div>
+
+      <div class="split-card-grid">
+        <div class="split-card-copy">
+          <div>
+            <div class="product-meta-header">
+              <div class="product-symbol">
+                {project.iconUrl ? (
+                  <img class="product-symbol-img" src={project.iconUrl} alt={copy.title} width="40" height="40" />
+                ) : (
+                  <span style={`color: ${project.accentColor};`}>{project.symbolText}</span>
+                )}
+              </div>
+              <div class="product-title-group">
+                <h1 style="font-family: var(--font-headline); font-size: 17px; line-height: 24px; font-weight: 600; color: var(--color-dark-on-surface);">{copy.title}</h1>
+                <p>{copy.platform}</p>
+              </div>
+            </div>
+
+            <h2 class="text-headline-lg product-heading-text">
+              {copy.cardTitle}
+            </h2>
+
+            <p class="product-desc-text">
+              {copy.description}
+            </p>
+
+            <div class="product-actions-group">
+              <a href="#install" class="btn-primary">
+                <span>{project.slug === 'pair-mailbox' ? (isRu ? 'Подключить MCP' : 'Connect MCP') : project.slug === 'agent-starter-kit' ? (isRu ? 'Подключить к проекту' : 'Add to project') : `${t.install} ${facts?.latestRelease?.tagName ?? currentVersion}`}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+              </a>
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span>{t.sourceCode}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="product-footer-stack" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <span>{isRu ? 'Лицензия MIT' : 'MIT License'} · {copy.stack}</span>
+            {facts?.latestRelease && (
+              <span>{isRu ? 'Релизы и бинарные ассеты публикуются в GitHub Releases' : 'Releases and binary assets published in GitHub Releases'}</span>
+            )}
+          </div>
+        </div>
+
+        <!-- Right Realistic Preview Frame -->
+        <div class="split-card-preview">
+          <div class="preview-top-bar">
+            <span class="card-tag">{copy.previewTitle ?? (isRu ? 'В работе' : 'In Action')}</span>
+            <span class="tabular-nums">01 / 03</span>
+          </div>
+
+          {project.slug === 'nyx-vox' && (
+            <div class="preview-frame" style="gap: 16px;">
+              <div class="preview-frame-header">
+                <span class="font-mono" style="color: var(--color-dark-on-surface);">NYX VOX · 1.6.3</span>
+                <span class="font-mono" style="color: var(--color-dark-tertiary);">● {isRu ? 'Запись активна' : 'Recording active'}</span>
+              </div>
+              <div class="preview-bubble" style="display: flex; flex-direction: column; gap: 8px;">
+                <p>{isRu ? '«Проверь, что все ссылки на релизы ведут на прямые бинарные файлы, а подписи .sig скрыты в отдельную группу.»' : '"Verify that all release links point to direct binaries and .sig signatures are organized separately."'}</p>
+                <span class="font-mono text-mono-sm" style="color: var(--color-dark-secondary);">{isRu ? 'Модель: Whisper v3 · Вставка в активное окно' : 'Model: Whisper v3 · Paste to active window'}</span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;" class="font-mono text-mono-sm">
+                <div style="border-radius: var(--radius-sm); background: var(--color-dark-surface-container); padding: 8px 10px; border: 1px solid var(--color-dark-outline-variant); color: var(--color-dark-secondary);">
+                  {isRu ? 'Задержка: 340ms' : 'Latency: 340ms'}
+                </div>
+                <div style="border-radius: var(--radius-sm); background: var(--color-dark-surface-container); padding: 8px 10px; border: 1px solid var(--color-dark-outline-variant); color: var(--color-dark-secondary);">
+                  {isRu ? 'VAD: Включён' : 'VAD: Active'}
+                </div>
+                <div style="border-radius: var(--radius-sm); background: var(--color-dark-surface-container); padding: 8px 10px; border: 1px solid var(--color-dark-outline-variant); color: var(--color-dark-secondary);">
+                  {isRu ? 'Режим: Local' : 'Mode: Local'}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {project.slug === 'talos' && (
+            <div class="terminal-frame" style="padding: 20px;">
+              <div class="term-cmd" style="padding-bottom: 8px; border-bottom: 1px solid var(--color-dark-outline-variant);">$ talos team --task "refactor auth"</div>
+              <div class="term-dim">[01] architect  → plan.md (done · 12s)</div>
+              <div class="term-dim">[02] builder    → src/auth.rs (writing)</div>
+              <div class="term-dim">[03] reviewer   → waiting for diff</div>
+              <div class="term-accent" style="padding-top: 8px; border-top: 1px solid var(--color-dark-outline-variant);">talos status: 2 active · 0 blockers</div>
+            </div>
+          )}
+
+          {project.slug === 'pair-mailbox' && (
+            <div class="terminal-frame" style="padding: 20px;">
+              <div class="term-cmd" style="padding-bottom: 8px; border-bottom: 1px solid var(--color-dark-outline-variant);">mailbox/outbox/envelope-04.json</div>
+              <div class="term-dim">role: writer → sealed patch (2 files)</div>
+              <div class="term-dim">sha256: 9f84c201…e10b4a (verified)</div>
+              <div class="term-dim">lock: .pair-mailbox/writer.lock (atomic)</div>
+              <div class="term-accent" style="padding-top: 8px; border-top: 1px solid var(--color-dark-outline-variant);">reviewer: approved · ready for finish.sh</div>
+            </div>
+          )}
+
+          {project.slug === 'agent-starter-kit' && (
+            <div class="terminal-frame" style="padding: 20px;">
+              <div class="term-cmd" style="padding-bottom: 8px; border-bottom: 1px solid var(--color-dark-outline-variant);">agent-starter-kit/</div>
+              <div class="term-dim">├── AGENTS.md        ({isRu ? 'правила и инварианты' : 'invariants and rules'})</div>
+              <div class="term-dim">├── docs/            ({isRu ? 'ADR и архитектура' : 'ADR and specs'})</div>
+              <div class="term-dim">├── scripts/         ({isRu ? 'проверки и gates' : 'verification gates'})</div>
+              <div class="term-accent" style="padding-top: 8px; border-top: 1px solid var(--color-dark-outline-variant);">└── tests/           ({isRu ? 'регрессионные тесты' : 'regression tests'})</div>
+            </div>
+          )}
+
+          <p class="carousel-caption">
+            {copy.previewSubtitle}
+          </p>
         </div>
       </div>
-      <div class="detail-symbol-panel"><div class="detail-symbol-orbit"></div><ProjectMark project={project} size={116} /><span class="detail-symbol-index">{String(project.order).padStart(2, '0')} / AVP</span><span class="detail-symbol-grid" aria-hidden="true"></span></div>
-    </div>
-    <div class="detail-meta-row">
-      <span>{locale === 'ru' ? project.categoryRu : project.category}</span><span>{copy.type}</span><span>{copy.platform}</span>
-      <a href={repoUrl} target="_blank" rel="noopener noreferrer">{project.repo} ↗</a>
-    </div>
-  </section>
+    </section>
 
-  <section class="detail-body wrap">
-    <article class="detail-main">
-      <p class="eyebrow">01 / {t.details}</p>
-      <h2>{copy.cardTitle}</h2>
-      <p class="detail-description">{copy.description}</p>
-      <div class="detail-features">
-        <p class="eyebrow">02 / {t.features}</p>
-        <ul>{copy.features.map((feature, index) => <li><span class="feature-number">0{index + 1}</span><span>{feature}</span></li>)}</ul>
-      </div>
-      <div class="workflow-section">
-        <p class="eyebrow">03 / {t.workflow}</p>
-        <div class="workflow-list">{copy.useCases.map((step, index) => <div class="workflow-step"><span class="workflow-index">{String(index + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div><span class="workflow-arrow" aria-hidden="true">↗</span></div>)}</div>
-      </div>
-    </article>
-    <aside class="detail-aside">
-      <div class="facts-panel">
-        <div class="facts-panel-heading"><span class="facts-dot"></span><span>{t.projectFacts}</span></div>
-        <a class="facts-repo" href={repoUrl} target="_blank" rel="noopener noreferrer">{project.repo}<span aria-hidden="true">↗</span></a>
-        <dl>
-          {facts?.language && <div><dt>{locale === 'ru' ? 'Язык' : 'Language'}</dt><dd>{facts.language}</dd></div>}
-          {facts?.license && <div><dt>{locale === 'ru' ? 'Лицензия' : 'License'}</dt><dd>{facts.license}</dd></div>}
-          {facts?.stars !== undefined && <div><dt>{t.stars}</dt><dd>{facts.stars.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')}</dd></div>}
-          {facts?.latestRelease && <div><dt>{t.latestRelease}</dt><dd><a href={facts.latestRelease.url} target="_blank" rel="noopener noreferrer">{facts.latestRelease.tagName} ↗</a></dd></div>}
-          {releaseDate && <div><dt>{locale === 'ru' ? 'Опубликован' : 'Released'}</dt><dd>{releaseDate}</dd></div>}
-          {pushedDate && <div><dt>{t.updated}</dt><dd>{pushedDate}</dd></div>}
-        </dl>
-        {facts?.latestRelease?.assets.length ? <div class="release-assets"><p>{locale === 'ru' ? 'Файлы релиза' : 'Release assets'}</p>{facts.latestRelease.assets.slice(0, 4).map((asset) => <a href={asset.url} target="_blank" rel="noopener noreferrer">{asset.name}<span aria-hidden="true">↓</span></a>)}</div> : null}
-        <p class="facts-footnote">{t.metadataNote}</p>
-      </div>
-      <div class="stack-panel"><p class="eyebrow">{t.stack}</p><div class="tag-list">{project.platforms.map((platform) => <span class="tag">{platform}</span>)}</div></div>
-    </aside>
-  </section>
+    <!-- 4-Column Key Capabilities -->
+    <section class="capabilities-grid" aria-label={t.features}>
+      {copy.capabilities.map((cap) => (
+        <div class="capability-card">
+          <span class="capability-num">{cap.number}</span>
+          <h3 class="capability-title">{cap.title}</h3>
+          <p class="capability-desc">{cap.text}</p>
+        </div>
+      ))}
+    </section>
 
-  <section class="related-section wrap">
-    <div class="related-heading"><div><p class="eyebrow">04 / {t.projects}</p><h2>{locale === 'ru' ? 'Другие инструменты' : 'More tools'}</h2></div><a href={`/${locale}/#projects`}>{t.back} <span aria-hidden="true">↗</span></a></div>
-    <div class="project-grid compact-grid">{otherProjects.map((item) => <ProjectCard project={item} locale={locale} />)}</div>
-  </section>
+    <!-- Quick Start / Install Section -->
+    <section id="install" class="install-section" style={`border-top: 2px solid ${project.accentColor};`}>
+      <div class="install-grid">
+        <div class="install-info">
+          <span class="install-info-tag">{copy.installTitle}</span>
+          <h2 class="text-headline-lg install-info-title">{copy.installSubtitle}</h2>
+          <p class="install-info-desc">
+            {isRu
+              ? `${project.platforms.join(' и ')}. Установите через Homebrew, скрипт установки или скачайте готовые пакеты из последнего релиза.`
+              : `${project.platforms.join(' & ')}. Install via Homebrew, shell script, or download verified binaries directly from GitHub Releases.`}
+          </p>
+          {facts?.latestRelease && (
+            <a href={facts.latestRelease.url} target="_blank" rel="noopener noreferrer" class="install-releases-link">
+              <span>{t.allReleaseFilesPrefix} {facts.latestRelease.tagName}</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          )}
+        </div>
+
+        <div class="install-steps-list">
+          {copy.installSteps.map((step) => (
+            <div class="install-step-item">
+              <div class="step-title-row">
+                <span class="step-number" style={`color: ${project.accentColor};`}>{step.number}</span>
+                <h3 class="step-title">{step.title}</h3>
+              </div>
+
+              {step.description && (
+                <p class="step-desc">{step.description}</p>
+              )}
+
+              {step.command && (
+                <div class="command-box">
+                  <code class={`command-code ${step.command.length > 50 ? 'break-all' : ''}`}>{step.command}</code>
+                  <button type="button" data-copy={step.command} class="copy-btn">{t.copyBtn}</button>
+                </div>
+              )}
+
+              {step.downloads && (
+                <div class="downloads-grid">
+                  {step.downloads.map((dl) => (
+                    <a href={dl.url} target="_blank" rel="noopener noreferrer" class="download-pill-card">
+                      <span class="download-pill-label">{dl.label}</span>
+                      <span class="download-pill-sub">{dl.sublabel}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ / Release Notes Accordion -->
+    {copy.faq.length > 0 && (
+      <section id="faq" class="faq-section">
+        <div>
+          <h2 class="text-headline-lg faq-heading">{t.importantToKnow}</h2>
+        </div>
+        <div class="faq-accordion-group">
+          {copy.faq.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary class="faq-summary">
+                <span>{item.question}</span>
+                <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <p class="faq-answer">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+  </div>
+
+  <!-- Copy Button Script -->
+  <script is:inline define:vars={{ copiedText: t.copiedBtn }}>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy') || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const prev = btn.textContent;
+        btn.textContent = copiedText;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  </script>
 </SiteLayout>

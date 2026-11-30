@@ -35,11 +35,13 @@ interface RepoResponse {
   pushed_at: string;
   updated_at: string;
 }
+
 interface ReleaseResponse {
   tag_name: string;
   name: string | null;
   published_at: string | null;
   html_url: string;
+  body: string | null;
   assets: { name: string; browser_download_url: string; size: number }[];
 }
 
@@ -52,7 +54,7 @@ const projects = await Promise.all(input.projects.map(async ({ repo }) => {
   }
 
   let latestRelease: null | {
-    tagName: string; name: string; publishedAt: string; url: string;
+    tagName: string; name: string; publishedAt: string; url: string; body?: string;
     assets: { name: string; url: string; size: number }[];
   } = null;
   const releaseResponse = await fetch(`${base}/releases/latest`, {
@@ -72,6 +74,7 @@ const projects = await Promise.all(input.projects.map(async ({ repo }) => {
       name: release.name ?? release.tag_name,
       publishedAt: release.published_at ?? '',
       url: release.html_url,
+      body: release.body ?? '',
       assets: release.assets.map((asset) => ({ name: asset.name, url: asset.browser_download_url, size: asset.size })),
     };
   }
@@ -98,8 +101,8 @@ if (JSON.stringify(previous?.projects) === JSON.stringify(nextProjects)) {
   process.exit(0);
 }
 const snapshot = { generatedAt: new Date().toISOString(), projects: nextProjects };
-const temporaryPath = `${outputPath}.tmp`;
+const tempPath = `${outputPath}.tmp-${Date.now()}`;
 await mkdir(dirname(outputPath), { recursive: true });
-await writeFile(temporaryPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
-await rename(temporaryPath, outputPath);
-console.log(`Synced ${Object.keys(nextProjects).length} public GitHub repositories from ${projects.length} allowlisted entries.`);
+await writeFile(tempPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
+await rename(tempPath, outputPath);
+console.log(`Updated ${outputPath} with ${Object.keys(nextProjects).length} public repositories.`);

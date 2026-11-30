@@ -1,11 +1,17 @@
 ---
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource/wix-madefor-display/400.css';
+import '@fontsource/wix-madefor-display/500.css';
+import '@fontsource/wix-madefor-display/600.css';
+import '@fontsource/wix-madefor-display/700.css';
+import '@fontsource/pt-sans/400.css';
+import '@fontsource/pt-sans/700.css';
+import '@fontsource/pt-mono/400.css';
 import '../styles/global.css';
 import '../styles/cards.css';
 import '../styles/detail.css';
 import '../styles/responsive.css';
 import type { Locale } from '../data/projects';
+import { ui } from '../data/ui';
 
 interface Props {
   locale: Locale;
@@ -17,9 +23,20 @@ interface Props {
   noindex?: boolean;
 }
 
-const { locale, title, description, canonicalPath, ogImage = '/assets/apps-social.png', projectSchema, noindex = false } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/assets/apps-social.png',
+  projectSchema,
+  noindex = false,
+} = Astro.props;
+
 const origin = Astro.site?.origin ?? 'https://apps.avpdev.com';
 const canonical = new URL(canonicalPath, origin).href;
+const t = ui[locale];
+
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -34,7 +51,7 @@ const websiteSchema = {
     {
       '@type': 'WebSite',
       '@id': `${origin}/#website`,
-      name: 'AVP-Dev Apps',
+      name: 'apps.avpdev.com',
       url: `${origin}/`,
       inLanguage: ['ru', 'en'],
       publisher: { '@id': `${origin}/#organization` },
@@ -45,24 +62,28 @@ const websiteSchema = {
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f2f1ec" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#131617" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ru" href={`${origin}${canonicalPath.replace(/^\/(en|ru)\//, '/ru/')}`} />
-    <link rel="alternate" hreflang="en" href={`${origin}${canonicalPath.replace(/^\/(en|ru)\//, '/en/')}`} />
-    <link rel="alternate" hreflang="x-default" href={`${origin}${canonicalPath.replace(/^\/(en|ru)\//, '/ru/')}`} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="ru" href={`${origin}${canonicalPath.replace(/^\/(en|ru)\//, '/ru/')}`} />
+        <link rel="alternate" hreflang="en" href={`${origin}${canonicalPath.replace(/^\/(en|ru)\//, '/en/')}`} />
+        <link rel="alternate" hreflang="x-default" href={`${origin}${canonicalPath.replace(/^\/(en|ru)\//, '/ru/')}`} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content={projectSchema ? 'article' : 'website'} />
-    <meta property="og:site_name" content="AVP-Dev Apps" />
+    <meta property="og:site_name" content="apps.avpdev.com" />
     <meta property="og:locale" content={locale === 'ru' ? 'ru_RU' : 'en_US'} />
     <meta property="og:locale:alternate" content={locale === 'ru' ? 'en_US' : 'ru_RU'} />
     <meta property="og:title" content={title} />
@@ -80,34 +101,66 @@ const websiteSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">{locale === 'ru' ? 'Перейти к содержимому' : 'Skip to content'}</a>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+
     <header class="site-header">
       <div class="header-inner wrap">
-        <a class="brand" href={`/${locale}/`} aria-label="AVP-Dev Apps — home">
-          <img src="/assets/avp-apps-mark.svg" width="40" height="40" alt="" />
-          <span class="brand-name">AVP<span>/</span>APPS</span>
+        <a class="brand-link" href={`/${locale}/`} aria-label="AVP-Dev Apps">
+          <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="27" height="27" rx="5.5" fill="#1A1E20" stroke="#2A3033"></rect>
+            <rect x="6" y="6" width="7" height="7" rx="1.5" fill="#F2F4F5"></rect>
+            <rect x="15" y="6" width="7" height="7" rx="1.5" fill="#7DD3FC"></rect>
+            <rect x="6" y="15" width="7" height="7" rx="1.5" fill="#9AA4AA"></rect>
+            <rect x="15" y="15" width="7" height="7" rx="1.5" fill="#F2F4F5"></rect>
+          </svg>
+          <span class="brand-title-text">{t.brandTitle} <span>{t.brandSub}</span></span>
         </a>
-        <nav class="main-nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Main navigation'}>
-          <a href={`/${locale}/#projects`}>{locale === 'ru' ? 'Проекты' : 'Projects'}</a>
-          <a href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub AVP-Dev">
-            <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.47 2.48 3.28 1.7.1-.73.4-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.24-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-            <span class="nav-github-label">GitHub</span>
+
+        <nav class="header-nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+          <a class="nav-link" href={`/${locale}/#apps`}>{t.navProjects}</a>
+          <a class="nav-link" href={`/${locale}/#releases`}>{t.navReleases}</a>
+          <a class="nav-link-ext" href="https://avpdev.com/" target="_blank" rel="noopener noreferrer">
+            <span>avpdev.com</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          <div class="language-switch" aria-label={locale === 'ru' ? 'Язык' : 'Language'}>
-            <a href={canonicalPath.replace(/^\/(ru|en)\//, '/ru/')} aria-current={locale === 'ru' ? 'page' : undefined}>RU</a>
-            <span aria-hidden="true">/</span>
-            <a href={canonicalPath.replace(/^\/(ru|en)\//, '/en/')} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+          <a class="nav-github-link" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub AVP-Dev">
+            <svg class="nav-github-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.47 2.48 3.28 1.7.1-.73.4-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.24-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <div class="lang-switch-group" role="group" aria-label={locale === 'ru' ? 'Язык' : 'Language'}>
+            <a
+              href={canonicalPath.replace(/^\/(ru|en)\//, '/ru/')}
+              aria-current={locale === 'ru' ? 'page' : undefined}
+              class={`lang-btn ${locale === 'ru' ? 'active' : ''}`}
+            >RU</a>
+            <a
+              href={canonicalPath.replace(/^\/(ru|en)\//, '/en/')}
+              aria-current={locale === 'en' ? 'page' : undefined}
+              class={`lang-btn ${locale === 'en' ? 'active' : ''}`}
+            >EN</a>
           </div>
         </nav>
       </div>
     </header>
-    <main id="main"><slot /></main>
+
+    <main id="main">
+      <slot />
+    </main>
+
     <footer class="site-footer">
       <div class="footer-inner wrap">
-        <a class="brand footer-brand" href={`/${locale}/`}><img src="/assets/avp-apps-mark.svg" width="32" height="32" alt="" /><span class="brand-name">AVP<span>/</span>APPS</span></a>
-        <p>{locale === 'ru' ? 'Независимые инструменты. Открытая разработка.' : 'Independent tools. Open development.'}</p>
-        <a href="https://avpdev.com/" target="_blank" rel="noopener noreferrer">AVP-Dev ↗</a>
-        <span class="footer-copy">© {new Date().getFullYear()} AVP-Dev</span>
+        <span class="footer-brand">{t.footerBrand}</span>
+        <span class="footer-desc">{t.footerDesc}</span>
+        <div class="footer-links">
+          <a class="footer-link" href="https://avpdev.com/" target="_blank" rel="noopener noreferrer">avpdev.com</a>
+          <a class="footer-link-ext" href="https://github.com/AVP-Dev" target="_blank" rel="noopener noreferrer">
+            <span>{t.footerSource}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </footer>
   </body>

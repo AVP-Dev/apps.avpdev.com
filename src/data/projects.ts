@@ -1,12 +1,20 @@
 import type { Locale, Project, ProjectCopy } from './project-types';
-import { pairMailbox } from './projects/pair-mailbox';
 import { nyxVox } from './projects/nyx-vox';
+import { talos } from './projects/talos';
+import { pairMailbox } from './projects/pair-mailbox';
 import { agentStarterKit } from './projects/agent-starter-kit';
-import { clipText } from './projects/cliptext';
 
-export type { Locale, Project, ProjectCopy } from './project-types';
+export type {
+  Locale,
+  Project,
+  ProjectCopy,
+  Capability,
+  InstallStep,
+  InstallDownload,
+  FaqItem,
+} from './project-types';
 
-export const projects: Project[] = [pairMailbox, nyxVox, agentStarterKit, clipText];
+export const projects: Project[] = [nyxVox, talos, pairMailbox, agentStarterKit];
 
 export const categories: Record<Locale, string[]> = {
   ru: ['Все проекты', 'Агенты и процессы', 'Настольные инструменты', 'Инженерные стандарты'],

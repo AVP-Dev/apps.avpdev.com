@@ -1,17 +1,6 @@
 {
-  "generatedAt": "2026-11-30T20:25:32.422Z",
+  "generatedAt": "2026-11-30T21:52:10.648Z",
   "projects": {
-    "AVP-Dev/pair-mailbox": {
-      "description": "Autonomous two-agent pair programming protocol for AI coding CLIs (Claude, Codex, OpenCode, Antigravity, Pi, OMP). One writes, one reviews — straight to a verified PR. Zero external dependencies.",
-      "htmlUrl": "https://github.com/AVP-Dev/pair-mailbox",
-      "stars": 1,
-      "forks": 0,
-      "language": "Python",
-      "license": "MIT",
-      "pushedAt": "2026-11-25T21:38:28Z",
-      "updatedAt": "2026-10-21T21:25:52Z",
-      "latestRelease": null
-    },
     "AVP-Dev/nyx-vox": {
       "description": "⚡ Sub-500ms AI voice interface for macOS & Windows built with Rust & Tauri 2. Verbatim speech-to-text, smart VAD & instant auto-paste into any app.",
       "htmlUrl": "https://github.com/AVP-Dev/nyx-vox",
@@ -26,6 +15,7 @@
         "name": "",
         "publishedAt": "2026-11-27T13:48:27Z",
         "url": "https://github.com/AVP-Dev/nyx-vox/releases/tag/v1.6.3",
+        "body": "# NYX Vox v1.6.3 (macOS Stability & Auto-Reset Accessibility)\r\n\r\n**Focus: Fix macOS 27 CoreML crash, smoother Accessibility recovery after updates, and system language detection**\r\n\r\n> **Release status:** Public patch release on `main`.\r\n\r\nThis patch release fixes a `CoreML` (`MTLReportFailure`) crash on macOS 27.0, automatically clears stale macOS Accessibility entries before relaunching an in-app update, and detects your OS language on first launch.\r\n\r\n---\r\n\r\n### Highlights\r\n\r\n* **macOS Whisper Stability**: Switched `whisper-rs` on macOS to `metal` only (disabled `coreml`), eliminating `MTLReportFailure` crashes during model preload on macOS 27.0.\r\n* **macOS Accessibility Cache Reset on Update**: Automatically runs `tccutil reset Accessibility` before `relaunch()` so you only need to toggle the permission back on after an update.\r\n* **System Language on First Launch**: Detects OS language (`ru` / `en`) on first launch while preserving your saved language choice across updates.\r\n* **Clearer Fallback Guidance**: Clarified that Homebrew / `curl` / manual installers are fallback options when the native in-app auto-updater cannot be used.",
         "assets": [
           {
             "name": "latest.json",
@@ -70,6 +60,81 @@
         ]
       }
     },
+    "AVP-Dev/talos": {
+      "description": "Local CLI orchestrator for AI coding CLIs with Team and Pair modes",
+      "htmlUrl": "https://github.com/AVP-Dev/talos",
+      "stars": 0,
+      "forks": 0,
+      "language": "Rust",
+      "license": "NOASSERTION",
+      "pushedAt": "2026-11-28T13:05:37Z",
+      "updatedAt": "2026-11-18T13:25:50Z",
+      "latestRelease": {
+        "tagName": "v0.1.2",
+        "name": "TALOS v0.1.2",
+        "publishedAt": "2026-11-28T08:51:36Z",
+        "url": "https://github.com/AVP-Dev/talos/releases/tag/v0.1.2",
+        "body": "# TALOS v0.1.2 — Native workspace preview\n\nThis incremental release introduces the persistent terminal workspace without replacing the existing managed cockpit.\n\n- Original Writer and Critic CLI terminals run inside tmux; reconnecting keeps the existing panes.\n- A compact status pane provides settings, the separate managed cockpit, and columns/stacked layouts.\n- First-run role discovery and F2 settings select installed CLI executables. Models and credentials remain in the original CLI.\n- Explicit single-role replacement preserves other terminal processes. Exit the selected CLI first.\n- Updated README and operator guide include actual startup screenshots of Codex and Claude Code before authentication.\n\nThe native workspace is a **manual preview**, not an automatically coordinated native-agent workflow. Do not run managed tasks concurrently with manual editing. Authenticated provider execution and actual SSH disconnect/reconnect still require acceptance.\n\n## Install or upgrade\n\nInstall the matching archive and SHA-256 file from this release. Homebrew users can upgrade after the tap is updated. Run `talos --version` to confirm `0.1.2`.\n\nWith tmux and installed coding CLIs, run `talos attach` in a Git project with an initial commit. Use `talos tui` to open the existing managed cockpit.\n\n## Verification\n\nThe native workspace baseline passed Rust formatting, Clippy, tests, release builds, and real tmux layout and process-reuse acceptance on macOS and Linux. Provider sign-in and remote SSH acceptance are not covered by these checks.\n\n[Operator guide](https://github.com/AVP-Dev/talos/blob/v0.1.2/docs/operator-runbook.md) · [Changes since v0.1.1](https://github.com/AVP-Dev/talos/compare/v0.1.1...v0.1.2)\n",
+        "assets": [
+          {
+            "name": "talos-v0.1.2-aarch64-apple-darwin.tar.gz",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-aarch64-apple-darwin.tar.gz",
+            "size": 2864112
+          },
+          {
+            "name": "talos-v0.1.2-aarch64-apple-darwin.tar.gz.sha256",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-aarch64-apple-darwin.tar.gz.sha256",
+            "size": 107
+          },
+          {
+            "name": "talos-v0.1.2-aarch64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-aarch64-unknown-linux-gnu.tar.gz",
+            "size": 2995702
+          },
+          {
+            "name": "talos-v0.1.2-aarch64-unknown-linux-gnu.tar.gz.sha256",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-aarch64-unknown-linux-gnu.tar.gz.sha256",
+            "size": 112
+          },
+          {
+            "name": "talos-v0.1.2-x86_64-apple-darwin.tar.gz",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-x86_64-apple-darwin.tar.gz",
+            "size": 3066417
+          },
+          {
+            "name": "talos-v0.1.2-x86_64-apple-darwin.tar.gz.sha256",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-x86_64-apple-darwin.tar.gz.sha256",
+            "size": 106
+          },
+          {
+            "name": "talos-v0.1.2-x86_64-unknown-linux-gnu.tar.gz",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-x86_64-unknown-linux-gnu.tar.gz",
+            "size": 3156445
+          },
+          {
+            "name": "talos-v0.1.2-x86_64-unknown-linux-gnu.tar.gz.sha256",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos-v0.1.2-x86_64-unknown-linux-gnu.tar.gz.sha256",
+            "size": 111
+          },
+          {
+            "name": "talos.rb",
+            "url": "https://github.com/AVP-Dev/talos/releases/download/v0.1.2/talos.rb",
+            "size": 1527
+          }
+        ]
+      }
+    },
+    "AVP-Dev/pair-mailbox": {
+      "description": "Autonomous two-agent pair programming protocol for AI coding CLIs (Claude, Codex, OpenCode, Antigravity, Pi, OMP). One writes, one reviews — straight to a verified PR. Zero external dependencies.",
+      "htmlUrl": "https://github.com/AVP-Dev/pair-mailbox",
+      "stars": 1,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "pushedAt": "2026-11-25T21:38:28Z",
+      "updatedAt": "2026-10-21T21:25:52Z",
+      "latestRelease": null
+    },
     "AVP-Dev/agent-starter-kit": {
       "description": "Production-grade AI engineering standards, verification gates, and disposable module architecture for Antigravity, Claude Code, and Copilot/Codex.",
       "htmlUrl": "https://github.com/AVP-Dev/agent-starter-kit",
@@ -84,19 +149,9 @@
         "name": "Agent Starter Kit v2026.5.1",
         "publishedAt": "2026-11-30T17:14:06Z",
         "url": "https://github.com/AVP-Dev/agent-starter-kit/releases/tag/v2026.5.1",
+        "body": "## Highlights\n\n- Sharper full-scope execution rules: checkpoints and discretionary audits no longer interrupt authorized work; blocker fallback is explicit and limited.\n- Sustainable verification clarified: targeted checks vs. full Acceptance Gate, evidence reuse, and nonredundant behavior-focused tests.\n- Durable project context: cumulative functional audit triggers, risk-based findings triage, and recovery guidance without repetitive repository scans.\n- Docs-only release — no behavior changes; `AGENTS.md`, `README.md`, `docs/agent-routing.md`, `docs/verification.md`, `docs/decisions.md`, `docs/state.md` refined after review.\n\n## What changed since v2026.5.0\n\n| Commit | Change |\n|---|---|\n| `63d0a9e` | Sustainable verification and durable project context |\n| `80211c9` | Acceptance and recovery ambiguities resolved |\n| `44f36e9` | Full-scope execution and blocker fallback clarified |\n\n## Verification\n\n- Local Acceptance Gate: 4/4 required checks passed (`./scripts/verify-project.sh`: shell-syntax, verification-tools, template-hygiene, security-baseline).\n- Commit: `dda1fe0`.\n\n## Install\n\n```bash\ngit clone --branch v2026.5.1 --depth 1 https://github.com/AVP-Dev/agent-starter-kit.git\n```\n\nSee [CHANGELOG.md](https://github.com/AVP-Dev/agent-starter-kit/blob/main/CHANGELOG.md) for details.\n",
         "assets": []
       }
-    },
-    "AVP-Dev/ClipText": {
-      "description": "Fast local YouTube-to-Script Go app with Whisper, OpenAI-compatible APIs, and Chrome extension",
-      "htmlUrl": "https://github.com/AVP-Dev/ClipText",
-      "stars": 0,
-      "forks": 0,
-      "language": "HTML",
-      "license": null,
-      "pushedAt": "2026-11-25T20:49:40Z",
-      "updatedAt": "2026-11-25T20:41:58Z",
-      "latestRelease": null
     }
   }
 }
