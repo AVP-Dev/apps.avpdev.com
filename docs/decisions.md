@@ -47,3 +47,15 @@
 - Curate exactly 4 products: `AVP-Dev/nyx-vox`, `AVP-Dev/talos`, `AVP-Dev/pair-mailbox`, and `AVP-Dev/agent-starter-kit`. Temporarily exclude `ClipText` until its license and first release are published.
 - Implement rich interactive showcase on the home page (live NYX Vox carousel, terminal previews, verification gates, and bottom release strip).
 - Implement structured product detail pages with quick-start commands, direct downloads grouped by OS, and expandable FAQ accordions.
+
+## ADR-005 — Single product hub and English preview assets
+
+**Status:** Accepted
+
+**Context:** Product-specific microsites have been retired. The public directory is the single product website, while installation scripts and releases remain hosted by the corresponding public GitHub repositories.
+
+**Decision:** Product website links point to `https://apps.avpdev.com/` without product-specific paths. Shell install commands fetch the maintained installer from `raw.githubusercontent.com`. Screenshots shown in the catalog use English-language assets in both localized site versions.
+
+**Invariants:** No retired product subdomains in current public links; no Cyrillic characters embedded in catalog screenshot assets.
+
+**Consequences:** Visitors use one canonical product directory; installation remains directly verifiable from GitHub; screenshot language is consistent across RU and EN pages.
