@@ -10,7 +10,7 @@ export const nyxVox: Project = {
   iconUrl: '/assets/nyx-vox-icon.png',
   featured: true,
   order: 1,
-  website: 'https://nyx-vox.avpdev.com/',
+  website: 'https://apps.avpdev.com/',
   docs: 'https://github.com/AVP-Dev/nyx-vox#readme',
   platforms: ['macOS', 'Windows'],
   copy: {
