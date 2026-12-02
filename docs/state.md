@@ -22,3 +22,9 @@
 - Multi-page support & privacy architecture: global support directory (`/[locale]/support/`), individual product support pages (`/[locale]/[slug]/support/`), and individual product privacy pages (`/[locale]/[slug]/privacy/`).
 - Unified interactive `PreviewCarousel` component with real screenshots across all 4 products (`nyx-vox`, `talos`, `pair-mailbox`, `agent-starter-kit`).
 - Header and footer updated with dedicated Support navigation and localized routes.
+
+## 2026-12-02 · Product links and preview assets
+
+- Product website links use the root `https://apps.avpdev.com/`; installation scripts remain direct GitHub raw links.
+- The public ecosystem includes four curated product repositories and the `AVP-Dev/homebrew-apps` tap.
+- NYX Vox catalog screenshots use English-language source images so the RU and EN pages show no Cyrillic text inside screenshots.
