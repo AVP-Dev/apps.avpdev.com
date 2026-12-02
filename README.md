@@ -1,17 +1,23 @@
 # AVP-Dev Apps
 
-Bilingual project directory for selected AVP-Dev tools and software. The site is built with Astro and delivered as static files from a small Docker container.
+![AVP-Dev Apps](public/assets/apps-social.png)
 
-**Production domain:** <https://apps.avpdev.com/>  
-**Locales:** Russian `/ru/`, English `/en/`  
+Bilingual product directory and release hub for open-source AVP-Dev tools. Built as a static Astro site with hourly GitHub release synchronization and served via Caddy in Docker.
+
+**Production:** <https://apps.avpdev.com/>  
+**Locales:** English `/en/` · Russian `/ru/`  
 **Stack:** Astro 7 · TypeScript · Bun 1.4.5 · Docker Compose · Caddy
 
 ## Included projects
 
-- [pair-mailbox](https://github.com/AVP-Dev/pair-mailbox) — a collaboration protocol for CLI coding agents.
-- [NYX Vox](https://github.com/AVP-Dev/nyx-vox) — a desktop voice interface.
-- [Agent Starter Kit](https://github.com/AVP-Dev/agent-starter-kit) — engineering standards and verification for AI-assisted development.
-- [ClipText](https://github.com/AVP-Dev/ClipText) — a local-first YouTube transcription tool.
+| Project | Category | Stack & Platforms |
+| --- | --- | --- |
+| [NYX Vox](https://github.com/AVP-Dev/nyx-vox) | Desktop voice input with local Whisper & VAD | Rust · Tauri 2 · macOS / Windows |
+| [Talos](https://github.com/AVP-Dev/talos) | Local CLI orchestrator for AI coding agents | Rust · macOS & Linux · Homebrew |
+| [Pair Mailbox](https://github.com/AVP-Dev/pair-mailbox) | Autonomous MCP pair-programming protocol | Python · Zero dependencies · JSON-RPC 2.0 |
+| [Agent Starter Kit](https://github.com/AVP-Dev/agent-starter-kit) | Engineering standards & verification gates | Shell · Markdown · Claude Code / Codex |
+
+The site provides localized support and privacy pages for each product and links to the [AVP-Dev/homebrew-apps](https://github.com/AVP-Dev/homebrew-apps) tap.
 
 ## Local development
 
@@ -20,7 +26,7 @@ bun install
 bun run dev
 ```
 
-The live GitHub synchronization requires network access. To render using the last committed snapshot:
+Live GitHub synchronization requires network access. To build using the last committed snapshot:
 
 ```bash
 bun run build:static
@@ -34,8 +40,15 @@ docker compose up --build -d
 
 The static site is served on `http://localhost:18473` by default. Set `PORT` to change the host port; the container listens on port `8080`.
 
-## GitHub data flow
+## GitHub data flow & adding a project
 
-The allowlist is `src/data/projects.json`. Hourly GitHub Actions refresh public repository facts, the English repository description, and latest Releases into `src/data/github-snapshot.json`. The English catalog summary and SEO description use that GitHub description; Russian copy, page order, categories, and product narratives are curated in `src/data/projects/`.
+The allowlist is `src/data/projects.json`. Hourly GitHub Actions refresh public repository facts, the English repository description, and latest Releases into `src/data/github-snapshot.json`. The English catalog summary and SEO description use that GitHub description; curated bilingual copy, categories, and product narratives live in `src/data/projects/`.
 
-See [architecture](docs/architecture.md), [project state](docs/state.md), and [verification](docs/verification.md).
+To add a project:
+
+1. Add its public `AVP-Dev/<repo>` slug to `src/data/projects.json`.
+2. Create `src/data/projects/<slug>.ts` with curated EN/RU copy and metadata.
+3. Add the product icon and preview screenshots under `public/assets/` and `public/images/shots/`.
+4. Verify with `bun run check && bun run build:static`.
+
+See [architecture](docs/architecture.md), [project structure](docs/project-structure.md), [project state](docs/state.md), and [verification](docs/verification.md).
