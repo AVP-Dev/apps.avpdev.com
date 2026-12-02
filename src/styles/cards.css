@@ -240,6 +240,18 @@
   gap: 16px;
 }
 
+.preview-empty-state {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--color-dark-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-dark-surface-dim);
+}
+
 @media (min-width: 1024px) {
   .split-card-preview {
     padding: 32px;

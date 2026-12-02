@@ -129,7 +129,7 @@ const faqNavLabel = project.slug === 'pair-mailbox'
         <!-- Right Realistic Preview Frame / Carousel -->
         <div class="split-card-preview">
           {copy.previewShots && copy.previewShots.length > 0 ? (
-            <PreviewCarousel shots={copy.previewShots} id={`detail-${project.slug}`} />
+            <PreviewCarousel shots={copy.previewShots} locale={locale} id={`detail-${project.slug}`} />
           ) : (
             <div>
               <div class="preview-top-bar">

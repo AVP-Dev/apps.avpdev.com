@@ -1,5 +1,6 @@
 import rawSnapshot from './github-snapshot.json';
 import { projects } from './projects';
+import projectAllowlist from './projects.json';
 import type { Project } from './projects';
 
 export interface GitHubReleaseAsset {
@@ -33,14 +34,16 @@ interface GitHubSnapshot {
 }
 
 const snapshot = rawSnapshot as GitHubSnapshot;
+const allowedRepositories = new Set(projectAllowlist.projects.map(({ repo }) => repo));
+const allowedProjects = projects.filter((project) => allowedRepositories.has(project.repo));
 
 export function githubFacts(project: Project): GitHubProjectSnapshot | undefined {
   return snapshot.projects[project.repo];
 }
 
 export const listedProjects = snapshot.generatedAt
-  ? projects.filter((project) => Boolean(snapshot.projects[project.repo]))
-  : projects;
+  ? allowedProjects.filter((project) => Boolean(snapshot.projects[project.repo]))
+  : allowedProjects;
 
 export function formatDate(value: string | undefined, locale: 'ru' | 'en'): string | undefined {
   if (!value) return undefined;

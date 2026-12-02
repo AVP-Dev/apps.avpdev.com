@@ -1,5 +1,44 @@
 /* Responsive overrides & touch enhancements */
 @media (max-width: 640px) {
+  .header-inner {
+    height: 56px;
+    gap: 8px;
+  }
+
+  .brand-link {
+    gap: 6px;
+  }
+
+  .brand-logo-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-title-text {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.25px;
+  }
+
+  .header-nav {
+    gap: 8px;
+  }
+
+  .header-nav .nav-link {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .lang-switch-group {
+    padding: 1px;
+  }
+
+  .lang-btn {
+    padding: 1px 5px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+
   .header-nav .nav-link-ext,
   .header-nav .nav-github-link {
     display: none;

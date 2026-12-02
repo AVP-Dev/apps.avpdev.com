@@ -1,23 +1,31 @@
 ---
-import type { PreviewShot } from '../data/project-types';
+import type { Locale, PreviewShot } from '../data/project-types';
+import { ui } from '../data/ui';
 
 interface Props {
   shots: PreviewShot[];
+  locale: Locale;
   id?: string;
 }
 
-const { shots, id = 'carousel' } = Astro.props;
+const { shots, locale, id = 'carousel' } = Astro.props;
+const t = ui[locale];
+const firstShot = shots[0];
+const firstTitle = firstShot?.title ?? t.carouselFallbackTitle;
 ---
 
-<div class="preview-carousel" data-carousel-id={id}>
+<div class="preview-carousel" data-carousel-id={id} data-locale={locale}>
   <div class="preview-top-bar">
-    <span class="card-tag carousel-title">{shots[0]?.title ?? 'В работе'}</span>
+    <span class="card-tag carousel-title" aria-live="polite">{firstTitle}</span>
     <div class="preview-carousel-controls">
-      <button type="button" class="carousel-nav-btn prev" aria-label="Предыдущий кадр">
+      <button type="button" class="carousel-nav-btn zoom" aria-label={t.carouselZoom}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>
+      </button>
+      <button type="button" class="carousel-nav-btn prev" aria-label={t.carouselPrevious}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <span class="tabular-nums font-mono carousel-counter">01 / {String(shots.length).padStart(2, '0')}</span>
-      <button type="button" class="carousel-nav-btn next" aria-label="Следующий кадр">
+      <button type="button" class="carousel-nav-btn next" aria-label={t.carouselNext}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </div>
@@ -25,35 +33,64 @@ const { shots, id = 'carousel' } = Astro.props;
 
   <div class="carousel-viewport">
     {shots.map((shot, idx) => (
-      <div class={`carousel-slide ${idx === 0 ? 'active' : ''}`} data-index={idx} data-title={shot.title} data-caption={shot.caption}>
-        {shot.src.endsWith('.svg') || shot.src.endsWith('.png') || shot.src.endsWith('.jpg') ? (
-          <img src={shot.src} alt={shot.title} loading={idx === 0 ? 'eager' : 'lazy'} class="carousel-img" />
-        ) : null}
+      <div
+        class={`carousel-slide ${idx === 0 ? 'active' : ''}`}
+        id={`${id}-slide-${idx}`}
+        role="tabpanel"
+        aria-labelledby={`${id}-tab-${idx}`}
+        data-index={idx}
+        data-title={shot.title ?? t.carouselFallbackTitle}
+        data-caption={shot.caption}
+        aria-hidden={idx === 0 ? undefined : 'true'}
+      >
+        {(/\.(svg|png|jpe?g|webp)$/i).test(shot.src) && (
+          <button type="button" class="carousel-zoom-target" aria-label={t.carouselZoom} tabindex={idx === 0 ? 0 : -1}>
+            <img src={shot.src} alt={shot.title ?? t.carouselFallbackTitle} loading={idx === 0 ? 'eager' : 'lazy'} class="carousel-img" />
+          </button>
+        )}
       </div>
     ))}
   </div>
 
   <div class="carousel-footer">
-    <p class="carousel-caption font-mono">{shots[0]?.caption}</p>
-    <div class="carousel-dots" role="tablist">
+    <p class="carousel-caption font-mono" aria-live="polite">{firstShot?.caption}</p>
+    <div class="carousel-dots" role="tablist" aria-label={t.carouselFrame}>
       {shots.map((_, idx) => (
         <button
           type="button"
           class={`carousel-dot ${idx === 0 ? 'active' : ''}`}
+          id={`${id}-tab-${idx}`}
           data-index={idx}
           role="tab"
-          aria-label={`Кадр ${idx + 1}`}
+          aria-label={`${t.carouselFrame} ${idx + 1}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`${id}-slide-${idx}`}
+          tabindex={idx === 0 ? 0 : -1}
         />
       ))}
     </div>
   </div>
+
+  <dialog class="preview-lightbox" aria-labelledby={`${id}-lightbox-title`}>
+    <div class="preview-lightbox-panel">
+      <div class="preview-lightbox-header">
+        <h2 class="preview-lightbox-title" id={`${id}-lightbox-title`}>{firstTitle}</h2>
+        <button type="button" class="carousel-nav-btn lightbox-close" aria-label={t.carouselClose}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img class="preview-lightbox-image" alt={firstTitle} />
+      <p class="preview-lightbox-caption">{firstShot?.caption}</p>
+    </div>
+  </dialog>
 </div>
 
 <style>
   .preview-carousel {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    width: 100%;
+    min-width: 0;
     background-color: var(--color-dark-surface-dim);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -62,11 +99,20 @@ const { shots, id = 'carousel' } = Astro.props;
 
   .preview-top-bar {
     display: flex;
+    min-width: 0;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     padding: var(--gutter-sm) var(--gutter-md);
     border-bottom: 1px solid var(--color-dark-outline-variant);
     background-color: var(--color-dark-surface-container);
+  }
+
+  .carousel-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .preview-carousel-controls {
@@ -74,22 +120,24 @@ const { shots, id = 'carousel' } = Astro.props;
     flex: 0 0 auto;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
     white-space: nowrap;
   }
 
   .carousel-nav-btn {
     display: inline-flex;
+    flex: 0 0 28px;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
     border-radius: var(--radius-sm);
     background: transparent;
     border: 1px solid var(--color-dark-outline-variant);
     color: var(--color-dark-secondary);
     cursor: pointer;
-    transition: all var(--duration-state-change) ease-out;
+    transition: color var(--duration-state-change) ease-out, border-color var(--duration-state-change) ease-out, background-color var(--duration-state-change) ease-out;
   }
 
   .carousel-nav-btn:hover {
@@ -98,19 +146,30 @@ const { shots, id = 'carousel' } = Astro.props;
     background-color: var(--color-dark-surface-container-high);
   }
 
+  .carousel-nav-btn:focus-visible,
+  .carousel-zoom-target:focus-visible,
+  .carousel-dot:focus-visible {
+    outline: 2px solid var(--color-dark-tertiary);
+    outline-offset: 2px;
+  }
+
   .carousel-counter {
+    min-width: 42px;
+    text-align: center;
     font-size: 11px;
     color: var(--color-dark-secondary);
   }
 
   .carousel-viewport {
     position: relative;
-    flex: 1;
-    min-height: 220px;
+    flex: 0 0 auto;
+    width: 100%;
+    height: clamp(240px, 34vw, 400px);
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #0E1011;
+    background-color: var(--color-dark-surface-dim);
     overflow: hidden;
   }
 
@@ -131,7 +190,25 @@ const { shots, id = 'carousel' } = Astro.props;
     pointer-events: auto;
   }
 
+  .carousel-zoom-target {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: zoom-in;
+  }
+
   .carousel-img {
+    display: block;
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
@@ -140,15 +217,18 @@ const { shots, id = 'carousel' } = Astro.props;
 
   .carousel-footer {
     display: flex;
+    min-width: 0;
     align-items: center;
     justify-content: space-between;
     padding: var(--gutter-sm) var(--gutter-md);
     border-top: 1px solid var(--color-dark-outline-variant);
     background-color: var(--color-dark-surface-container-low);
-    gap: 12px;
+    gap: 10px;
   }
 
   .carousel-caption {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: 11px;
     line-height: 16px;
     color: var(--color-dark-secondary);
@@ -160,12 +240,13 @@ const { shots, id = 'carousel' } = Astro.props;
 
   .carousel-dots {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: 4px;
-    shrink: 0;
   }
 
   .carousel-dot {
+    flex: 0 0 6px;
     width: 6px;
     height: 6px;
     border-radius: var(--radius-full);
@@ -173,64 +254,225 @@ const { shots, id = 'carousel' } = Astro.props;
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: all var(--duration-state-change) ease-out;
+    transition: background-color var(--duration-state-change) ease-out, width var(--duration-state-change) ease-out;
   }
 
   .carousel-dot.active {
-    background-color: var(--color-dark-primary);
+    flex-basis: 14px;
     width: 14px;
+    background-color: var(--color-dark-primary);
+  }
+
+  .preview-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: clamp(16px, 4vw, 40px);
+    border: 0;
+    background: transparent;
+    color: var(--color-dark-on-surface);
+    overflow: auto;
+  }
+
+  .preview-lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .preview-lightbox::backdrop {
+    background: rgba(5, 7, 8, 0.94);
+    backdrop-filter: blur(8px);
+  }
+
+  .preview-lightbox-panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    width: min(100%, 1280px);
+    max-height: 100%;
+    margin: auto;
+  }
+
+  .preview-lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .preview-lightbox-title {
+    font-family: var(--font-headline);
+    font-size: clamp(18px, 2.4vw, 26px);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .preview-lightbox-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 160px);
+    object-fit: contain;
+    justify-self: center;
+    border: 1px solid var(--color-dark-outline-variant);
+    border-radius: var(--radius-md);
+    background: var(--color-dark-surface-dim);
+  }
+
+  .preview-lightbox-caption {
+    color: var(--color-dark-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 640px) {
+    .carousel-viewport {
+      height: clamp(220px, 66vw, 320px);
+    }
+
+    .preview-top-bar,
+    .carousel-footer {
+      padding-inline: 10px;
+    }
+
+    .preview-carousel-controls {
+      gap: 4px;
+    }
+
+    .carousel-nav-btn {
+      flex-basis: 26px;
+      width: 26px;
+      height: 26px;
+    }
+
+    .carousel-counter {
+      min-width: 38px;
+      font-size: 10px;
+    }
+
+    .preview-lightbox {
+      padding: 14px;
+    }
+
+    .preview-lightbox-image {
+      max-height: calc(100dvh - 150px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-slide,
+    .carousel-nav-btn,
+    .carousel-dot {
+      transition: none;
+    }
   }
 </style>
 
 <script>
   function initCarousels() {
-    const carousels = document.querySelectorAll<HTMLElement>('.preview-carousel');
-    carousels.forEach(carousel => {
-      const slides = carousel.querySelectorAll<HTMLElement>('.carousel-slide');
-      if (slides.length <= 1) return;
+    document.querySelectorAll<HTMLElement>('.preview-carousel').forEach((carousel) => {
+      if (carousel.dataset.initialized === 'true') return;
+      carousel.dataset.initialized = 'true';
 
+      const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.carousel-slide'));
       const titleEl = carousel.querySelector<HTMLElement>('.carousel-title');
       const counterEl = carousel.querySelector<HTMLElement>('.carousel-counter');
       const captionEl = carousel.querySelector<HTMLElement>('.carousel-caption');
-      const dots = carousel.querySelectorAll<HTMLElement>('.carousel-dot');
-      const prevBtn = carousel.querySelector<HTMLElement>('.carousel-nav-btn.prev');
-      const nextBtn = carousel.querySelector<HTMLElement>('.carousel-nav-btn.next');
-
+      const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.carousel-dot'));
+      const prevBtn = carousel.querySelector<HTMLButtonElement>('.carousel-nav-btn.prev');
+      const nextBtn = carousel.querySelector<HTMLButtonElement>('.carousel-nav-btn.next');
+      const zoomBtn = carousel.querySelector<HTMLButtonElement>('.carousel-nav-btn.zoom');
+      const zoomTargets = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.carousel-zoom-target'));
+      const dialog = carousel.querySelector<HTMLDialogElement>('.preview-lightbox');
+      const lightboxTitle = carousel.querySelector<HTMLElement>('.preview-lightbox-title');
+      const lightboxCaption = carousel.querySelector<HTMLElement>('.preview-lightbox-caption');
+      const lightboxImage = carousel.querySelector<HTMLImageElement>('.preview-lightbox-image');
+      const closeBtn = carousel.querySelector<HTMLButtonElement>('.lightbox-close');
+      const dotsList = carousel.querySelector<HTMLElement>('.carousel-dots');
       let current = 0;
 
-      function goTo(idx: number) {
-        current = (idx + slides.length) % slides.length;
-        slides.forEach((s, i) => s.classList.toggle('active', i === current));
-        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      if (slides.length <= 1) {
+        if (prevBtn) prevBtn.hidden = true;
+        if (nextBtn) nextBtn.hidden = true;
+        if (counterEl) counterEl.hidden = true;
+        if (dotsList) dotsList.hidden = true;
+      }
+
+      function goTo(index: number) {
+        if (!slides.length) return;
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+        dots.forEach((dot, i) => {
+          const active = i === current;
+          dot.classList.toggle('active', active);
+          dot.setAttribute('aria-selected', String(active));
+          dot.tabIndex = active ? 0 : -1;
+        });
+        zoomTargets.forEach((target) => {
+          const active = target.closest('.carousel-slide') === slides[current];
+          target.tabIndex = active ? 0 : -1;
+        });
 
         const activeSlide = slides[current];
-        if (titleEl && activeSlide.dataset.title) {
-          titleEl.textContent = activeSlide.dataset.title;
-        }
-        if (captionEl && activeSlide.dataset.caption) {
-          captionEl.textContent = activeSlide.dataset.caption;
-        }
+        if (titleEl) titleEl.textContent = activeSlide.dataset.title ?? '';
+        if (captionEl) captionEl.textContent = activeSlide.dataset.caption ?? '';
         if (counterEl) {
           counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
         }
+        if (dialog?.open) updateLightbox();
       }
 
-      prevBtn?.addEventListener('click', (e) => {
-        e.preventDefault();
-        goTo(current - 1);
+      function updateLightbox() {
+        const activeSlide = slides[current];
+        const image = activeSlide?.querySelector<HTMLImageElement>('.carousel-img');
+        if (!image || !lightboxImage) return;
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt;
+        if (lightboxTitle) lightboxTitle.textContent = activeSlide.dataset.title ?? image.alt;
+        if (lightboxCaption) lightboxCaption.textContent = activeSlide.dataset.caption ?? '';
+      }
+
+      function openLightbox() {
+        if (!dialog || !slides[current]?.querySelector('.carousel-img')) return;
+        updateLightbox();
+        if (!dialog.open) dialog.showModal();
+      }
+
+      function closeLightbox() {
+        if (dialog?.open) dialog.close();
+      }
+
+      prevBtn?.addEventListener('click', () => goTo(current - 1));
+      nextBtn?.addEventListener('click', () => goTo(current + 1));
+      zoomBtn?.addEventListener('click', openLightbox);
+      zoomTargets.forEach((target) => target.addEventListener('click', openLightbox));
+      dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+      closeBtn?.addEventListener('click', closeLightbox);
+      dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) closeLightbox();
+      });
+      carousel.addEventListener('keydown', (event) => {
+        if (dialog?.open || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goTo(current - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goTo(current + 1);
+        }
       });
 
-      nextBtn?.addEventListener('click', (e) => {
-        e.preventDefault();
-        goTo(current + 1);
-      });
-
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', (e) => {
-          e.preventDefault();
-          goTo(i);
-        });
-      });
+      goTo(0);
     });
   }
 

@@ -51,8 +51,8 @@ The allowlist is `src/data/projects.json`. Hourly GitHub Actions refresh public 
 To add a project:
 
 1. Add its public `AVP-Dev/<repo>` slug to `src/data/projects.json`.
-2. Create `src/data/projects/<slug>.ts` with curated EN/RU copy and metadata.
-3. Add the product icon and preview screenshots under `public/assets/` and `public/images/shots/`.
+2. Create `src/data/projects/<slug>.ts` with curated EN/RU copy and metadata, then register it in `src/data/projects.ts`.
+3. Add the product icon and English-language preview screenshots under `public/assets/` and `public/images/shots/`.
 4. Verify with `bun run check && bun run build:static`.
 
 See [architecture](docs/architecture.md), [project structure](docs/project-structure.md), [project state](docs/state.md), and [verification](docs/verification.md).

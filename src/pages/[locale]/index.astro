@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PreviewCarousel from '../../components/PreviewCarousel.astro';
-import { listedProjects as projects, githubFacts, formatShortDate } from '../../data/github';
+import { listedProjects, githubFacts, formatShortDate } from '../../data/github';
 import { ui } from '../../data/ui';
 
 export function getStaticPaths() {
@@ -11,15 +11,13 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as 'ru' | 'en';
 const isRu = locale === 'ru';
 const t = ui[locale];
-
-const nyxProject = projects.find((p) => p.slug === 'nyx-vox');
-const talosProject = projects.find((p) => p.slug === 'talos');
-const pairProject = projects.find((p) => p.slug === 'pair-mailbox');
-const kitProject = projects.find((p) => p.slug === 'agent-starter-kit');
-
-const nyxFacts = nyxProject ? githubFacts(nyxProject) : undefined;
-const talosFacts = talosProject ? githubFacts(talosProject) : undefined;
-const kitFacts = kitProject ? githubFacts(kitProject) : undefined;
+const projects = listedProjects;
+const leadProject = projects[0];
+const gridProjects = projects.slice(1);
+const releaseItems = projects.flatMap((project) => {
+  const release = githubFacts(project)?.latestRelease;
+  return release ? [{ project, release }] : [];
+});
 
 const metaTitle = isRu
   ? 'AVP-Dev Apps — Программные продукты и инструменты'
@@ -45,11 +43,6 @@ const schema = {
     })),
   },
 };
-
-// Release dates
-const nyxDate = nyxFacts?.latestRelease?.publishedAt ? formatShortDate(nyxFacts.latestRelease.publishedAt, locale) : (isRu ? '27 ноя' : 'Nov 27');
-const talosDate = talosFacts?.latestRelease?.publishedAt ? formatShortDate(talosFacts.latestRelease.publishedAt, locale) : (isRu ? '28 ноя' : 'Nov 28');
-const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.latestRelease.publishedAt, locale) : (isRu ? '30 ноя' : 'Nov 30');
 ---
 
 <SiteLayout
@@ -60,7 +53,6 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
   projectSchema={schema}
 >
   <div class="wrap">
-    <!-- Hero Section -->
     <section class="hero-section">
       <p class="hero-eyebrow">{t.heroEyebrow}</p>
       <h1 class="text-display-lg hero-title">
@@ -78,15 +70,14 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
       </div>
     </section>
 
-    <!-- Apps Showcase Grid -->
     <section id="apps" class="showcase-grid" aria-label={t.navProjects}>
-
-      <!-- 1. Lead Full-Width Card: NYX Vox -->
-      {nyxProject && (
-        <article class="showcase-card" style={`border-top: 2px solid ${nyxProject.accentColor};`}>
+      {leadProject && (
+        <article class="showcase-card" style={`border-top: 2px solid ${leadProject.accentColor};`}>
           <div class="showcase-card-header">
-            <span class="card-tag">{nyxProject.copy[locale].eyebrow}</span>
-            <span class="card-badge">{nyxFacts?.latestRelease?.tagName?.replace(/^v/, '') ?? nyxProject.copy[locale].versionBadge}</span>
+            <span class="card-tag">{leadProject.copy[locale].eyebrow}</span>
+            <span class="card-badge">
+              {githubFacts(leadProject)?.latestRelease?.tagName?.replace(/^v/, '') ?? leadProject.copy[locale].versionBadge ?? leadProject.copy[locale].type}
+            </span>
           </div>
 
           <div class="split-card-grid">
@@ -94,260 +85,46 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
               <div>
                 <div class="product-meta-header">
                   <div class="product-symbol">
-                    {nyxProject.iconUrl ? (
-                      <img class="product-symbol-img" src={nyxProject.iconUrl} alt="NYX Vox" width="40" height="40" />
+                    {leadProject.iconUrl ? (
+                      <img class="product-symbol-img" src={leadProject.iconUrl} alt={leadProject.copy[locale].title} width="40" height="40" />
                     ) : (
-                      <span style={`color: ${nyxProject.accentColor};`}>{nyxProject.symbolText}</span>
+                      <span style={`color: ${leadProject.accentColor};`}>{leadProject.symbolText}</span>
                     )}
                   </div>
                   <div class="product-title-group">
-                    <h2>{nyxProject.copy[locale].title}</h2>
-                    <p>{nyxProject.copy[locale].platform}</p>
+                    <h2>{leadProject.copy[locale].title}</h2>
+                    <p>{leadProject.copy[locale].platform}</p>
                   </div>
                 </div>
 
-                <h3 class="text-headline-lg product-heading-text">
-                  {nyxProject.copy[locale].cardTitle}
-                </h3>
-
-                <p class="product-desc-text">
-                  {nyxProject.copy[locale].summary}
-                </p>
+                <h3 class="text-headline-lg product-heading-text">{leadProject.copy[locale].cardTitle}</h3>
+                <p class="product-desc-text">{leadProject.copy[locale].summary}</p>
 
                 <div class="product-actions-group">
-                  <a href={`/${locale}/nyx-vox/`} class="btn-primary">
+                  <a href={`/${locale}/${leadProject.slug}/`} class="btn-primary">
                     <span>{t.learnMore}</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
                   </a>
-                  <a href={`/${locale}/nyx-vox/#install`} class="btn-secondary">
-                    <span>{t.install}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                  <a href={`https://github.com/${leadProject.repo}`} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                    <span>{t.sourceCode}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
                   </a>
                 </div>
               </div>
 
               <div class="product-footer-stack">
                 <span>{t.stackLabel}</span>
-                <span class="stack-items">{nyxProject.copy[locale].stack}</span>
-              </div>
-            </div>
-
-            <!-- Right Interactive Preview / Carousel -->
-            <div class="split-card-preview">
-              {nyxProject.copy[locale].previewShots && (
-                <PreviewCarousel shots={nyxProject.copy[locale].previewShots} id="home-nyx-vox" />
-              )}
-            </div>
-          </div>
-        </article>
-      )}
-
-      <!-- Row 2: Talos + Pair Mailbox (Two Columns) -->
-      <div class="showcase-two-col">
-
-        <!-- 2. Talos -->
-        {talosProject && (
-          <article class="showcase-col-card" style={`border-top: 2px solid ${talosProject.accentColor};`}>
-            <div class="col-card-top">
-              <div class="showcase-card-header">
-                <span class="card-tag">{talosProject.copy[locale].eyebrow}</span>
-                <span class="card-badge">{talosFacts?.latestRelease?.tagName?.replace(/^v/, '') ?? talosProject.copy[locale].versionBadge}</span>
-              </div>
-
-              <div class="col-card-body">
-                <div class="product-meta-header">
-                  <div class="product-symbol">
-                    {talosProject.iconUrl ? (
-                      <img class="product-symbol-img" src={talosProject.iconUrl} alt="Talos" width="40" height="40" />
-                    ) : (
-                      <span style={`color: ${talosProject.accentColor};`}>{talosProject.symbolText}</span>
-                    )}
-                  </div>
-                  <div class="product-title-group">
-                    <h2>{talosProject.copy[locale].title}</h2>
-                    <p>{talosProject.copy[locale].platform}</p>
-                  </div>
-                </div>
-
-                <h3 class="text-headline-md product-heading-text">
-                  {talosProject.copy[locale].cardTitle}
-                </h3>
-
-                <p class="product-desc-text">
-                  {talosProject.copy[locale].summary}
-                </p>
-
-                <div class="product-actions-group">
-                  <a href={`/${locale}/talos/`} class="btn-primary">
-                    <span>{t.learnMore}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                  <a href={`/${locale}/talos/#install`} class="btn-secondary">
-                    <span>{t.install}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Terminal Preview / Carousel -->
-            <div class="col-card-preview">
-              {talosProject.copy[locale].previewShots ? (
-                <PreviewCarousel shots={talosProject.copy[locale].previewShots} id="home-talos" />
-              ) : (
-                <div>
-                  <div class="preview-top-bar">
-                    <span class="card-tag">{isRu ? 'В терминале' : 'In Terminal'}</span>
-                    <span>Homebrew · Rust</span>
-                  </div>
-                  <div class="terminal-frame">
-                    <div class="term-cmd">$ talos pair --plan docs/spec.md</div>
-                    <div class="term-dim">[writer] claude-code · editing src/sync.ts</div>
-                    <div class="term-dim">[review] codex · 0 blockers · SHA-256 verified</div>
-                    <div class="term-accent">[done] ready for commit</div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </article>
-        )}
-
-        <!-- 3. Pair Mailbox -->
-        {pairProject && (
-          <article class="showcase-col-card" style={`border-top: 2px solid ${pairProject.accentColor};`}>
-            <div class="col-card-top">
-              <div class="showcase-card-header">
-                <span class="card-tag">{pairProject.copy[locale].eyebrow}</span>
-                <span class="card-badge">{pairProject.copy[locale].versionBadge}</span>
-              </div>
-
-              <div class="col-card-body">
-                <div class="product-meta-header">
-                  <div class="product-symbol">
-                    {pairProject.iconUrl ? (
-                      <img class="product-symbol-img" src={pairProject.iconUrl} alt="Pair Mailbox" width="40" height="40" />
-                    ) : (
-                      <span style={`color: var(--color-dark-on-surface);`}>{pairProject.symbolText}</span>
-                    )}
-                  </div>
-                  <div class="product-title-group">
-                    <h2>{pairProject.copy[locale].title}</h2>
-                    <p>{pairProject.copy[locale].platform}</p>
-                  </div>
-                </div>
-
-                <h3 class="text-headline-md product-heading-text">
-                  {pairProject.copy[locale].cardTitle}
-                </h3>
-
-                <p class="product-desc-text">
-                  {pairProject.copy[locale].summary}
-                </p>
-
-                <div class="product-actions-group">
-                  <a href={`/${locale}/pair-mailbox/`} class="btn-primary">
-                    <span>{t.learnMore}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                  <a href={pairProject.website} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                    <span>{t.sourceCode}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mailbox Preview / Carousel -->
-            <div class="col-card-preview">
-              {pairProject.copy[locale].previewShots ? (
-                <PreviewCarousel shots={pairProject.copy[locale].previewShots} id="home-pair" />
-              ) : (
-                <div>
-                  <div class="preview-top-bar">
-                    <span class="card-tag">{isRu ? 'Обмен патчами' : 'Patch Exchange'}</span>
-                    <span>MIT</span>
-                  </div>
-                  <div class="terminal-frame">
-                    <div class="term-cmd">envelope #04 · sealed-patch.diff</div>
-                    <div class="term-dim">lock: .pair-mailbox/writer.lock (atomic)</div>
-                    <div class="term-dim">sha256: 9f84c2…e10b · status: approved</div>
-                    <div class="term-accent">targets: Claude · Codex · OpenCode · OMP</div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </article>
-        )}
-      </div>
-
-      <!-- 4. Agent Starter Kit (Full-Width Card) -->
-      {kitProject && (
-        <article class="showcase-card" style={`border-top: 2px solid ${kitProject.accentColor};`}>
-          <div class="showcase-card-header">
-            <span class="card-tag">{kitProject.copy[locale].eyebrow}</span>
-            <span class="card-badge">{kitFacts?.latestRelease?.tagName?.replace(/^v/, '') ?? kitProject.copy[locale].versionBadge}</span>
-          </div>
-
-          <div class="split-card-grid">
-            <div class="split-card-copy">
-              <div>
-                <div class="product-meta-header">
-                  <div class="product-symbol">
-                    {kitProject.iconUrl ? (
-                      <img class="product-symbol-img" src={kitProject.iconUrl} alt="Agent Starter Kit" width="40" height="40" />
-                    ) : (
-                      <span style={`color: ${kitProject.accentColor};`}>{kitProject.symbolText}</span>
-                    )}
-                  </div>
-                  <div class="product-title-group">
-                    <h2>{kitProject.copy[locale].title}</h2>
-                    <p>{kitProject.copy[locale].platform}</p>
-                  </div>
-                </div>
-
-                <h3 class="text-headline-md product-heading-text">
-                  {kitProject.copy[locale].cardTitle}
-                </h3>
-
-                <p class="product-desc-text">
-                  {kitProject.copy[locale].summary}
-                </p>
-
-                <div class="product-actions-group">
-                  <a href={`/${locale}/agent-starter-kit/`} class="btn-primary">
-                    <span>{t.learnMore}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                  <a href={kitProject.website} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                    <span>{t.sourceCode}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-footer-stack">
-                <span>{kitProject.copy[locale].stack}</span>
+                <span class="stack-items">{leadProject.copy[locale].stack}</span>
               </div>
             </div>
 
             <div class="split-card-preview">
-              {kitProject.copy[locale].previewShots ? (
-                <PreviewCarousel shots={kitProject.copy[locale].previewShots} id="home-kit" />
+              {leadProject.copy[locale].previewShots?.length ? (
+                <PreviewCarousel shots={leadProject.copy[locale].previewShots} locale={locale} id={`home-${leadProject.slug}`} />
               ) : (
-                <div>
-                  <div class="preview-top-bar">
-                    <span class="card-tag">Verification Gates</span>
-                    <span>CHANGELOG</span>
-                  </div>
-                  <div class="terminal-frame">
-                    <div class="term-cmd" style="padding-bottom: 6px; border-bottom: 1px solid var(--color-dark-outline-variant);">$ ./scripts/verify-gates.sh</div>
-                    <div class="term-dim">[ok] AGENTS.md contract & module boundaries</div>
-                    <div class="term-dim">[ok] typecheck + unit tests + build</div>
-                    <div class="term-accent">[pass] ready for review · v2026.5.1</div>
-                  </div>
-                  <p class="carousel-caption">
-                    {isRu ? 'Стандарты качества, встроенные прямо в репозиторий.' : 'Quality standards embedded right into the repository.'}
-                  </p>
+                <div class="preview-empty-state">
+                  <span class="card-tag">{leadProject.copy[locale].previewTitle ?? t.carouselFallbackTitle}</span>
+                  <p class="carousel-caption">{leadProject.copy[locale].previewSubtitle ?? leadProject.copy[locale].summary}</p>
                 </div>
               )}
             </div>
@@ -355,60 +132,111 @@ const kitDate = kitFacts?.latestRelease?.publishedAt ? formatShortDate(kitFacts.
         </article>
       )}
 
+      {gridProjects.length > 0 && (
+        <div class="showcase-two-col">
+          {gridProjects.map((project) => (
+            <article class="showcase-col-card" style={`border-top: 2px solid ${project.accentColor};`}>
+              <div class="col-card-top">
+                <div class="showcase-card-header">
+                  <span class="card-tag">{project.copy[locale].eyebrow}</span>
+                  <span class="card-badge">
+                    {githubFacts(project)?.latestRelease?.tagName?.replace(/^v/, '') ?? project.copy[locale].versionBadge ?? project.copy[locale].type}
+                  </span>
+                </div>
+
+                <div class="col-card-body">
+                  <div class="product-meta-header">
+                    <div class="product-symbol">
+                      {project.iconUrl ? (
+                        <img class="product-symbol-img" src={project.iconUrl} alt={project.copy[locale].title} width="40" height="40" />
+                      ) : (
+                        <span style={`color: ${project.accentColor};`}>{project.symbolText}</span>
+                      )}
+                    </div>
+                    <div class="product-title-group">
+                      <h2>{project.copy[locale].title}</h2>
+                      <p>{project.copy[locale].platform}</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 class="text-headline-md product-heading-text">{project.copy[locale].cardTitle}</h3>
+                    <p class="product-desc-text">{project.copy[locale].summary}</p>
+                  </div>
+
+                  <div class="product-actions-group">
+                    <a href={`/${locale}/${project.slug}/`} class="btn-primary">
+                      <span>{t.learnMore}</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+                    <a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                      <span>{t.sourceCode}</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+                  </div>
+
+                  <div class="product-footer-stack">
+                    <span>{project.copy[locale].stack}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-card-preview">
+                {project.copy[locale].previewShots?.length ? (
+                  <PreviewCarousel shots={project.copy[locale].previewShots} locale={locale} id={`home-${project.slug}`} />
+                ) : (
+                  <div class="preview-empty-state">
+                    <span class="card-tag">{project.copy[locale].previewTitle ?? t.carouselFallbackTitle}</span>
+                    <p class="carousel-caption">{project.copy[locale].previewSubtitle ?? project.copy[locale].summary}</p>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
 
-    <!-- Bottom 4-column Strip: Latest Releases + 3 Principles -->
     <section id="releases" class="releases-strip-section">
       <div class="releases-strip-grid">
-
-        <!-- Column 1: Releases -->
         <div class="strip-card highlight">
           <span class="strip-tag">{t.latestReleases}</span>
-          <ul class="releases-list">
-            <li class="releases-item">
-              <a href="https://github.com/AVP-Dev/nyx-vox/releases/tag/v1.6.3" target="_blank" rel="noopener noreferrer" class="release-item-link">NYX Vox 1.6.3</a>
-              <span class="release-item-date">{nyxDate}</span>
-            </li>
-            <li class="releases-item">
-              <a href="https://github.com/AVP-Dev/talos/releases/tag/v0.1.2" target="_blank" rel="noopener noreferrer" class="release-item-link">Talos 0.1.2</a>
-              <span class="release-item-date">{talosDate}</span>
-            </li>
-            <li class="releases-item">
-              <a href="https://github.com/AVP-Dev/agent-starter-kit/releases/tag/v2026.5.1" target="_blank" rel="noopener noreferrer" class="release-item-link">Starter Kit 2026.5.1</a>
-              <span class="release-item-date">{kitDate}</span>
-            </li>
-            <li class="releases-item">
-              <a href="https://github.com/AVP-Dev/homebrew-apps" target="_blank" rel="noopener noreferrer" class="release-item-link">homebrew-apps</a>
-              <span class="release-item-date">Tap</span>
-            </li>
-          </ul>
+          {releaseItems.length > 0 ? (
+            <ul class="releases-list">
+              {releaseItems.map(({ project, release }) => (
+                <li class="releases-item">
+                  <a href={release.url} target="_blank" rel="noopener noreferrer" class="release-item-link">
+                    {project.copy[locale].title} {release.tagName.replace(/^v/, '')}
+                  </a>
+                  <span class="release-item-date">{formatShortDate(release.publishedAt, locale)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="strip-desc">{t.carouselNoReleases}</p>
+          )}
         </div>
 
-        <!-- Column 2: Principle 1 -->
         <div class="strip-card">
           <span class="strip-tag">{t.principle1Tag}</span>
           <h3 class="strip-title">{t.principle1Title}</h3>
           <p class="strip-desc">{t.principle1Desc}</p>
         </div>
 
-        <!-- Column 3: Principle 2 -->
         <div class="strip-card">
           <span class="strip-tag">{t.principle2Tag}</span>
           <h3 class="strip-title">{t.principle2Title}</h3>
           <p class="strip-desc">{t.principle2Desc}</p>
         </div>
 
-        <!-- Column 4: Principle 3 -->
         <div class="strip-card">
           <span class="strip-tag">{t.principle3Tag}</span>
           <h3 class="strip-title">{t.principle3Title}</h3>
           <p class="strip-desc">{t.principle3Desc}</p>
         </div>
-
       </div>
     </section>
 
-    <!-- Light Contrast Callout Band -->
     <section class="callout-section">
       <div class="callout-card">
         <div class="callout-copy">

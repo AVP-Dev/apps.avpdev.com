@@ -28,3 +28,9 @@
 - Product website links use the root `https://apps.avpdev.com/`; installation scripts remain direct GitHub raw links.
 - The public ecosystem includes four curated product repositories and the `AVP-Dev/homebrew-apps` tap.
 - Catalog screenshots are English-only on both locales. NYX Vox uses the English source captures, and the Agent Starter Kit structure preview uses English labels.
+
+## 2026-12-02 · Dynamic catalog and screenshot previews
+
+- The home catalog and latest-release list render from `listedProjects`; the list also respects the explicit `src/data/projects.json` allowlist.
+- Screenshot carousels remain manual, expose localized controls and frame labels, support arrow-key navigation, and open a keyboard-dismissible image lightbox.
+- The mobile site header keeps the brand, primary navigation, and locale switcher on one 56px row at 390px viewport width.
