@@ -28,7 +28,7 @@ export const nyxVox: Project = {
       previewSubtitle: 'Мгновенная вставка в активное окно.',
       previewShots: [
         {
-          src: '/images/shots/nyx-vox/01-recording.png',
+          src: '/images/shots/nyx-vox/01-recording.png?v=20261202-en',
           title: 'Активная запись',
           caption: 'Индикатор речи и потоковая буферизация звука.',
         },
