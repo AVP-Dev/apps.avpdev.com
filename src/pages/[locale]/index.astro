@@ -139,14 +139,14 @@ const schema = {
               class={`showcase-col-card ${gridProjects.length % 2 === 1 && index === gridProjects.length - 1 ? 'showcase-col-card-full' : ''}`}
               style={`border-top: 2px solid ${project.accentColor};`}
             >
-              <div class="col-card-top">
-                <div class="showcase-card-header">
-                  <span class="card-tag">{project.copy[locale].eyebrow}</span>
-                  <span class="card-badge">
-                    {githubFacts(project)?.latestRelease?.tagName?.replace(/^v/, '') ?? project.copy[locale].versionBadge ?? project.copy[locale].type}
-                  </span>
-                </div>
+              <div class="showcase-card-header">
+                <span class="card-tag">{project.copy[locale].eyebrow}</span>
+                <span class="card-badge">
+                  {githubFacts(project)?.latestRelease?.tagName?.replace(/^v/, '') ?? project.copy[locale].versionBadge ?? project.copy[locale].type}
+                </span>
+              </div>
 
+              <div class={`showcase-project-content ${gridProjects.length % 2 === 1 && index === gridProjects.length - 1 ? 'split-card-grid' : ''}`}>
                 <div class="col-card-body">
                   <div class="product-meta-header">
                     <div class="product-symbol">
@@ -182,17 +182,17 @@ const schema = {
                     <span>{project.copy[locale].stack}</span>
                   </div>
                 </div>
-              </div>
 
-              <div class="col-card-preview">
-                {project.copy[locale].previewShots?.length ? (
-                  <PreviewCarousel shots={project.copy[locale].previewShots} locale={locale} id={`home-${project.slug}`} />
-                ) : (
-                  <div class="preview-empty-state">
-                    <span class="card-tag">{project.copy[locale].previewTitle ?? t.carouselFallbackTitle}</span>
-                    <p class="carousel-caption">{project.copy[locale].previewSubtitle ?? project.copy[locale].summary}</p>
-                  </div>
-                )}
+                <div class="col-card-preview">
+                  {project.copy[locale].previewShots?.length ? (
+                    <PreviewCarousel shots={project.copy[locale].previewShots} locale={locale} id={`home-${project.slug}`} />
+                  ) : (
+                    <div class="preview-empty-state">
+                      <span class="card-tag">{project.copy[locale].previewTitle ?? t.carouselFallbackTitle}</span>
+                      <p class="carousel-caption">{project.copy[locale].previewSubtitle ?? project.copy[locale].summary}</p>
+                    </div>
+                  )}
+                </div>
               </div>
             </article>
           ))}
