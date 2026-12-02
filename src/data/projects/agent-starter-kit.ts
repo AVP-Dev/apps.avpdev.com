@@ -10,7 +10,7 @@ export const agentStarterKit: Project = {
   iconUrl: '/assets/agent-starter-kit-icon.svg',
   featured: false,
   order: 4,
-  website: 'https://apps.avpdev.com/',
+  website: 'https://github.com/AVP-Dev/agent-starter-kit',
   docs: 'https://github.com/AVP-Dev/agent-starter-kit#readme',
   platforms: ['Claude Code', 'Codex', 'Antigravity'],
   copy: {
