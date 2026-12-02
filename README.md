@@ -1,6 +1,10 @@
-# AVP-Dev Apps
+<div align="center">
+  <h1>AVP-Dev Apps</h1>
+</div>
 
-![AVP-Dev Apps](public/assets/apps-social.png)
+<div align="center">
+  <img src="public/assets/apps-social.png" alt="AVP-Dev Apps" />
+</div>
 
 Bilingual product directory and release hub for open-source AVP-Dev tools. Built as a static Astro site with hourly GitHub release synchronization and served via Caddy in Docker.
 
@@ -52,3 +56,9 @@ To add a project:
 4. Verify with `bun run check && bun run build:static`.
 
 See [architecture](docs/architecture.md), [project structure](docs/project-structure.md), [project state](docs/state.md), and [verification](docs/verification.md).
+
+---
+
+<div align="center">
+  <sub>AVPdev · Software Development &amp; Automation · <a href="https://apps.avpdev.com/">AVP-Dev Apps</a> · <a href="https://avpdev.com/">avpdev.com</a></sub>
+</div>
