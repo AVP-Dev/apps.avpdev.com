@@ -38,7 +38,7 @@ export const nyxVox: Project = {
           caption: 'Локальные модели Whisper и настройка VAD.',
         },
         {
-          src: '/images/shots/nyx-vox/03-result.png',
+          src: '/images/shots/nyx-vox/03-result.png?v=20261202-en',
           title: 'Авто-вставка',
           caption: 'Мгновенная вставка распознанного текста в активное окно.',
         },
