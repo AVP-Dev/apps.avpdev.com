@@ -10,7 +10,7 @@ export const talos: Project = {
   iconUrl: '/assets/talos-icon.svg',
   featured: false,
   order: 2,
-  website: 'https://apps.avpdev.com/',
+  website: 'https://github.com/AVP-Dev/talos',
   docs: 'https://github.com/AVP-Dev/talos#readme',
   platforms: ['macOS', 'Linux'],
   copy: {
