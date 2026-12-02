@@ -10,7 +10,7 @@ export const pairMailbox: Project = {
   iconUrl: '/assets/pair-mailbox-icon.svg',
   featured: false,
   order: 3,
-  website: 'https://github.com/AVP-Dev/pair-mailbox',
+  website: 'https://apps.avpdev.com/',
   docs: 'https://github.com/AVP-Dev/pair-mailbox#readme',
   platforms: ['Python 3.10+', 'MCP stdio'],
   copy: {
