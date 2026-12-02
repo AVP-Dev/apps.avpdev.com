@@ -186,472 +186,71 @@ const schema = {
 
               <div class="col-card-preview">
                 {project.copy[locale].previewShots?.length ? (
-                  <PreviewCarousel shots={project.copy[locale].previewShots} locale={locale} …1110 tokens truncated…ion: column;
-  gap: var(--gutter-lg);
-  padding-bottom: 48px;
-}
+                  <PreviewCarousel shots={project.copy[locale].previewShots} locale={locale} id={`home-${project.slug}`} />
+                ) : (
+                  <div class="preview-empty-state">
+                    <span class="card-tag">{project.copy[locale].previewTitle ?? t.carouselFallbackTitle}</span>
+                    <p class="carousel-caption">{project.copy[locale].previewSubtitle ?? project.copy[locale].summary}</p>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
 
-/* Base Showcase Card */
-.showcase-card {
-  border-radius: var(--radius-lg);
-  background-color: var(--color-dark-surface-container);
-  border: 1px solid var(--color-dark-outline-variant);
-  overflow: hidden;
-}
+    <section id="releases" class="releases-strip-section">
+      <div class="releases-strip-grid">
+        <div class="strip-card highlight">
+          <span class="strip-tag">{t.latestReleases}</span>
+          {releaseItems.length > 0 ? (
+            <ul class="releases-list">
+              {releaseItems.map(({ project, release }) => (
+                <li class="releases-item">
+                  <a href={release.url} target="_blank" rel="noopener noreferrer" class="release-item-link">
+                    {project.copy[locale].title} {release.tagName.replace(/^v/, '')}
+                  </a>
+                  <span class="release-item-date">{formatShortDate(release.publishedAt, locale)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="strip-desc">{t.carouselNoReleases}</p>
+          )}
+        </div>
 
-.showcase-card-header {
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--color-dark-outline-variant);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+        <div class="strip-card">
+          <span class="strip-tag">{t.principle1Tag}</span>
+          <h3 class="strip-title">{t.principle1Title}</h3>
+          <p class="strip-desc">{t.principle1Desc}</p>
+        </div>
 
-.card-tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--color-dark-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
+        <div class="strip-card">
+          <span class="strip-tag">{t.principle2Tag}</span>
+          <h3 class="strip-title">{t.principle2Title}</h3>
+          <p class="strip-desc">{t.principle2Desc}</p>
+        </div>
 
-.card-badge {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--color-dark-secondary);
-  font-variant-numeric: tabular-nums;
-}
+        <div class="strip-card">
+          <span class="strip-tag">{t.principle3Tag}</span>
+          <h3 class="strip-title">{t.principle3Title}</h3>
+          <p class="strip-desc">{t.principle3Desc}</p>
+        </div>
+      </div>
+    </section>
 
-/* Full Width Split Card (NYX Vox & Agent Starter Kit) */
-.split-card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 1024px) {
-  .split-card-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.split-card-copy {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-@media (min-width: 1024px) {
-  .split-card-copy {
-    padding: 32px;
-    border-right: 1px solid var(--color-dark-outline-variant);
-  }
-}
-
-.product-meta-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.product-symbol {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-default);
-  background-color: var(--color-dark-surface-container-highest);
-  border: 1px solid var(--color-dark-outline-variant);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.product-symbol-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.product-title-group h2 {
-  font-family: var(--font-headline);
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 600;
-  color: var(--color-dark-on-surface);
-}
-
-.product-title-group p {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--color-dark-secondary);
-}
-
-.product-heading-text {
-  font-family: var(--font-headline);
-  color: var(--color-dark-on-surface);
-  text-wrap: balance;
-  margin-top: 16px;
-}
-
-.product-desc-text {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 21px;
-  color: var(--color-dark-secondary);
-  text-wrap: pretty;
-  margin-top: 12px;
-  max-width: 540px;
-}
-
-.product-actions-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  padding-top: 8px;
-}
-
-.product-footer-stack {
-  padding-top: 16px;
-  border-top: 1px solid var(--color-dark-outline-variant);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-dark-secondary);
-}
-
-.product-footer-stack .stack-items {
-  color: var(--color-dark-on-surface);
-}
-
-/* Right Interactive Preview Panel */
-.split-card-preview {
-  padding: 24px;
-  background-color: var(--color-dark-surface-container-low);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.preview-empty-state {
-  display: flex;
-  min-height: 220px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px;
-  border: 1px solid var(--color-dark-outline-variant);
-  border-radius: var(--radius-md);
-  background-color: var(--color-dark-surface-dim);
-}
-
-@media (min-width: 1024px) {
-  .split-card-preview {
-    padding: 32px;
-  }
-}
-
-.preview-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-dark-secondary);
-}
-
-.preview-frame {
-  border-radius: var(--radius-default);
-  background-color: var(--color-dark-surface-container-lowest);
-  border: 1px solid var(--color-dark-outline-variant);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.preview-frame-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--color-dark-outline-variant);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.preview-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-dark-tertiary);
-  display: inline-block;
-}
-
-.preview-frame-content {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-block: 6px;
-}
-
-.preview-bubble {
-  border-radius: var(--radius-sm);
-  background-color: var(--color-dark-surface-container);
-  padding: 10px 12px;
-  border: 1px solid var(--color-dark-outline-variant);
-  color: var(--color-dark-on-surface);
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 21px;
-}
-
-.preview-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--color-dark-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.carousel-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.carousel-caption {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 21px;
-  color: var(--color-dark-secondary);
-  text-align: center;
-}
-
-.carousel-nav {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.carousel-arrow-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid var(--color-dark-outline-variant);
-  color: var(--color-dark-secondary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color var(--transition-state), border-color var(--transition-state);
-}
-
-.carousel-arrow-btn:hover {
-  color: var(--color-dark-on-surface);
-  border-color: var(--color-dark-outline);
-}
-
-.carousel-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.carousel-dot {
-  height: 4px;
-  border-radius: 9999px;
-  transition: all var(--transition-state);
-}
-
-.carousel-dot.active {
-  width: 12px;
-  background-color: var(--color-dark-tertiary);
-}
-
-.carousel-dot.inactive {
-  width: 6px;
-  background-color: var(--color-dark-outline);
-}
-
-/* Two-column Row (Talos & Pair Mailbox) */
-.showcase-two-col {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter-lg);
-  align-items: stretch;
-}
-
-@media (min-width: 1024px) {
-  .showcase-two-col {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.showcase-col-card {
-  border-radius: var(--radius-lg);
-  background-color: var(--color-dark-surface-container);
-  border: 1px solid var(--color-dark-outline-variant);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.showcase-col-card-full {
-  grid-column: 1 / -1;
-}
-
-.col-card-top {
-  display: flex;
-  flex-direction: column;
-}
-
-.col-card-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  border-bottom: 1px solid var(--color-dark-outline-variant);
-}
-
-.col-card-preview {
-  padding: 24px;
-  background-color: var(--color-dark-surface-container-low);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.terminal-frame {
-  border-radius: var(--radius-default);
-  background-color: var(--color-dark-surface-container-lowest);
-  border: 1px solid var(--color-dark-outline-variant);
-  padding: 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.term-cmd { color: var(--color-dark-on-surface); }
-.term-dim { color: var(--color-dark-secondary); }
-.term-accent { color: var(--color-dark-tertiary); }
-.term-err { color: var(--color-dark-error); }
-
-/* Bottom 4-column Strip (#releases) */
-.releases-strip-section {
-  padding-bottom: 48px;
-}
-
-.releases-strip-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter-md);
-  align-items: stretch;
-}
-
-@media (min-width: 768px) {
-  .releases-strip-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 1024px) {
-  .releases-strip-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.strip-card {
-  border-radius: var(--radius-lg);
-  background-color: var(--color-dark-surface-container);
-  border: 1px solid var(--color-dark-outline-variant);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.strip-card.highlight {
-  border-top: 2px solid var(--color-dark-tertiary);
-}
-
-.strip-tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-dark-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.strip-title {
-  font-family: var(--font-headline);
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 600;
-  color: var(--color-dark-on-surface);
-}
-
-.strip-desc {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 21px;
-  color: var(--color-dark-secondary);
-}
-
-.releases-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.releases-item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--color-dark-outline-variant);
-}
-
-.releases-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.release-item-link {
-  font-family: var(--font-label);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--color-dark-on-surface);
-  transition: color var(--transition-state);
-}
-
-.release-item-link:hover {
-  color: var(--color-dark-tertiary);
-}
-
-.release-item-date {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-dark-secondary);
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-}
+    <section class="callout-section">
+      <div class="callout-card">
+        <div class="callout-copy">
+          <h2 class="text-headline-lg callout-title">{t.calloutTitle}</h2>
+          <p class="callout-desc">{t.calloutDesc}</p>
+        </div>
+        <a href={`/${locale}/support/`} class="callout-btn">
+          <span>{t.navSupport}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
