@@ -406,6 +406,10 @@
   justify-content: space-between;
 }
 
+.showcase-col-card-full {
+  grid-column: 1 / -1;
+}
+
 .col-card-top {
   display: flex;
   flex-direction: column;
