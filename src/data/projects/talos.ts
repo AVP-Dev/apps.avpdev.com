@@ -252,7 +252,7 @@ export const talos: Project = {
           number: '02',
           title: 'Or via install script',
           description: 'Automatic architecture detection with SHA-256 verification.',
-          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/talos/main/install.sh | sh',
+          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/talos/master/install.sh | sh',
         },
         {
           number: '03',
