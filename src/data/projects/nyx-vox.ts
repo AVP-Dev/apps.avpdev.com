@@ -190,17 +190,17 @@ export const nyxVox: Project = {
       previewSubtitle: 'Instant insertion into the active window.',
       previewShots: [
         {
-          src: '/images/shots/nyx-vox/01-recording.png',
+          src: '/images/shots/nyx-vox/01-recording-en.png',
           title: 'Active Recording',
           caption: 'Speech level indicator and real-time audio buffering.',
         },
         {
-          src: '/images/shots/nyx-vox/02-settings.png',
+          src: '/images/shots/nyx-vox/02-settings-en.png',
           title: 'Whisper Engines',
           caption: 'On-device Whisper models and VAD thresholds.',
         },
         {
-          src: '/images/shots/nyx-vox/03-result.png',
+          src: '/images/shots/nyx-vox/03-result-en.png',
           title: 'Auto-paste',
           caption: 'Instant transcription insertion into target window.',
         },

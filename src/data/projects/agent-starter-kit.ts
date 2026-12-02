@@ -153,7 +153,7 @@ export const agentStarterKit: Project = {
           caption: 'verify-project.sh runner validates invariants and types.',
         },
         {
-          src: '/images/shots/agent-starter-kit/02-structure.svg',
+          src: '/images/shots/agent-starter-kit/02-structure-en.svg',
           title: 'Repository Structure',
           caption: 'Standardized docs/ directories and AGENTS.md.',
         },
