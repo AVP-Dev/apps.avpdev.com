@@ -28,17 +28,17 @@ export const nyxVox: Project = {
       previewSubtitle: 'Мгновенная вставка в активное окно.',
       previewShots: [
         {
-          src: '/images/shots/nyx-vox/01-recording.png?v=20261202-en',
+          src: '/images/shots/nyx-vox/01-recording-en.png',
           title: 'Активная запись',
           caption: 'Индикатор речи и потоковая буферизация звука.',
         },
         {
-          src: '/images/shots/nyx-vox/02-settings.png?v=20261202-en',
+          src: '/images/shots/nyx-vox/02-settings-en.png',
           title: 'Движки Whisper',
           caption: 'Локальные модели Whisper и настройка VAD.',
         },
         {
-          src: '/images/shots/nyx-vox/03-result.png?v=20261202-en',
+          src: '/images/shots/nyx-vox/03-result-en.png',
           title: 'Авто-вставка',
           caption: 'Мгновенная вставка распознанного текста в активное окно.',
         },

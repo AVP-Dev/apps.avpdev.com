@@ -33,7 +33,7 @@ export const agentStarterKit: Project = {
           caption: 'Скрипт verify-project.sh проверяет инварианты и типы.',
         },
         {
-          src: '/images/shots/agent-starter-kit/02-structure.svg?v=20261202-en',
+          src: '/images/shots/agent-starter-kit/02-structure-en.svg',
           title: 'Структура репозитория',
           caption: 'Стандартизированные каталоги docs/ и AGENTS.md.',
         },
