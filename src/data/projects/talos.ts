@@ -122,7 +122,7 @@ export const talos: Project = {
           number: '02',
           title: 'Или через скрипт установки',
           description: 'Автоматическая загрузка архитектурного архива с проверкой SHA-256.',
-          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/talos/main/install.sh | sh',
+          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/talos/master/install.sh | sh',
         },
         {
           number: '03',
