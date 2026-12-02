@@ -33,7 +33,7 @@ export const nyxVox: Project = {
           caption: 'Индикатор речи и потоковая буферизация звука.',
         },
         {
-          src: '/images/shots/nyx-vox/02-settings.png',
+          src: '/images/shots/nyx-vox/02-settings.png?v=20261202-en',
           title: 'Движки Whisper',
           caption: 'Локальные модели Whisper и настройка VAD.',
         },
