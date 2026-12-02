@@ -116,7 +116,7 @@ export const pairMailbox: Project = {
           number: '01',
           title: 'Запустить скрипт установки',
           description: 'Устанавливает протокол и генерирует конфигурации для AI CLI.',
-          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/pair-mailbox/main/install.sh | sh',
+          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/pair-mailbox/master/install.sh | sh',
         },
         {
           number: '02',
@@ -240,7 +240,7 @@ export const pairMailbox: Project = {
           number: '01',
           title: 'Run install script',
           description: 'Installs the protocol and generates configs for AI CLIs.',
-          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/pair-mailbox/main/install.sh | sh',
+          command: 'curl -fsSL https://raw.githubusercontent.com/AVP-Dev/pair-mailbox/master/install.sh | sh',
         },
         {
           number: '02',
