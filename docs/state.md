@@ -27,4 +27,4 @@
 
 - Product website links use the root `https://apps.avpdev.com/`; installation scripts remain direct GitHub raw links.
 - The public ecosystem includes four curated product repositories and the `AVP-Dev/homebrew-apps` tap.
-- NYX Vox catalog screenshots use English-language source images so the RU and EN pages show no Cyrillic text inside screenshots.
+- Catalog screenshots are English-only on both locales. NYX Vox uses the English source captures, and the Agent Starter Kit structure preview uses English labels.
