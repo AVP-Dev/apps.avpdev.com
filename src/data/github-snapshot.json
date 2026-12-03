@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:07:56.817Z",
+  "generatedAt": "2026-12-03T20:12:43.246Z",
   "projects": {
     "AVP-Dev/nyx-vox": {
       "description": "⚡ Sub-500ms AI voice interface for macOS & Windows built with Rust & Tauri 2. Verbatim speech-to-text, smart VAD & instant auto-paste into any app.",
@@ -8,7 +8,7 @@
       "forks": 0,
       "language": "Rust",
       "license": "MIT",
-      "pushedAt": "2026-12-03T19:54:43Z",
+      "pushedAt": "2026-12-03T20:08:21Z",
       "updatedAt": "2026-12-03T09:56:54Z",
       "latestRelease": {
         "tagName": "v1.7.2",
