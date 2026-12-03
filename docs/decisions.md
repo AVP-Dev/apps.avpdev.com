@@ -30,11 +30,11 @@
 
 **Context:** Russian is the default language; both language variants need stable SEO identity and direct links.
 
-**Decision:** Use `/ru/` and `/en/` prefixes for all pages. `/` sends visitors to `/ru/`. The language control keeps the page slug when switching locale.
+**Decision:** Use `/ru/` and `/en/` prefixes for all pages. `/` detects the browser's preferred supported language and redirects to `/en/` or `/ru/`, falling back to Russian. The language control keeps the page slug when switching locale.
 
 **Invariants:** Each localized page has its own canonical; `hreflang` pairs only equivalent pages; `x-default` points to Russian.
 
-**Consequences:** Predictable shared links, explicit indexing, and no browser-language redirect ambiguity.
+**Consequences:** Predictable shared links and explicit indexing, with a browser-language redirect only at the unprefixed root path.
 
 ## ADR-004 — Disciplined Dark Engineering design system and catalog composition
 

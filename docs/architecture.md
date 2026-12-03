@@ -39,6 +39,6 @@ flowchart LR
 ## SEO and locale behavior
 
 - All content pages have stable prefixed routes (`/ru/…`, `/en/…`), one canonical URL, reciprocal `hreflang` links, and `x-default` pointing to Russian.
-- The root path is a lightweight redirect to `/ru/`; language switching maps the same page in the other locale.
+- The root page uses the browser's preferred languages to redirect to `/en/` or `/ru/`, with Russian as the fallback. Language switching maps the same page in the other locale.
 - The build emits a sitemap, robots file, Open Graph/Twitter metadata, and JSON-LD for the directory and individual source repositories.
 - Repository metadata does not control SEO title or product copy. Those are reviewed editorial fields.

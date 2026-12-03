@@ -6,9 +6,18 @@ const canonical = 'https://apps.avpdev.com/ru/';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0;url=/ru/" />
     <link rel="canonical" href={canonical} />
     <title>AVP-Dev Apps — каталог проектов</title>
   </head>
-  <body><p><a href="/ru/">Перейти в каталог AVP-Dev Apps</a></p></body>
+  <body>
+    <p><a href="/ru/">Перейти в каталог AVP-Dev Apps</a></p>
+    <script is:inline>
+      const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+      const locale = languages
+        .map((language) => language.toLowerCase().split('-')[0])
+        .find((language) => language === 'ru' || language === 'en');
+
+      window.location.replace(locale === 'en' ? '/en/' : '/ru/');
+    </script>
+  </body>
 </html>
