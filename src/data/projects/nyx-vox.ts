@@ -18,24 +18,23 @@ export const nyxVox: Project = {
       eyebrow: 'Голосовой интерфейс',
       title: 'NYX Vox',
       cardTitle: 'Говорите. Текст появляется там, где вы работаете.',
-      summary: 'Настольный голосовой ввод на Rust и Tauri 2 с задержкой до 500 мс. Потоковое распознавание, локальный Whisper, умный VAD и мгновенная авто-вставка в активное окно.',
-      description: 'Настольный голосовой интерфейс на Rust и Tauri 2 с задержкой до 500 мс. Потоковое распознавание, локальный Whisper, умный VAD и мгновенная авто-вставка в любое приложение.',
+      summary: 'Диктовка для macOS и Windows с локальным Whisper, облачным распознаванием и вставкой текста в активное окно.',
+      description: 'Запускайте диктовку горячей клавишей в редакторе, чате или браузере. NYX Vox распознаёт речь, может отформатировать текст и вставляет готовый результат в активное поле ввода при включённой автовставке.',
       type: 'Настольное приложение',
       platform: 'macOS (Apple Silicon) · Windows x64',
-      versionBadge: '1.6.3',
       stack: 'Rust · Tauri 2 · Whisper',
       previewTitle: 'На рабочем столе',
-      previewSubtitle: 'Мгновенная вставка в активное окно.',
+      previewSubtitle: 'Диктовка, выбор движка и работа с результатом.',
       previewShots: [
         {
           src: '/images/shots/nyx-vox/01-recording-en.png',
           title: 'Активная запись',
-          caption: 'Распознанная речь появляется в пилюле во время диктовки.',
+          caption: 'Плавающая панель показывает запись и промежуточный текст при потоковом распознавании.',
         },
         {
           src: '/images/shots/nyx-vox/02-settings-en.png',
           title: 'Настройки движков',
-          caption: 'Выбор движка и локальной модели Whisper. Боковая панель показывает иконки в свёрнутом виде.',
+          caption: 'В настройках можно выбрать облачный движок или загрузить локальную модель Whisper.',
         },
         {
           src: '/images/shots/nyx-vox/03-result-en.png',
@@ -46,22 +45,19 @@ export const nyxVox: Project = {
       support: {
         eyebrow: 'NYX VOX / ПОМОЩЬ',
         title: 'Разберёмся.',
-        description: 'Установка, системные разрешения, настройка локального Whisper и прямой канал в проект. Без форм, которые уходят в никуда.',
+        description: 'Установка, разрешения macOS, настройка Whisper и сообщения об ошибках.',
         sections: [
           {
-            title: 'NYX Vox 1.6.3: авто-вставка и подписи обновлений',
-            text: 'В релизе v1.6.3 улучшена стабильность вставки текста в активное окно на macOS и обновлены файлы проверки подписи (.sig и latest.json). Если авто-вставка не срабатывает в конкретном редакторе или терминале, проверьте, что NYX Vox добавлен в Системные настройки → Конфиденциальность и безопасность → Универсальный доступ.',
-          },
-          {
-            title: 'Установка и обновление через Homebrew',
-            text: 'На macOS используйте один способ установки: либо Homebrew Cask (brew install --cask avp-dev/apps/nyx-vox), либо ручную установку из .dmg. При переходе на Homebrew удалите старую копию из /Applications, сохранив настройки и модели.',
+            title: 'Установка и обновление',
+            text: 'На macOS используйте Homebrew или DMG и запускайте приложение из «Программ». На Windows скачайте EXE или MSI для x64. Актуальные установщики находятся на странице приложения.',
           },
           {
             title: 'Что-то не работает?',
             items: [
-              'Убедитесь, что выданы разрешения на Микрофон и Универсальный доступ (Accessibility).',
+              'На macOS проверьте доступ к микрофону для записи и «Универсальный доступ» для автовставки.',
+              'На Windows проверьте доступ к микрофону для классических приложений в параметрах конфиденциальности.',
               'Проверьте, что скачана актуальная версия для вашей архитектуры (Apple Silicon или Windows x64).',
-              'При локальном распознавании убедитесь, что выбранная модель Whisper загружена и не блокируется защитными средствами.',
+              'Для локального распознавания загрузите модель Whisper. Для облачного движка проверьте ключ API и лимиты провайдера.',
             ],
           },
           {
@@ -80,7 +76,7 @@ export const nyxVox: Project = {
       },
       privacy: {
         eyebrow: 'NYX VOX / ДАННЫЕ И ПРИВАТНОСТЬ',
-        title: 'Ваш голос. На вашем устройстве.',
+        title: 'Как NYX Vox обрабатывает данные',
         description: 'Как текущая сборка NYX Vox обрабатывает аудио, историю диктовки и сетевые запросы.',
         sections: [
           {
@@ -89,7 +85,7 @@ export const nyxVox: Project = {
           },
           {
             title: 'Обработка аудио и режимы работы',
-            text: 'В локальном режиме аудиопоток обрабатывается на вашем процессоре с помощью Whisper и не покидает компьютер. При явном выборе внешнего провайдера аудио передаётся напрямую по вашему API-ключу в соответствии с политикой выбранного сервиса.',
+            text: 'При локальном распознавании Whisper обрабатывает аудио на устройстве. Облачный движок получает аудио, а облачный форматтер получает распознанный текст. Запросы используют ключ API выбранного провайдера.',
           },
           {
             title: 'Сетевые запросы',
@@ -110,26 +106,26 @@ export const nyxVox: Project = {
         {
           number: '01',
           title: 'Потоковый ввод',
-          text: 'Речь преобразуется в текст в реальном времени и передаётся напрямую в активное приложение.',
+          text: 'Во время диктовки можно видеть промежуточный текст. Готовый результат можно вставить в активное поле или скопировать.',
         },
         {
           number: '02',
           title: 'Локальный Whisper',
-          text: 'Полностью офлайн-распознавание на устройстве или подключение облачных провайдеров.',
+          text: 'После загрузки модели Whisper распознаёт речь без интернета. Облачные движки можно выбрать в настройках.',
         },
         {
           number: '03',
-          title: 'Умный VAD',
-          text: 'Автоматическое определение начала и конца фразы без ложных срабатываний на фоне.',
+          title: 'Фильтрация фонового звука',
+          text: 'Порог чувствительности помогает отсеивать тихий фон. Его можно настроить под микрофон и комнату.',
         },
         {
           number: '04',
-          title: 'Защита от потери',
-          text: 'Резервная история и сценарии восстановления при сбое сети или системных разрешений.',
+          title: 'История диктовки',
+          text: 'Сохранённые расшифровки можно просмотреть и скопировать из локальной истории.',
         },
       ],
       installTitle: 'Быстрый старт',
-      installSubtitle: 'Минимум настройки. Сразу к работе.',
+      installSubtitle: 'Установка на macOS и Windows',
       installSteps: [
         {
           number: '01',
@@ -139,38 +135,42 @@ export const nyxVox: Project = {
         },
         {
           number: '02',
-          title: 'Скачать установщик v1.6.3',
-          downloads: [
-            {
-              label: 'macOS (.dmg)',
-              sublabel: 'Apple Silicon · 13.5 MB',
-              url: 'https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_aarch64.dmg',
-            },
-            {
-              label: 'Windows (.exe)',
-              sublabel: 'x64 Setup · 7.4 MB',
-              url: 'https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64-setup.exe',
-            },
-            {
-              label: 'Windows (.msi)',
-              sublabel: 'x64 Installer · 10.1 MB',
-              url: 'https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64_en-US.msi',
-            },
-          ],
+          title: 'Скачать установщик',
+          latestReleaseDownloads: true,
         },
       ],
       faq: [
         {
-          question: 'Что нового в v1.6.3?',
-          answer: 'Улучшена стабильность авто-вставки в macOS, обновлены подписи автообновления и оптимизирована работа локального VAD.',
+          question: 'Как начать диктовку?',
+          answer: 'Откройте поле ввода и нажмите ⌥ Option + пробел на macOS или Ctrl + пробел на Windows. Нажмите ещё раз, чтобы завершить запись. Готовый текст можно отредактировать, скопировать или автоматически вставить при включённой автовставке.',
         },
         {
-          question: 'Нужно ли подключение к интернету?',
-          answer: 'Нет, при выборе локальной модели Whisper распознавание полностью выполняется на вашем устройстве.',
+          question: 'Как установить NYX Vox?',
+          answer: 'На Mac с Apple Silicon установите приложение через Homebrew или скачайте DMG и перетащите приложение в «Программы». На Windows x64 запустите скачанный EXE или MSI и следуйте указаниям установщика.',
         },
         {
-          question: 'Как проверить подлинность сборки?',
-          answer: 'Для каждой сборки в GitHub Release v1.6.3 приложены файлы .sig и манифест latest.json для проверки подписи.',
+          question: 'Как обновить приложение?',
+          answer: 'Проверьте обновления в настройках NYX Vox. Если установили приложение через Homebrew, используйте brew upgrade --cask avp-dev/apps/nyx-vox. Для ручного обновления скачайте актуальный установщик из раздела выше.',
+        },
+        {
+          question: 'Зачем NYX Vox запрашивает разрешения на macOS?',
+          answer: 'Микрофон нужен для записи, «Универсальный доступ» — для автовставки. Оба разрешения находятся в «Системные настройки → Конфиденциальность и безопасность». После замены приложения проверьте доступ у копии, которую запускаете из «Программ».',
+        },
+        {
+          question: 'Можно ли диктовать без интернета?',
+          answer: 'Выберите локальный Whisper в настройках движков и сначала загрузите модель. После этого распознавание работает офлайн. Облачные движки распознавания и облачное форматирование требуют интернета.',
+        },
+        {
+          question: 'Что делает ИИ-форматирование?',
+          answer: 'Если включить форматирование, выбранный облачный провайдер получит расшифровку и сможет поправить пунктуацию, регистр и разбивку на абзацы. Форматирование можно отключить в настройках движков.',
+        },
+        {
+          question: 'Где настроить ключ API?',
+          answer: 'Создайте ключ в кабинете выбранного облачного провайдера и добавьте его в разделе «Ключи» настроек NYX Vox. Если запрос не проходит, проверьте разрешения ключа и лимиты в кабинете провайдера.',
+        },
+        {
+          question: 'Что проверить, если нет текста или он не вставляется?',
+          answer: 'Если нет текста, проверьте доступ к микрофону и выбранный движок: для Whisper должна быть загружена модель, для облачного провайдера нужен действующий ключ. Если текст появился, проверьте автовставку, активное поле ввода и «Универсальный доступ» на macOS. Текст можно скопировать из карточки результата.',
         },
       ],
       primaryAction: 'Подробнее',
@@ -180,24 +180,23 @@ export const nyxVox: Project = {
       eyebrow: 'Voice Interface',
       title: 'NYX Vox',
       cardTitle: 'Speak. Text lands where you work.',
-      summary: 'Desktop voice input built with Rust and Tauri 2 with sub-500ms latency. Streaming transcription, local Whisper, smart VAD, and instant auto-paste into the active window.',
-      description: 'Desktop voice interface built with Rust and Tauri 2 with sub-500ms latency. Streaming transcription, local Whisper, smart VAD, and instant auto-paste into any application.',
+      summary: 'Dictation for macOS and Windows with local Whisper, cloud speech recognition, and automatic pasting into the active window.',
+      description: 'Start dictating with a keyboard shortcut in an editor, chat, or browser. NYX Vox transcribes speech, can format the text, and pastes the result into the active field when Auto-paste is enabled.',
       type: 'Desktop application',
       platform: 'macOS (Apple Silicon) · Windows x64',
-      versionBadge: '1.6.3',
       stack: 'Rust · Tauri 2 · Whisper',
       previewTitle: 'On Desktop',
-      previewSubtitle: 'Instant insertion into the active window.',
+      previewSubtitle: 'Dictation, engine selection, and transcript editing.',
       previewShots: [
         {
           src: '/images/shots/nyx-vox/01-recording-en.png',
           title: 'Active Recording',
-          caption: 'Recognized speech appears in the pill as you dictate.',
+          caption: 'The floating panel shows recording status and partial text during streaming recognition.',
         },
         {
           src: '/images/shots/nyx-vox/02-settings-en.png',
           title: 'Engine Settings',
-          caption: 'Select a speech engine or an on-device Whisper model. The collapsed sidebar shows icons.',
+          caption: 'Choose a cloud speech engine or download a local Whisper model in Settings.',
         },
         {
           src: '/images/shots/nyx-vox/03-result-en.png',
@@ -208,22 +207,19 @@ export const nyxVox: Project = {
       support: {
         eyebrow: 'NYX VOX / HELP',
         title: 'Let\'s sort it out.',
-        description: 'Installation, system permissions, on-device Whisper setup, and direct project channel.',
+        description: 'Installation, macOS permissions, Whisper setup, and bug reporting.',
         sections: [
           {
-            title: 'NYX Vox 1.6.3: auto-paste & update signatures',
-            text: 'Release v1.6.3 improves window paste stability on macOS and updates cryptographic signature assets (.sig and latest.json). Grant Accessibility permissions if typing does not trigger.',
-          },
-          {
-            title: 'Homebrew installation & updates',
-            text: 'On macOS, pick one installation route: either Homebrew Cask (brew install --cask avp-dev/apps/nyx-vox) or manual .dmg installation.',
+            title: 'Installation and updates',
+            text: 'On macOS, install through Homebrew or the DMG and launch the app from Applications. On Windows, download the x64 EXE or MSI. Current installers are on the app page.',
           },
           {
             title: 'Troubleshooting checklist',
             items: [
-              'Verify Microphone and Accessibility permissions are granted.',
+              'On macOS, check Microphone access for recording and Accessibility access for automatic pasting.',
+              'On Windows, allow desktop apps to access the microphone in Privacy & Security settings.',
               'Ensure you downloaded the proper release for your architecture (Apple Silicon vs Windows x64).',
-              'Check that the on-device Whisper model is fully downloaded and unblocked.',
+              'Download a model for local Whisper. For a cloud engine, check the API key and usage limits in the provider’s dashboard.',
             ],
           },
           {
@@ -242,7 +238,7 @@ export const nyxVox: Project = {
       },
       privacy: {
         eyebrow: 'NYX VOX / DATA & PRIVACY',
-        title: 'Your voice. On your device.',
+        title: 'How NYX Vox handles data',
         description: 'How current builds of NYX Vox process audio, dictation history, and network calls.',
         sections: [
           {
@@ -251,7 +247,7 @@ export const nyxVox: Project = {
           },
           {
             title: 'Audio processing & operating modes',
-            text: 'In local mode, speech is transcribed on your hardware via Whisper and never leaves your computer. Cloud STT only sends audio when explicitly chosen using your personal API key.',
+            text: 'Local Whisper processes audio on your device. A cloud speech engine receives audio, and a cloud formatter receives the transcript. Requests use the selected provider’s API key.',
           },
           {
             title: 'Network requests',
@@ -259,7 +255,7 @@ export const nyxVox: Project = {
           },
           {
             title: 'Data removal',
-            text: 'Delete the app and erase the application support folder to leave zero local footprints.',
+            text: 'Quit NYX Vox and remove its local data folder to delete stored models, settings, and dictation history.',
           },
           {
             title: 'Privacy inquiries',
@@ -272,26 +268,26 @@ export const nyxVox: Project = {
         {
           number: '01',
           title: 'Streaming input',
-          text: 'Speech is converted to text in real time and passed directly to the active application.',
+          text: 'See partial text as you dictate. Paste or copy the completed transcript.',
         },
         {
           number: '02',
           title: 'Local Whisper',
-          text: 'Fully offline on-device speech recognition or connection to cloud providers.',
+          text: 'Once you download a model, Whisper can transcribe offline. Cloud engines are also available in Settings.',
         },
         {
           number: '03',
-          title: 'Smart VAD',
-          text: 'Automatic detection of speech start and end without background noise false triggers.',
+          title: 'Background noise filtering',
+          text: 'Adjust the sensitivity threshold to help filter quiet background sound in your room.',
         },
         {
           number: '04',
-          title: 'Loss protection',
-          text: 'Backup history and recovery workflows in case of network or system permission disruptions.',
+          title: 'Dictation history',
+          text: 'Review and copy saved transcripts from your local history.',
         },
       ],
       installTitle: 'Quick Start',
-      installSubtitle: 'Minimal setup. Straight to work.',
+      installSubtitle: 'Install on macOS and Windows',
       installSteps: [
         {
           number: '01',
@@ -301,38 +297,42 @@ export const nyxVox: Project = {
         },
         {
           number: '02',
-          title: 'Download v1.6.3 installer',
-          downloads: [
-            {
-              label: 'macOS (.dmg)',
-              sublabel: 'Apple Silicon · 13.5 MB',
-              url: 'https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_aarch64.dmg',
-            },
-            {
-              label: 'Windows (.exe)',
-              sublabel: 'x64 Setup · 7.4 MB',
-              url: 'https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64-setup.exe',
-            },
-            {
-              label: 'Windows (.msi)',
-              sublabel: 'x64 Installer · 10.1 MB',
-              url: 'https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64_en-US.msi',
-            },
-          ],
+          title: 'Download an installer',
+          latestReleaseDownloads: true,
         },
       ],
       faq: [
         {
-          question: "What's new in v1.6.3?",
-          answer: 'Improved auto-paste stability on macOS, updated auto-updater signatures, and optimized local VAD performance.',
+          question: 'How do I start dictating?',
+          answer: 'Focus a text field and press Option + Space on macOS or Ctrl + Space on Windows. Press the shortcut again to stop recording. You can edit or copy the transcript, or have it pasted automatically when Auto-paste is enabled.',
         },
         {
-          question: 'Does it require an internet connection?',
-          answer: 'No, when local Whisper is selected, speech recognition runs entirely on your device.',
+          question: 'How do I install NYX Vox?',
+          answer: 'On an Apple Silicon Mac, install via Homebrew or open the DMG and drag the app into Applications. On Windows x64, run the downloaded EXE or MSI and follow the setup wizard.',
         },
         {
-          question: 'How to verify binary authenticity?',
-          answer: 'Every build in GitHub Release v1.6.3 includes .sig signatures and a latest.json manifest for verification.',
+          question: 'How do I update the app?',
+          answer: 'Check for updates in NYX Vox settings. For a Homebrew installation, run brew upgrade --cask avp-dev/apps/nyx-vox. To update manually, download the latest installer from the section above.',
+        },
+        {
+          question: 'Why does NYX Vox need permissions on macOS?',
+          answer: 'Microphone access lets NYX Vox record. Accessibility access lets it paste automatically. Both are under System Settings → Privacy & Security. After replacing the app, check permissions for the copy you open from Applications.',
+        },
+        {
+          question: 'Can I dictate offline?',
+          answer: 'Select local Whisper in engine settings and download a model first. Once downloaded, speech recognition works offline. Cloud transcription and formatting require an internet connection.',
+        },
+        {
+          question: 'What does AI formatting do?',
+          answer: 'When formatting is enabled, the selected cloud provider receives the transcript and can adjust punctuation, capitalization, and paragraphs. You can turn formatting off in engine settings.',
+        },
+        {
+          question: 'Where do I set up an API key?',
+          answer: 'Create a key in your cloud provider’s dashboard and add it in the Keys section of NYX Vox settings. If a request fails, check the key’s permissions and your usage limits in the provider’s dashboard.',
+        },
+        {
+          question: 'What should I check if no text appears or it does not paste?',
+          answer: 'If there is no transcript, check Microphone access and the selected engine. Whisper needs a downloaded model and cloud providers need a valid key. If a transcript appears, check Auto-paste, the focused text field and Accessibility on macOS. You can also copy the transcript from the result card.',
         },
       ],
       primaryAction: 'Learn more',

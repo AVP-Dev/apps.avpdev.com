@@ -14,6 +14,8 @@
 
 ## Implemented
 
+- NYX Vox installer buttons and version use the GitHub release snapshot in RU and EN. When the snapshot has no installers, the download button opens the latest release on GitHub. The bilingual app card, support, and privacy copy describe the actual behavior. Both FAQ locales cover dictation, installation, updates, permissions, offline use, API keys, and troubleshooting.
+
 - Complete dark engineering visual system across `global.css`, `cards.css`, `detail.css`, and `responsive.css`.
 - Modular AVP-Dev Apps SVG mark in header, footer, mark assets, and favicon.
 - Rich home catalog page with lead NYX Vox interactive carousel, Talos and Pair Mailbox 2-column cards, Agent Starter Kit verification gates, bottom 4-column release/principles strip, and light contrast callout band.

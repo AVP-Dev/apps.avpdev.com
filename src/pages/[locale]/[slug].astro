@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import PreviewCarousel from '../../components/PreviewCarousel.astro';
 import { copyFor } from '../../data/projects';
 import { ui } from '../../data/ui';
-import { githubFacts, listedProjects as projects } from '../../data/github';
+import { githubFacts, listedProjects as projects, releaseInstallerDownloads } from '../../data/github';
 
 export function getStaticPaths() {
   return ['ru', 'en'].flatMap((locale) => projects.map((project) => ({
@@ -19,6 +19,13 @@ const t = ui[locale];
 const facts = githubFacts(project);
 const isRu = locale === 'ru';
 const repoUrl = `https://github.com/${project.repo}`;
+const latestRelease = facts?.latestRelease;
+const latestReleaseUrl = `${repoUrl}/releases/latest`;
+const releaseDownloads = releaseInstallerDownloads(latestRelease?.assets ?? []);
+const downloadUrl = copy.installSteps.some((step) => step.latestReleaseDownloads)
+  ? (releaseDownloads.length > 0 ? latestRelease?.url : latestReleaseUrl)
+  : latestRelease?.url;
+
 
 const currentVersion = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.versionBadge ?? '';
 
@@ -33,7 +40,7 @@ const schema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: project.platforms.join(', '),
   url: `https://apps.avpdev.com/${locale}/${project.slug}/`,
-  downloadUrl: facts?.latestRelease?.url ?? repoUrl,
+  downloadUrl: downloadUrl ?? repoUrl,
   inLanguage: locale,
   author: { '@type': 'Organization', name: 'AVP-Dev', url: 'https://avpdev.com/' },
 };
@@ -176,7 +183,15 @@ const faqNavLabel = project.slug === 'pair-mailbox'
         </div>
 
         <div class="install-steps-list">
-          {copy.installSteps.map((step) => (
+          {copy.installSteps.map((step) => {
+            const downloads = step.latestReleaseDownloads
+              ? releaseDownloads.length > 0 ? releaseDownloads : [{
+                label: isRu ? 'Последний релиз' : 'Latest release',
+                sublabel: 'GitHub Releases',
+                url: latestReleaseUrl,
+              }]
+              : step.downloads;
+            return (
             <div class="install-step-item">
               <div class="step-title-row">
                 <span class="step-number" style={`color: ${project.accentColor};`}>{step.number}</span>
@@ -194,9 +209,9 @@ const faqNavLabel = project.slug === 'pair-mailbox'
                 </div>
               )}
 
-              {step.downloads && (
+              {downloads && (
                 <div class="downloads-grid">
-                  {step.downloads.map((dl) => (
+                  {downloads.map((dl) => (
                     <a href={dl.url} target="_blank" rel="noopener noreferrer" class="download-pill-card">
                       <span class="download-pill-label">{dl.label}</span>
                       <span class="download-pill-sub">{dl.sublabel}</span>
@@ -205,7 +220,8 @@ const faqNavLabel = project.slug === 'pair-mailbox'
                 </div>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -18,6 +18,7 @@ export interface InstallStep {
   description?: string;
   command?: string;
   downloads?: InstallDownload[];
+  latestReleaseDownloads?: boolean;
 }
 
 export interface FaqItem {
