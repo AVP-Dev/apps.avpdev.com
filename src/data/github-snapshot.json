@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T08:05:57.933Z",
+  "generatedAt": "2026-12-03T10:22:45.593Z",
   "projects": {
     "AVP-Dev/nyx-vox": {
       "description": "⚡ Sub-500ms AI voice interface for macOS & Windows built with Rust & Tauri 2. Verbatim speech-to-text, smart VAD & instant auto-paste into any app.",
@@ -8,53 +8,53 @@
       "forks": 0,
       "language": "Rust",
       "license": "MIT",
-      "pushedAt": "2026-11-27T17:42:50Z",
-      "updatedAt": "2026-11-22T15:22:25Z",
+      "pushedAt": "2026-12-02T14:29:50Z",
+      "updatedAt": "2026-12-03T09:56:54Z",
       "latestRelease": {
-        "tagName": "v1.6.3",
-        "name": "",
-        "publishedAt": "2026-11-27T13:48:27Z",
-        "url": "https://github.com/AVP-Dev/nyx-vox/releases/tag/v1.6.3",
-        "body": "# NYX Vox v1.6.3 (macOS Stability & Auto-Reset Accessibility)\r\n\r\n**Focus: Fix macOS 27 CoreML crash, smoother Accessibility recovery after updates, and system language detection**\r\n\r\n> **Release status:** Public patch release on `main`.\r\n\r\nThis patch release fixes a `CoreML` (`MTLReportFailure`) crash on macOS 27.0, automatically clears stale macOS Accessibility entries before relaunching an in-app update, and detects your OS language on first launch.\r\n\r\n---\r\n\r\n### Highlights\r\n\r\n* **macOS Whisper Stability**: Switched `whisper-rs` on macOS to `metal` only (disabled `coreml`), eliminating `MTLReportFailure` crashes during model preload on macOS 27.0.\r\n* **macOS Accessibility Cache Reset on Update**: Automatically runs `tccutil reset Accessibility` before `relaunch()` so you only need to toggle the permission back on after an update.\r\n* **System Language on First Launch**: Detects OS language (`ru` / `en`) on first launch while preserving your saved language choice across updates.\r\n* **Clearer Fallback Guidance**: Clarified that Homebrew / `curl` / manual installers are fallback options when the native in-app auto-updater cannot be used.",
+        "tagName": "v1.7.0",
+        "name": "NYX-Vox v1.7.0",
+        "publishedAt": "2026-12-02T14:39:53Z",
+        "url": "https://github.com/AVP-Dev/nyx-vox/releases/tag/v1.7.0",
+        "body": "# NYX Vox v1.7.0 (Lower Idle Memory Use)\n\n**Focus: Reduce background memory use for local Whisper**\n\nThis minor release changes Whisper model lifetime so NYX Vox can stay lightweight while running in the background.\n\n---\n\n### Highlights\n\n* **Load Whisper on demand**: Removed startup preloading. The selected local model is loaded when a Whisper transcription first needs it.\n* **Release idle model memory**: A background worker unloads cached Whisper models after five minutes without use, checking every 30 seconds and skipping models that are active.\n* **Faster repeated dictation**: The loaded model remains cached during active use and for a five-minute idle window.\n\n> **Behavior change:** The first local Whisper transcription after launch or after the idle unload can take longer while the model loads. Cloud STT modes no longer load a local Whisper model at startup.",
         "assets": [
           {
             "name": "latest.json",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/latest.json",
-            "size": 3106
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/latest.json",
+            "size": 3971
           },
           {
-            "name": "NYX.Vox_1.6.3_aarch64.dmg",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_aarch64.dmg",
-            "size": 14153720
+            "name": "NYX.Vox_1.7.0_aarch64.dmg",
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_1.7.0_aarch64.dmg",
+            "size": 14154198
           },
           {
-            "name": "NYX.Vox_1.6.3_x64-setup.exe",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64-setup.exe",
-            "size": 7789722
+            "name": "NYX.Vox_1.7.0_x64-setup.exe",
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_1.7.0_x64-setup.exe",
+            "size": 7778099
           },
           {
-            "name": "NYX.Vox_1.6.3_x64-setup.exe.sig",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64-setup.exe.sig",
+            "name": "NYX.Vox_1.7.0_x64-setup.exe.sig",
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_1.7.0_x64-setup.exe.sig",
             "size": 436
           },
           {
-            "name": "NYX.Vox_1.6.3_x64_en-US.msi",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64_en-US.msi",
-            "size": 10645504
+            "name": "NYX.Vox_1.7.0_x64_en-US.msi",
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_1.7.0_x64_en-US.msi",
+            "size": 10641408
           },
           {
-            "name": "NYX.Vox_1.6.3_x64_en-US.msi.sig",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_1.6.3_x64_en-US.msi.sig",
+            "name": "NYX.Vox_1.7.0_x64_en-US.msi.sig",
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_1.7.0_x64_en-US.msi.sig",
             "size": 436
           },
           {
             "name": "NYX.Vox_aarch64.app.tar.gz",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_aarch64.app.tar.gz",
-            "size": 12855819
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_aarch64.app.tar.gz",
+            "size": 12855029
           },
           {
             "name": "NYX.Vox_aarch64.app.tar.gz.sig",
-            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.6.3/NYX.Vox_aarch64.app.tar.gz.sig",
+            "url": "https://github.com/AVP-Dev/nyx-vox/releases/download/v1.7.0/NYX.Vox_aarch64.app.tar.gz.sig",
             "size": 424
           }
         ]
@@ -67,8 +67,8 @@
       "forks": 0,
       "language": "Rust",
       "license": "NOASSERTION",
-      "pushedAt": "2026-11-28T13:05:37Z",
-      "updatedAt": "2026-11-18T13:25:50Z",
+      "pushedAt": "2026-12-02T09:12:55Z",
+      "updatedAt": "2026-12-03T09:57:52Z",
       "latestRelease": {
         "tagName": "v0.1.2",
         "name": "TALOS v0.1.2",
@@ -131,8 +131,8 @@
       "forks": 0,
       "language": "Python",
       "license": "MIT",
-      "pushedAt": "2026-11-25T21:38:28Z",
-      "updatedAt": "2026-10-21T21:25:52Z",
+      "pushedAt": "2026-12-02T09:05:20Z",
+      "updatedAt": "2026-12-03T09:58:26Z",
       "latestRelease": null
     },
     "AVP-Dev/agent-starter-kit": {
@@ -142,8 +142,8 @@
       "forks": 0,
       "language": "Shell",
       "license": "MIT",
-      "pushedAt": "2026-12-01T09:58:50Z",
-      "updatedAt": "2026-09-25T06:03:53Z",
+      "pushedAt": "2026-12-02T09:05:24Z",
+      "updatedAt": "2026-12-03T09:58:11Z",
       "latestRelease": {
         "tagName": "v2026.5.1",
         "name": "Agent Starter Kit v2026.5.1",
