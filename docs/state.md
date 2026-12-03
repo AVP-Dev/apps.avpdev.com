@@ -21,6 +21,7 @@
 - Fully verified with `bun run check` (0 errors) and `bun run build:static` (all 30 routes generated).
 - Multi-page support & privacy architecture: global support directory (`/[locale]/support/`), individual product support pages (`/[locale]/[slug]/support/`), and individual product privacy pages (`/[locale]/[slug]/privacy/`).
 - Unified interactive `PreviewCarousel` component with real screenshots across all 4 products (`nyx-vox`, `talos`, `pair-mailbox`, `agent-starter-kit`).
+- Preview frames stay within the grid on narrow screens. The carousel and zoom dialog fit screenshots of different proportions without cropping.
 - Header and footer updated with dedicated Support navigation and localized routes.
 
 ## 2026-12-02 · Product links and preview assets
@@ -34,3 +35,7 @@
 - The home catalog and latest-release list render from `listedProjects`; the list also respects the explicit `src/data/projects.json` allowlist.
 - Screenshot carousels remain manual, expose localized controls and frame labels, support arrow-key navigation, and open a keyboard-dismissible image lightbox.
 - The mobile site header keeps the brand, primary navigation, and locale switcher on one 56px row at 390px viewport width.
+
+## 2026-12-03 · NYX Vox showcase
+- Replaced the three NYX Vox carousel images with 2× renders of v1.7.1: live dictation, engine settings, and the result card. Updated captions in both locales.
+- Confirmed the starting local revision matched GitHub main at 070e495. Verified frozen dependencies, Astro check, static and Docker builds, and carousel navigation and zoom on the RU and EN product pages.

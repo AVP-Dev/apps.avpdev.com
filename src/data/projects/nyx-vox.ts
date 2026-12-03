@@ -30,17 +30,17 @@ export const nyxVox: Project = {
         {
           src: '/images/shots/nyx-vox/01-recording-en.png',
           title: 'Активная запись',
-          caption: 'Индикатор речи и потоковая буферизация звука.',
+          caption: 'Распознанная речь появляется в пилюле во время диктовки.',
         },
         {
           src: '/images/shots/nyx-vox/02-settings-en.png',
-          title: 'Движки Whisper',
-          caption: 'Локальные модели Whisper и настройка VAD.',
+          title: 'Настройки движков',
+          caption: 'Выбор движка и локальной модели Whisper. Боковая панель показывает иконки в свёрнутом виде.',
         },
         {
           src: '/images/shots/nyx-vox/03-result-en.png',
-          title: 'Авто-вставка',
-          caption: 'Мгновенная вставка распознанного текста в активное окно.',
+          title: 'Карточка результата',
+          caption: 'Правка, копирование и вставка готового текста в активное окно.',
         },
       ],
       support: {
@@ -192,17 +192,17 @@ export const nyxVox: Project = {
         {
           src: '/images/shots/nyx-vox/01-recording-en.png',
           title: 'Active Recording',
-          caption: 'Speech level indicator and real-time audio buffering.',
+          caption: 'Recognized speech appears in the pill as you dictate.',
         },
         {
           src: '/images/shots/nyx-vox/02-settings-en.png',
-          title: 'Whisper Engines',
-          caption: 'On-device Whisper models and VAD thresholds.',
+          title: 'Engine Settings',
+          caption: 'Select a speech engine or an on-device Whisper model. The collapsed sidebar shows icons.',
         },
         {
           src: '/images/shots/nyx-vox/03-result-en.png',
-          title: 'Auto-paste',
-          caption: 'Instant transcription insertion into target window.',
+          title: 'Result Card',
+          caption: 'Edit, copy, or paste the completed transcript into the active window.',
         },
       ],
       support: {
