@@ -27,19 +27,29 @@ export const nyxVox: Project = {
       previewSubtitle: 'Диктовка, выбор движка и работа с результатом.',
       previewShots: [
         {
-          src: '/images/shots/nyx-vox/01-recording-en.png',
-          title: 'Активная запись',
-          caption: 'Плавающая панель показывает запись и промежуточный текст при потоковом распознавании.',
+          src: '/images/shots/nyx-vox/live-streaming.gif',
+          title: 'Потоковое распознавание',
+          caption: 'Промежуточный текст появляется в плавающей панели во время диктовки.',
         },
         {
-          src: '/images/shots/nyx-vox/02-settings-en.png',
+          src: '/images/shots/nyx-vox/standard-waveform.gif',
+          title: 'Стандартная запись',
+          caption: 'Плавающая панель показывает индикатор уровня звука во время записи.',
+        },
+        {
+          src: '/images/shots/nyx-vox/result-quick-menu.png',
+          title: 'Результат и быстрое меню',
+          caption: 'Готовый текст можно отредактировать, скопировать или вставить в активное поле.',
+        },
+        {
+          src: '/images/shots/nyx-vox/engine-settings.png',
           title: 'Настройки движков',
-          caption: 'В настройках можно выбрать облачный движок или загрузить локальную модель Whisper.',
+          caption: 'Выберите облачный движок или загрузите локальную модель Whisper.',
         },
         {
-          src: '/images/shots/nyx-vox/03-result-en.png',
-          title: 'Карточка результата',
-          caption: 'Правка, копирование и вставка готового текста в активное окно.',
+          src: '/images/shots/nyx-vox/dictation-history.png',
+          title: 'История диктовки',
+          caption: 'Просматривайте и копируйте сохранённые расшифровки.',
         },
       ],
       support: {
@@ -189,19 +199,29 @@ export const nyxVox: Project = {
       previewSubtitle: 'Dictation, engine selection, and transcript editing.',
       previewShots: [
         {
-          src: '/images/shots/nyx-vox/01-recording-en.png',
-          title: 'Active Recording',
-          caption: 'The floating panel shows recording status and partial text during streaming recognition.',
+          src: '/images/shots/nyx-vox/live-streaming.gif',
+          title: 'Streaming transcription',
+          caption: 'The floating panel shows partial text as you dictate.',
         },
         {
-          src: '/images/shots/nyx-vox/02-settings-en.png',
-          title: 'Engine Settings',
-          caption: 'Choose a cloud speech engine or download a local Whisper model in Settings.',
+          src: '/images/shots/nyx-vox/standard-waveform.gif',
+          title: 'Standard recording',
+          caption: 'The floating panel shows an audio waveform while recording.',
         },
         {
-          src: '/images/shots/nyx-vox/03-result-en.png',
-          title: 'Result Card',
-          caption: 'Edit, copy, or paste the completed transcript into the active window.',
+          src: '/images/shots/nyx-vox/result-quick-menu.png',
+          title: 'Transcript and quick menu',
+          caption: 'Edit, copy, or paste the completed transcript into the active field.',
+        },
+        {
+          src: '/images/shots/nyx-vox/engine-settings.png',
+          title: 'Engine settings',
+          caption: 'Choose a cloud speech engine or download a local Whisper model.',
+        },
+        {
+          src: '/images/shots/nyx-vox/dictation-history.png',
+          title: 'Dictation history',
+          caption: 'Review and copy saved transcripts.',
         },
       ],
       support: {

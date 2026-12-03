@@ -14,6 +14,8 @@
 
 ## Implemented
 
+- The RU and EN NYX Vox carousels show five new previews: animated streaming and standard recording demos, followed by screenshots of the result and quick menu, engine settings, and dictation history.
+
 - One scheduled workflow refreshes GitHub releases for every allowlisted project. Changes to the allowlist on main request a refresh immediately. Displayed release numbers come from GitHub tags. Pair Mailbox keeps a separate protocol label.
 
 - NYX Vox installer buttons and version use the GitHub release snapshot in RU and EN. When the snapshot has no installers, the download button opens the latest release on GitHub. The bilingual app card, support, and privacy copy describe the actual behavior. Both FAQ locales cover dictation, installation, updates, permissions, offline use, API keys, and troubleshooting.

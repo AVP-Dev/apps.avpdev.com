@@ -43,7 +43,7 @@ const firstTitle = firstShot?.title ?? t.carouselFallbackTitle;
         data-caption={shot.caption}
         aria-hidden={idx === 0 ? undefined : 'true'}
       >
-        {(/\.(svg|png|jpe?g|webp)$/i).test(shot.src) && (
+        {(/\.(svg|png|jpe?g|webp|gif)$/i).test(shot.src) && (
           <button type="button" class="carousel-zoom-target" aria-label={t.carouselZoom} tabindex={idx === 0 ? 0 : -1}>
             <img src={shot.src} alt={shot.title ?? t.carouselFallbackTitle} loading={idx === 0 ? 'eager' : 'lazy'} class="carousel-img" />
           </button>
