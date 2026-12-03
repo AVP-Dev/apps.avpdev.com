@@ -17,6 +17,8 @@ Ship a polished RU/EN project directory at `apps.avpdev.com` that feels like an 
 
 `projects.json allowlist` → GitHub Actions → public repo and latest-release APIs → validated complete snapshot → Astro pages → container image → Coolify.
 
+One catalog workflow refreshes every allowlisted repository on a schedule, when the list changes on main, or when dispatched. Release badges use only GitHub release tags.
+
 The bilingual project copy, categories, ordering, and visual design are reviewed content. Repository stats, timestamps, language, license, releases, and release files are generated facts.
 
 ## Failure modes and recovery

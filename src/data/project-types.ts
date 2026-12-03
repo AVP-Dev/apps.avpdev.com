@@ -62,7 +62,7 @@ export interface ProjectCopy {
   description: string;
   type: string;
   platform: string;
-  versionBadge?: string;
+  capabilityBadge?: string;
   stack: string;
   previewTitle?: string;
   previewSubtitle?: string;

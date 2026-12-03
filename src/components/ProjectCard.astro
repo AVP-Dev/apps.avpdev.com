@@ -13,14 +13,14 @@ const { project, locale } = Astro.props;
 const copy = copyFor(project, locale);
 const facts = githubFacts(project);
 const isRu = locale === 'ru';
-const currentVersion = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.versionBadge;
+const badge = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.capabilityBadge;
 ---
 
 <article class="showcase-col-card" style={`border-top: 2px solid ${project.accentColor};`}>
   <div class="col-card-top">
     <div class="showcase-card-header">
       <span class="card-tag">{copy.eyebrow}</span>
-      {currentVersion && <span class="card-badge">{currentVersion}</span>}
+      {badge && <span class="card-badge">{badge}</span>}
     </div>
 
     <div class="col-card-body">

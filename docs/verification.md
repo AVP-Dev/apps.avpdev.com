@@ -16,7 +16,7 @@ For a fresh clone before the first lockfile commit, the bootstrap workflow runs 
 
 - `verify.yml` runs for pull requests and pushes to `main` or `dev`.
 - It checks Astro/TypeScript content, builds the static site and production container, and validates Compose YAML.
-- `sync-catalog.yml` runs hourly or by manual dispatch. It commits only a changed complete snapshot to `main`.
+- `sync-catalog.yml` runs on a 15-minute schedule, on allowlist changes to `main`, or by manual dispatch. It commits only a changed complete snapshot to `main`.
 
 ## Acceptance conditions
 

@@ -2,7 +2,11 @@ name: Sync public GitHub catalog
 
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - src/data/projects.json
   workflow_dispatch:
 
 permissions:

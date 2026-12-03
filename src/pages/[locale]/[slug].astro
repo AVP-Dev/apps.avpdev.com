@@ -27,7 +27,7 @@ const downloadUrl = copy.installSteps.some((step) => step.latestReleaseDownloads
   : latestRelease?.url;
 
 
-const currentVersion = facts?.latestRelease?.tagName?.replace(/^v/, '') ?? copy.versionBadge ?? '';
+const badge = latestRelease?.tagName.replace(/^v/, '') ?? copy.capabilityBadge;
 
 const metaTitle = `${copy.title} — ${isRu ? 'AVP-Dev Apps' : 'AVP-Dev Apps'}`;
 const metaDesc = copy.summary;
@@ -85,7 +85,7 @@ const faqNavLabel = project.slug === 'pair-mailbox'
     <section id="overview" class="showcase-card" style={`border-top: 2px solid ${project.accentColor};`}>
       <div class="showcase-card-header">
         <span class="card-tag">{copy.eyebrow}</span>
-        <span class="card-badge">{currentVersion}</span>
+        {badge && <span class="card-badge">{badge}</span>}
       </div>
 
       <div class="split-card-grid">
@@ -115,7 +115,7 @@ const faqNavLabel = project.slug === 'pair-mailbox'
 
             <div class="product-actions-group">
               <a href="#install" class="btn-primary">
-                <span>{project.slug === 'pair-mailbox' ? (isRu ? 'Подключить MCP' : 'Connect MCP') : project.slug === 'agent-starter-kit' ? (isRu ? 'Подключить к проекту' : 'Add to project') : `${t.install} ${facts?.latestRelease?.tagName ?? currentVersion}`}</span>
+                <span>{project.slug === 'pair-mailbox' ? (isRu ? 'Подключить MCP' : 'Connect MCP') : project.slug === 'agent-starter-kit' ? (isRu ? 'Подключить к проекту' : 'Add to project') : latestRelease ? `${t.install} ${latestRelease.tagName}` : t.install}</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
               </a>
               <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">

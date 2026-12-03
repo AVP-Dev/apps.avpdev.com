@@ -6,7 +6,7 @@
   <img src="public/assets/apps-social.png" alt="AVP-Dev Apps" />
 </div>
 
-Bilingual product directory and release hub for open-source AVP-Dev tools. Built as a static Astro site with hourly GitHub release synchronization and served via Caddy in Docker.
+Bilingual product directory and release hub for open-source AVP-Dev tools. Built as a static Astro site with scheduled GitHub release synchronization and served via Caddy in Docker.
 
 **Production:** <https://apps.avpdev.com/>  
 **Locales:** English `/en/` · Russian `/ru/`  
@@ -46,7 +46,9 @@ The static site is served on `http://localhost:18473` by default. Set `PORT` to 
 
 ## GitHub data flow & adding a project
 
-The allowlist is `src/data/projects.json`. Hourly GitHub Actions refresh public repository facts, the English repository description, and latest Releases into `src/data/github-snapshot.json`. The English catalog summary and SEO description use that GitHub description; curated bilingual copy, categories, and product narratives live in `src/data/projects/`.
+The allowlist is `src/data/projects.json`. A single GitHub Actions workflow refreshes public repository facts, the English repository description, and latest Releases into `src/data/github-snapshot.json`. The English catalog summary and SEO description use that GitHub description; curated bilingual copy, categories, and product narratives live in `src/data/projects/`.
+
+The workflow runs every 15 minutes on the GitHub Actions schedule, on changes to the allowlist on `main`, and on manual dispatch. GitHub may delay scheduled runs. The workflow commits changed data and Coolify deploys from `main`. Individual app repositories need no credentials or workflows for scheduled updates.
 
 To add a project:
 

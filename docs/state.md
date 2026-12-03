@@ -14,6 +14,8 @@
 
 ## Implemented
 
+- One scheduled workflow refreshes GitHub releases for every allowlisted project. Changes to the allowlist on main request a refresh immediately. Displayed release numbers come from GitHub tags. Pair Mailbox keeps a separate protocol label.
+
 - NYX Vox installer buttons and version use the GitHub release snapshot in RU and EN. When the snapshot has no installers, the download button opens the latest release on GitHub. The bilingual app card, support, and privacy copy describe the actual behavior. Both FAQ locales cover dictation, installation, updates, permissions, offline use, API keys, and troubleshooting.
 
 - Complete dark engineering visual system across `global.css`, `cards.css`, `detail.css`, and `responsive.css`.

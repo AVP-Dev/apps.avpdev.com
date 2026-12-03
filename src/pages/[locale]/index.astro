@@ -76,7 +76,7 @@ const schema = {
           <div class="showcase-card-header">
             <span class="card-tag">{leadProject.copy[locale].eyebrow}</span>
             <span class="card-badge">
-              {githubFacts(leadProject)?.latestRelease?.tagName?.replace(/^v/, '') ?? leadProject.copy[locale].versionBadge ?? leadProject.copy[locale].type}
+              {githubFacts(leadProject)?.latestRelease?.tagName?.replace(/^v/, '') ?? leadProject.copy[locale].capabilityBadge ?? leadProject.copy[locale].type}
             </span>
           </div>
 
@@ -142,7 +142,7 @@ const schema = {
               <div class="showcase-card-header">
                 <span class="card-tag">{project.copy[locale].eyebrow}</span>
                 <span class="card-badge">
-                  {githubFacts(project)?.latestRelease?.tagName?.replace(/^v/, '') ?? project.copy[locale].versionBadge ?? project.copy[locale].type}
+                  {githubFacts(project)?.latestRelease?.tagName?.replace(/^v/, '') ?? project.copy[locale].capabilityBadge ?? project.copy[locale].type}
                 </span>
               </div>
 
