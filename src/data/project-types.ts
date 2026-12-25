@@ -81,7 +81,7 @@ export interface ProjectCopy {
 export interface Project {
   slug: string;
   repo: string;
-  category: 'Agents & workflows' | 'Desktop tools' | 'Developer standards';
+  category: 'Agents & workflows' | 'Desktop tools' | 'Developer standards' | 'Self-hosted apps';
   categoryRu: string;
   accentColor: string;
   symbolText: string;

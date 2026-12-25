@@ -45,3 +45,9 @@
 ## 2026-12-03 · NYX Vox showcase
 - Replaced the three NYX Vox carousel images with 2× renders of v1.7.1: live dictation, engine settings, and the result card. Updated captions in both locales.
 - Confirmed the starting local revision matched GitHub main at 070e495. Verified frozen dependencies, Astro check, static and Docker builds, and carousel navigation and zoom on the RU and EN product pages.
+
+## 2026-12-25 · Obol added
+- Added `AVP-Dev/obol` to `src/data/projects.json`, curated bilingual product/support/privacy copy in `src/data/projects/obol.ts`, and synced `src/data/github-snapshot.json` (5 public repositories).
+- Added the `Self-hosted apps` / `Self-hosted сервисы` category to `src/data/project-types.ts` and `src/data/projects.ts`, plus the support directory subtitle in `src/pages/[locale]/support.astro`.
+- Bundled local Obol icon (`public/assets/obol-icon.svg`) and 6 README screenshots (`public/images/shots/obol/`).
+- Verified `bun run check` (0 errors, 0 warnings) and `bun run build:static` (36 pages generated).
