@@ -9,7 +9,7 @@ export const pairMailbox: Project = {
   symbolText: 'PM',
   iconUrl: '/assets/pair-mailbox-icon.svg',
   featured: false,
-  order: 3,
+  order: 4,
   website: 'https://github.com/AVP-Dev/pair-mailbox',
   docs: 'https://github.com/AVP-Dev/pair-mailbox#readme',
   platforms: ['Python 3.10+', 'MCP stdio'],

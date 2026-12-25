@@ -15,7 +15,7 @@ export type {
   FaqItem,
 } from './project-types';
 
-export const projects: Project[] = [nyxVox, talos, pairMailbox, agentStarterKit, obol];
+export const projects: Project[] = [nyxVox, obol, talos, pairMailbox, agentStarterKit];
 
 export const categories: Record<Locale, string[]> = {
   ru: ['Все проекты', 'Агенты и процессы', 'Настольные инструменты', 'Инженерные стандарты', 'Self-hosted сервисы'],

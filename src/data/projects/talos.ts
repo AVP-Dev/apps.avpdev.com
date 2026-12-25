@@ -9,7 +9,7 @@ export const talos: Project = {
   symbolText: 'TL',
   iconUrl: '/assets/talos-icon.svg',
   featured: false,
-  order: 2,
+  order: 3,
   website: 'https://github.com/AVP-Dev/talos',
   docs: 'https://github.com/AVP-Dev/talos#readme',
   platforms: ['macOS', 'Linux'],

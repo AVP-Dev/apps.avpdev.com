@@ -9,7 +9,7 @@ export const obol: Project = {
   symbolText: 'OB',
   iconUrl: '/assets/obol-icon.svg',
   featured: false,
-  order: 5,
+  order: 2,
   website: 'https://github.com/AVP-Dev/obol',
   docs: 'https://github.com/AVP-Dev/obol#readme',
   platforms: ['Docker', 'Linux', 'macOS', 'Windows', 'PWA'],
