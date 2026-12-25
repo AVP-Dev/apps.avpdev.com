@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:08:02.578Z",
+  "generatedAt": "2026-12-25T16:29:07.474Z",
   "projects": {
     "AVP-Dev/nyx-vox": {
       "description": "⚡ Sub-500ms AI voice interface for macOS & Windows built with Rust & Tauri 2. Verbatim speech-to-text, smart VAD & instant auto-paste into any app.",
@@ -158,10 +158,10 @@
       "htmlUrl": "https://github.com/AVP-Dev/obol",
       "stars": 0,
       "forks": 0,
-      "language": "TypeScript",
+      "language": "Go",
       "license": "MIT",
       "pushedAt": "2026-12-25T10:58:24Z",
-      "updatedAt": "2026-12-25T10:43:20Z",
+      "updatedAt": "2026-12-25T11:29:57Z",
       "latestRelease": {
         "tagName": "v1.4.1",
         "name": "Obol v1.4.1",
